@@ -1,0 +1,122 @@
+[
+  {
+    "modelName": "S-300",
+    "model3dUrl": "",
+    "category": "Uzun Menzilli Hava Savunma Sistemi",
+    "origin": "Rusya / SSCB",
+    "speed": "Mach 6+",
+    "range": "150 - 200 km",
+    "armament": "48N6 / 5V55 Önleme Füzeleri",
+    "description": "Stratejik tesisleri, uçakları ve seyir füzelerini hedef alan çok kanallı hava savunma sistemi."
+  },
+  {
+    "modelName": "S-400",
+    "model3dUrl": "",
+    "category": "Stratejik Uzun Menzilli SAM",
+    "origin": "Rusya",
+    "speed": "Mach 6 - 14",
+    "range": "250 - 400 km",
+    "armament": "48N6E3 / 40N6E Önleme Füzeleri",
+    "description": "Hayalet uçaklar, balistik ve seyir füzelerine karşı yüksek irtifa savunma sistemi."
+  },
+  {
+    "modelName": "MIM-104 Patriot",
+    "model3dUrl": "",
+    "category": "Hava & Taktik Balistik Füze Savunma",
+    "origin": "ABD",
+    "speed": "Mach 4.1",
+    "range": "60 - 160 km",
+    "armament": "PAC-2 / PAC-3 MSE Önleme Füzeleri",
+    "description": "Uçak, seyir füzesi ve balistik tehditlere karşı angajman sağlayan hava savunma bataryası."
+  },
+  {
+    "modelName": "Altay",
+    "model3dUrl": "",
+    "category": "Ana Muharebe Tankı",
+    "origin": "Türkiye",
+    "speed": "65 km/s",
+    "range": "450 km",
+    "armament": "120mm L/55 Yivsiz Top, AKKOR APS",
+    "description": "Milli zırh, atış kontrol ve aktif koruma sistemleriyle donatılmış ana muharebe tankı."
+  },
+  {
+    "modelName": "M1A2 Abrams",
+    "model3dUrl": "",
+    "category": "Ana Muharebe Tankı",
+    "origin": "ABD",
+    "speed": "67 km/s",
+    "range": "426 km",
+    "armament": "120mm M256 Top, Trophy APS",
+    "description": "Ağır kompozit zırh korumalı modern ana muharebe tankı."
+  },
+  {
+    "modelName": "Leopard 2",
+    "model3dUrl": "",
+    "category": "Ana Muharebe Tankı",
+    "origin": "Almanya",
+    "speed": "68 - 72 km/s",
+    "range": "500 km",
+    "armament": "120mm Yivsiz Top, Termal Atış Kontrolü",
+    "description": "Yüksek hareket kabiliyeti ve zırh korumasıyla öne çıkan ana muharebe tankı."
+  },
+  {
+    "modelName": "T-90",
+    "model3dUrl": "",
+    "category": "Ana Muharebe Tankı",
+    "origin": "Rusya",
+    "speed": "60 km/s",
+    "range": "550 km",
+    "armament": "125mm Yivsiz Top, Relikt ERA",
+    "description": "Düşük profilli ve reaktif zırhlı ana muharebe tankı."
+  },
+  {
+    "modelName": "F-16",
+    "model3dUrl": "",
+    "category": "Çok Maksatlı Av Uçağı",
+    "origin": "ABD / Türkiye",
+    "speed": "Mach 2.05",
+    "range": "4.220 km",
+    "armament": "Havadan Havaya & Hassas Hava-Yer Mühimmatları",
+    "description": "Hava hakimiyeti ve hassas taarruz görevleri icra eden çok maksatlı savaş uçağı."
+  },
+  {
+    "modelName": "F-35",
+    "model3dUrl": "",
+    "category": "5. Nesil Hayalet Avcı Uçağı",
+    "origin": "ABD",
+    "speed": "Mach 1.6",
+    "range": "2.800 km",
+    "armament": "Dâhili İstasyon Havadan Havaya & Taarruz Mühimmatları",
+    "description": "Düşük radar görünürlüğü ve gelişmiş sensör füzyonuna sahip 5. nesil savaş uçağı."
+  },
+  {
+    "modelName": "KAAN",
+    "model3dUrl": "",
+    "category": "5. Nesil Muharip Uçak",
+    "origin": "Türkiye",
+    "speed": "Mach 1.8",
+    "range": "3.000 km",
+    "armament": "GÖKTUĞ Serisi, SOM-J, Hassas Mühimmatlar",
+    "description": "Çift motorlu, düşük görünürlüklü ve yeni nesil aviyoniklere sahip milli muharip uçak."
+  },
+  {
+    "modelName": "Bayraktar TB2",
+    "model3dUrl": "",
+    "category": "Taktik SİHA",
+    "origin": "Türkiye",
+    "speed": "220 km/s",
+    "range": "300 km (Veri Bağı)",
+    "armament": "MAM-L, MAM-C, CİRİT",
+    "description": "Keşif, gözetleme ve hassas taarruz görevlerinde kullanılan insansız hava aracı."
+  },
+  {
+    "modelName": "Bayraktar Akıncı",
+    "model3dUrl": "",
+    "category": "Taarruzi TİHA",
+    "origin": "Türkiye",
+    "speed": "360 km/s",
+    "range": "7.500 km",
+    "armament": "SOM Seyir Füzesi, ÇAKIR, GÖKDOĞAN, KGK",
+    "description": "Yüksek faydalı yük kapasitesine ve uzun havada kalış süresine sahip stratejik TİHA."
+  }
+]

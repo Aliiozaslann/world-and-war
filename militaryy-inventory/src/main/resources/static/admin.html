@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World and War — Komuta & 3D Envanter Yönetim Merkezi (Admin)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    <style>
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-black">
+
+<!-- Giriş Kilidi Modalı -->
+<div id="authOverlay" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-amber-500/40 rounded-3xl p-8 shadow-[0_0_60px_rgba(245,158,11,0.15)]">
+        <div class="flex items-center space-x-3 mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 text-xl">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 block">GÜVENLİ ERİŞİM</span>
+                <h2 class="text-xl font-black tracking-wide">W&W Komuta Merkezi</h2>
+            </div>
+        </div>
+        <p class="text-xs text-slate-400 mb-5 leading-relaxed">
+            PostgreSQL askeri envanter ve 3D platform kataloğunda değişiklik yapmak için yönetici erişim anahtarını girin.
+        </p>
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Yönetici Anahtarı</label>
+                <input type="password" id="adminKeyInput" required placeholder="••••••••••••"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-amber-500 font-mono">
+            </div>
+            <div id="authError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3.5 py-2.5"></div>
+            <button type="submit" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-widest rounded-xl transition shadow-lg">
+                Sisteme Giriş Yap
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Silah 3D Model & Teknik Detay Düzenleme Modalı -->
+<div id="weaponSpecModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-slate-900 border-2 border-amber-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto space-y-5">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 block">3D PLATFORM MODELİ & İSTİHBARAT KARTI</span>
+                    <h3 id="wsModalTitle" class="text-lg font-black text-slate-100">Silah Adı</h3>
+                </div>
+            </div>
+            <button type="button" onclick="closeWeaponSpecModal()" class="text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Canlı 3D Model Önizleme -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+            <div id="wsPreviewBox" class="h-60 rounded-xl bg-[radial-gradient(circle_at_center,_#1e293b_0%,_#020617_100%)] border border-dashed border-slate-700 flex flex-col items-center justify-center overflow-hidden relative">
+                <model-viewer id="wsModelPreview"
+                              src=""
+                              alt="3D Önizleme"
+                              auto-rotate
+                              auto-rotate-delay="0"
+                              rotation-per-second="24deg"
+                              camera-controls
+                              shadow-intensity="1"
+                              exposure="1.15"
+                              environment-image="neutral"
+                              interaction-prompt="none"
+                              class="hidden w-full h-full">
+                </model-viewer>
+                <div id="wsPreviewPlaceholder" class="text-center text-slate-500 text-xs space-y-2 px-4">
+                    <i class="fa-solid fa-cubes text-3xl text-slate-600"></i>
+                    <p>Henüz 3D model yüklenmemiş (.glb veya .gltf dosyası seçin ya da URL yapıştırın)</p>
+                </div>
+                <div id="wsUploadingBadge" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center space-y-2 z-20">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl text-amber-400"></i>
+                    <span class="text-xs font-mono text-amber-300">3D Model Sunucuya Yükleniyor...</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mt-3">
+                <input type="text" id="wsModelUrl" oninput="previewWeapon3dModel(this.value)" placeholder="3D Model URL (.glb / .gltf)"
+                       class="sm:col-span-8 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 focus:outline-none focus:border-amber-500 font-mono">
+                <label class="sm:col-span-4 cursor-pointer bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 rounded-xl px-3 py-2 text-xs font-bold flex items-center justify-center space-x-2 transition">
+                    <i class="fa-solid fa-upload"></i>
+                    <span>.GLB Yükle</span>
+                    <input type="file" id="wsFileInput" accept=".glb,.gltf" onchange="uploadWeaponModelFile(this)" class="hidden">
+                </label>
+            </div>
+        </div>
+
+        <!-- Teknik Özellik Alanları (Opsiyonel) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Kategori / Sınıf</label>
+                <input type="text" id="wsCategory" placeholder="Örn: 5. Nesil Hayalet Avcı Uçağı"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Menşe / Üretici</label>
+                <input type="text" id="wsOrigin" placeholder="Örn: Türkiye (TUSAŞ)"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Azami Hız</label>
+                <input type="text" id="wsSpeed" placeholder="Örn: Mach 1.8 (2.222 km/s)"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Operasyonel Menzil</label>
+                <input type="text" id="wsRange" placeholder="Örn: 3.000 km"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Ana Silahlanma & Mühimmat Yükü</label>
+                <input type="text" id="wsArmament" placeholder="Örn: Gökdoğan, Bozdoğan, SOM-J, Tolun"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-amber-400 focus:outline-none focus:border-amber-500">
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Taktik ve Operasyonel İstihbarat Açıklaması</label>
+                <textarea id="wsDescription" rows="2" placeholder="Boş bırakılırsa otomatik sistem açıklaması kullanılır..."
+                          class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 focus:outline-none focus:border-amber-500"></textarea>
+            </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+            <button type="button" onclick="deleteWeaponSpecFromDb()" class="px-3.5 py-2 bg-rose-600/15 hover:bg-rose-600/25 text-rose-300 border border-rose-500/40 rounded-xl text-xs font-bold transition">
+                Kartı Sıfırla
+            </button>
+            <div class="flex items-center space-x-2.5">
+                <button type="button" onclick="closeWeaponSpecModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition">
+                    İptal
+                </button>
+                <button type="button" onclick="saveWeaponSpecToDb()" class="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-black uppercase tracking-wider transition shadow-lg">
+                    3D Model & Kartı Kaydet
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Üst Bar -->
+<header class="border-b border-slate-800/80 bg-slate-900/80 backdrop-blur sticky top-0 z-30 px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+        <i class="fa-solid fa-database text-amber-500 text-xl"></i>
+        <div>
+            <h1 class="text-sm sm:text-base font-black uppercase tracking-widest text-slate-100">World and War — Admin</h1>
+            <span class="text-[10px] font-mono text-emerald-400 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> PostgreSQL + 3D Motor Aktif
+            </span>
+        </div>
+    </div>
+
+    <div class="flex items-center space-x-2.5">
+        <button onclick="exportAllJson()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition flex items-center space-x-2">
+            <i class="fa-solid fa-download text-amber-400"></i>
+            <span class="hidden sm:inline">JSON Yedek İndir</span>
+        </button>
+        <a href="/" target="_blank" class="px-3.5 py-2 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/40 rounded-xl text-xs font-bold transition flex items-center space-x-2">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span class="hidden sm:inline">Canlı Site</span>
+        </a>
+        <button onclick="logoutAdmin()" class="px-3 py-2 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 rounded-xl text-xs font-bold transition" title="Çıkış Yap">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</header>
+
+<!-- Bildirim Toast -->
+<div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3.5 rounded-2xl border text-xs font-bold shadow-2xl flex items-center space-x-2.5 transition-all"></div>
+
+<!-- Ana İçerik -->
+<div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 p-5 max-w-[1600px] w-full mx-auto">
+
+    <!-- Sol Liste -->
+    <aside class="lg:col-span-3 bg-slate-900/70 border border-slate-800 rounded-2xl p-4 flex flex-col h-[420px] lg:h-[calc(100vh-105px)] lg:sticky lg:top-20">
+        <button onclick="startNewCountry()" class="w-full mb-3 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition flex items-center justify-center space-x-2 shadow-lg">
+            <i class="fa-solid fa-plus"></i>
+            <span>Yeni Ülke Ekle</span>
+        </button>
+
+        <div class="relative mb-3">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
+            <input type="text" id="adminSearch" oninput="renderCountrySidebar()" placeholder="Ülke veya ID ara..."
+                   class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div id="adminCountryList" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
+    </aside>
+
+    <!-- Sağ Editör -->
+    <main class="lg:col-span-9 space-y-5" id="editorPanel">
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-10 text-center text-slate-500 text-sm">
+            Düzenlemek için soldan bir ülke seçin veya yeni ülke ekleyin.
+        </div>
+    </main>
+
+</div>
+
+<script>
+    let adminKey = sessionStorage.getItem('waw_admin_key') || '';
+    let countries = [];
+    let weaponSpecsMap = {};
+    let currentCountry = null;
+    let editingWeaponName = '';
+    let isNewRecord = false;
+    let activeForceTab = 'landForces';
+
+    const FORCE_SCHEMA = {
+        landForces: {
+            label: 'Kara Kuvvetleri',
+            icon: 'fa-shield-halved',
+            categories: [
+                { key: 'mainBattleTanks', title: 'Ana Muharebe Tankları (MBT)' },
+                { key: 'armoredVehicles', title: 'Zırhlı Muharebe & Taşıyıcılar' },
+                { key: 'selfPropelledArtillery', title: 'Kundağı Motorlu Obüsler' },
+                { key: 'rocketArtillery', title: 'Çok Namlulu Roketatar / ÇNRA' }
+            ]
+        },
+        airForces: {
+            label: 'Hava Kuvvetleri',
+            icon: 'fa-jet-fighter',
+            categories: [
+                { key: 'fighterAircraft', title: 'Av / Muharebe Uçakları' },
+                { key: 'attackHelicopters', title: 'Taarruz Helikopterleri' },
+                { key: 'ucavAndDrones', title: 'SİHA ve İHA Filosu' },
+                { key: 'transportAndTanker', title: 'Nakliye & Tanker Uçaklar' }
+            ]
+        },
+        navalForces: {
+            label: 'Deniz Kuvvetleri',
+            icon: 'fa-ship',
+            categories: [
+                { key: 'aircraftCarriers', title: 'Uçak & Amfibi Hücum Gemileri (LHD)' },
+                { key: 'submarines', title: 'Denizaltılar' },
+                { key: 'destroyersAndFrigates', title: 'Muhrip & Fırkateynler' },
+                { key: 'corvettesAndPatrol', title: 'Korvet, Hücumbot & Devriye' }
+            ]
+        },
+        airDefense: {
+            label: 'Hava Savunma',
+            icon: 'fa-satellite-dish',
+            categories: [
+                { key: 'strategicLongRange', title: 'Stratejik Uzun Menzilli SAM' },
+                { key: 'mediumShortRange', title: 'Orta & Alçak İrtifa Sistemleri' },
+                { key: 'pointDefenseAndGun', title: 'Nokta Savunma & Uçaksavar Top' }
+            ]
+        }
+    };
+
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function normalizeSearchKey(str) {
+        return String(str ?? '').toLowerCase().replace(/[^a-z0-9ğüşıöç]/gi, '');
+    }
+
+    function showToast(msg, type = 'success') {
+        const t = document.getElementById('toast');
+        t.className = `fixed bottom-5 right-5 z-50 px-5 py-3.5 rounded-2xl border text-xs font-bold shadow-2xl flex items-center space-x-2.5 ${
+            type === 'error'
+                ? 'bg-rose-950/95 border-rose-500 text-rose-200'
+                : 'bg-emerald-950/95 border-emerald-500 text-emerald-200'
+        }`;
+        t.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${msg}</span>`;
+        t.classList.remove('hidden');
+        setTimeout(() => t.classList.add('hidden'), 3600);
+    }
+
+    async function verifyKey(key) {
+        const res = await fetch('/api/countries/admin/verify', {
+            method: 'POST',
+            headers: { 'X-Admin-Key': key }
+        });
+        return res.ok;
+    }
+
+    async function handleLogin(e) {
+        e.preventDefault();
+        const input = document.getElementById('adminKeyInput').value.trim();
+        const errBox = document.getElementById('authError');
+        errBox.classList.add('hidden');
+
+        if (await verifyKey(input)) {
+            adminKey = input;
+            sessionStorage.setItem('waw_admin_key', adminKey);
+            document.getElementById('authOverlay').classList.add('hidden');
+            await loadWeaponSpecs();
+            await loadAllCountries();
+        } else {
+            errBox.textContent = 'Hatalı yönetici anahtarı!';
+            errBox.classList.remove('hidden');
+        }
+    }
+
+    function logoutAdmin() {
+        sessionStorage.removeItem('waw_admin_key');
+        location.reload();
+    }
+
+    async function loadWeaponSpecs() {
+        try {
+            const res = await fetch('/api/weapons');
+            if (!res.ok) return;
+            const list = await res.json();
+            const map = {};
+            list.forEach(w => {
+                if (w && w.modelName) map[w.modelName.toLowerCase().trim()] = w;
+            });
+            weaponSpecsMap = map;
+        } catch (e) {
+            console.warn('Silah kataloğu çekilemedi:', e);
+        }
+    }
+
+    async function loadAllCountries(selectId = null) {
+        const res = await fetch('/api/countries');
+        countries = await res.json();
+        renderCountrySidebar();
+
+        if (selectId) {
+            selectCountry(selectId);
+        } else if (countries.length > 0 && !currentCountry) {
+            const tr = countries.find(c => c.id === 'turkey') || countries[0];
+            selectCountry(tr.id);
+        }
+    }
+
+    function renderCountrySidebar() {
+        const term = (document.getElementById('adminSearch').value || '').toLowerCase().trim();
+        const list = document.getElementById('adminCountryList');
+        const filtered = countries.filter(c =>
+            c.name.toLowerCase().includes(term) || c.id.toLowerCase().includes(term)
+        );
+
+        list.innerHTML = filtered.map(c => {
+            const active = currentCountry && !isNewRecord && currentCountry.id === c.id;
+            return `
+                <div onclick="selectCountry('${encodeURIComponent(c.id)}')"
+                     class="p-2.5 rounded-xl border cursor-pointer transition flex items-center justify-between ${
+                active
+                    ? 'bg-slate-800 border-amber-500/80 text-amber-300'
+                    : 'bg-slate-950/50 border-slate-800/80 hover:bg-slate-800/50 text-slate-300'
+            }">
+                    <div class="flex items-center space-x-2.5 truncate">
+                        <span class="text-[11px] font-mono font-bold text-amber-500 w-6">#${c.rank}</span>
+                        <img src="https://flagcdn.com/w40/${escapeHtml(c.flagCode)}.png" class="w-5 h-3.5 rounded object-cover shrink-0">
+                        <span class="text-xs font-semibold truncate">${escapeHtml(c.name)}</span>
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-500">${escapeHtml(c.id)}</span>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function createEmptyCountry() {
+        return {
+            id: '',
+            rank: countries.length + 1,
+            name: '',
+            flagCode: 'tr',
+            activePersonnel: 0,
+            landForces: { mainBattleTanks: {}, armoredVehicles: {}, selfPropelledArtillery: {}, rocketArtillery: {} },
+            airForces: { fighterAircraft: {}, attackHelicopters: {}, ucavAndDrones: {}, transportAndTanker: {} },
+            navalForces: { aircraftCarriers: {}, submarines: {}, destroyersAndFrigates: {}, corvettesAndPatrol: {} },
+            airDefense: { strategicLongRange: {}, mediumShortRange: {}, pointDefenseAndGun: {} }
+        };
+    }
+
+    function normalizeCountryObject(raw) {
+        const base = createEmptyCountry();
+        const merged = { ...base, ...JSON.parse(JSON.stringify(raw)) };
+        Object.keys(FORCE_SCHEMA).forEach(forceKey => {
+            if (!merged[forceKey]) merged[forceKey] = {};
+            FORCE_SCHEMA[forceKey].categories.forEach(cat => {
+                if (!merged[forceKey][cat.key]) merged[forceKey][cat.key] = {};
+            });
+        });
+        return merged;
+    }
+
+    function selectCountry(encodedId) {
+        const id = decodeURIComponent(encodedId);
+        const found = countries.find(c => c.id === id);
+        if (!found) return;
+        isNewRecord = false;
+        currentCountry = normalizeCountryObject(found);
+        renderCountrySidebar();
+        renderEditor();
+    }
+
+    function startNewCountry() {
+        isNewRecord = true;
+        currentCountry = createEmptyCountry();
+        renderCountrySidebar();
+        renderEditor();
+    }
+
+    function switchForceTab(tabKey) {
+        activeForceTab = tabKey;
+        renderEditor();
+    }
+
+    function updateBasicField(field, value) {
+        if (!currentCountry) return;
+        if (field === 'rank' || field === 'activePersonnel') {
+            currentCountry[field] = parseInt(value, 10) || 0;
+        } else {
+            currentCountry[field] = value;
+        }
+        if (field === 'flagCode' || field === 'name') {
+            renderEditor();
+        }
+    }
+
+    // --- HAZIR SİLAH KATALOĞUNDA ARAMA & SEÇİM ---
+    function filterCatalogDropdown(catKey, query) {
+        const selectEl = document.getElementById(`catalog_select_${catKey}`);
+        if (!selectEl) return;
+
+        const cleanQuery = normalizeSearchKey(query);
+        const allSpecs = Object.values(weaponSpecsMap)
+            .sort((a, b) => a.modelName.localeCompare(b.modelName, 'tr'));
+
+        const matches = cleanQuery
+            ? allSpecs.filter(w => normalizeSearchKey(w.modelName).includes(cleanQuery))
+            : allSpecs;
+
+        const limited = matches.slice(0, 80);
+        selectEl.innerHTML = `<option value="">— ${matches.length} sonuç bulundu, seçmek için tıklayın —</option>` +
+            limited.map(w => {
+                const tag3d = w.model3dUrl ? ' [3D Hazır]' : '';
+                return `<option value="${escapeHtml(w.modelName)}">${escapeHtml(w.modelName)}${tag3d}</option>`;
+            }).join('');
+
+        if (matches.length > 0 && cleanQuery) {
+            selectEl.selectedIndex = 1;
+            applyCatalogSelection(catKey, selectEl.value);
+        }
+    }
+
+    function applyCatalogSelection(catKey, selectedName) {
+        if (!selectedName) return;
+        const nameInput = document.getElementById(`new_name_${catKey}`);
+        const modelInput = document.getElementById(`new_model_${catKey}`);
+        if (nameInput) nameInput.value = selectedName;
+
+        const spec = weaponSpecsMap[selectedName.toLowerCase().trim()];
+        if (modelInput) {
+            modelInput.value = (spec && spec.model3dUrl) ? spec.model3dUrl : '';
+        }
+    }
+
+    // --- 3D MODEL (.GLB / .GLTF) SUNUCUYA YÜKLEME ---
+    async function uploadModelToServer(file) {
+        const lower = (file.name || '').toLowerCase();
+        if (!lower.endsWith('.glb') && !lower.endsWith('.gltf')) {
+            throw new Error('Sadece .glb veya .gltf 3D model dosyaları yüklenebilir!');
+        }
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const res = await fetch('/api/weapons/upload-model', {
+            method: 'POST',
+            headers: { 'X-Admin-Key': adminKey },
+            body: formData
+        });
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.error || '3D model yüklenemedi (Dosya boyutu 50MB sınırını aşmış olabilir)');
+        }
+        const data = await res.json();
+        return data.model3dUrl;
+    }
+
+    async function uploadQuickModel(catKey, inputEl) {
+        const file = inputEl.files && inputEl.files[0];
+        if (!file) return;
+
+        showToast('3D model yükleniyor, lütfen bekleyin...');
+        try {
+            const model3dUrl = await uploadModelToServer(file);
+            const urlInput = document.getElementById(`new_model_${catKey}`);
+            if (urlInput) urlInput.value = model3dUrl;
+            showToast('3D model yüklendi! Şimdi "+ Ekle" butonuna basabilirsiniz.');
+        } catch (err) {
+            showToast(err.message, 'error');
+        } finally {
+            inputEl.value = '';
+        }
+    }
+
+    async function addEquipment(forceKey, catKey) {
+        const nameInput = document.getElementById(`new_name_${catKey}`);
+        const countInput = document.getElementById(`new_count_${catKey}`);
+        const modelInput = document.getElementById(`new_model_${catKey}`);
+        const name = (nameInput.value || '').trim();
+        const count = parseInt(countInput.value, 10);
+        const model3dUrl = (modelInput ? modelInput.value : '').trim();
+
+        if (!name) {
+            showToast('Lütfen platform adını girin veya katalogdan seçin!', 'error');
+            return;
+        }
+        if (isNaN(count) || count < 0) {
+            showToast('Geçerli bir adet girin!', 'error');
+            return;
+        }
+
+        currentCountry[forceKey][catKey][name] = count;
+
+        if (model3dUrl) {
+            try {
+                const existing = weaponSpecsMap[name.toLowerCase()] || {};
+                const payload = {
+                    modelName: name,
+                    model3dUrl: model3dUrl,
+                    category: existing.category || '',
+                    origin: existing.origin || '',
+                    speed: existing.speed || '',
+                    range: existing.range || '',
+                    armament: existing.armament || '',
+                    description: existing.description || ''
+                };
+                const res = await fetch('/api/weapons', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Admin-Key': adminKey
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('3D model veritabanına kaydedilemedi');
+                await loadWeaponSpecs();
+                showToast(`"${name}" eklendi ve 3D modeli kaydedildi! Envanter için "Değişiklikleri Kaydet"e basın.`);
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        renderEditor();
+    }
+
+    function updateEquipmentCount(forceKey, catKey, encodedModelName, newCount) {
+        const modelName = decodeURIComponent(encodedModelName);
+        const val = parseInt(newCount, 10);
+        currentCountry[forceKey][catKey][modelName] = isNaN(val) || val < 0 ? 0 : val;
+        renderEditor();
+    }
+
+    function renameEquipment(forceKey, catKey, index, newName) {
+        const trimmed = newName.trim();
+        if (!trimmed) {
+            renderEditor();
+            return;
+        }
+        const entries = Object.entries(currentCountry[forceKey][catKey]);
+        const rebuilt = {};
+        entries.forEach(([k, v], i) => {
+            if (i === index) {
+                rebuilt[trimmed] = v;
+            } else {
+                rebuilt[k] = v;
+            }
+        });
+        currentCountry[forceKey][catKey] = rebuilt;
+        renderEditor();
+    }
+
+    function removeEquipment(forceKey, catKey, encodedModelName) {
+        const modelName = decodeURIComponent(encodedModelName);
+        delete currentCountry[forceKey][catKey][modelName];
+        renderEditor();
+    }
+
+    // --- 3D SİLAH MODELİ & KART MODALI İŞLEMLERİ ---
+    function openWeaponSpecModal(encodedModelName) {
+        const modelName = decodeURIComponent(encodedModelName);
+        editingWeaponName = modelName;
+        const existing = weaponSpecsMap[modelName.toLowerCase().trim()] || {};
+
+        document.getElementById('wsModalTitle').innerText = modelName;
+        document.getElementById('wsModelUrl').value = existing.model3dUrl || '';
+        document.getElementById('wsCategory').value = existing.category || '';
+        document.getElementById('wsOrigin').value = existing.origin || '';
+        document.getElementById('wsSpeed').value = existing.speed || '';
+        document.getElementById('wsRange').value = existing.range || '';
+        document.getElementById('wsArmament').value = existing.armament || '';
+        document.getElementById('wsDescription').value = existing.description || '';
+
+        previewWeapon3dModel(existing.model3dUrl || '');
+        document.getElementById('weaponSpecModal').classList.remove('hidden');
+    }
+
+    function closeWeaponSpecModal() {
+        const viewer = document.getElementById('wsModelPreview');
+        if (viewer) viewer.removeAttribute('src');
+        document.getElementById('weaponSpecModal').classList.add('hidden');
+        editingWeaponName = '';
+    }
+
+    function previewWeapon3dModel(url) {
+        const viewer = document.getElementById('wsModelPreview');
+        const placeholder = document.getElementById('wsPreviewPlaceholder');
+        const clean = (url || '').trim();
+
+        if (clean) {
+            viewer.setAttribute('src', clean);
+            viewer.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+        } else {
+            viewer.removeAttribute('src');
+            viewer.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+        }
+    }
+
+    async function uploadWeaponModelFile(inputEl) {
+        const file = inputEl.files && inputEl.files[0];
+        if (!file) return;
+
+        const badge = document.getElementById('wsUploadingBadge');
+        badge.classList.remove('hidden');
+
+        try {
+            const model3dUrl = await uploadModelToServer(file);
+            document.getElementById('wsModelUrl').value = model3dUrl;
+            previewWeapon3dModel(model3dUrl);
+            showToast('3D model yüklendi! Kaydetmek için "3D Model & Kartı Kaydet"e basın.');
+        } catch (err) {
+            showToast(err.message, 'error');
+        } finally {
+            badge.classList.add('hidden');
+            inputEl.value = '';
+        }
+    }
+
+    async function saveWeaponSpecToDb() {
+        if (!editingWeaponName) return;
+
+        const payload = {
+            modelName: editingWeaponName,
+            model3dUrl: document.getElementById('wsModelUrl').value.trim(),
+            category: document.getElementById('wsCategory').value.trim(),
+            origin: document.getElementById('wsOrigin').value.trim(),
+            speed: document.getElementById('wsSpeed').value.trim(),
+            range: document.getElementById('wsRange').value.trim(),
+            armament: document.getElementById('wsArmament').value.trim(),
+            description: document.getElementById('wsDescription').value.trim()
+        };
+
+        try {
+            const res = await fetch('/api/weapons', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Admin-Key': adminKey
+                },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('3D platform kartı kaydedilemedi');
+
+            await loadWeaponSpecs();
+            closeWeaponSpecModal();
+            renderEditor();
+            showToast(`"${payload.modelName}" 3D modeli ve teknik kartı kaydedildi!`);
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    async function deleteWeaponSpecFromDb() {
+        if (!editingWeaponName) return;
+        try {
+            await fetch(`/api/weapons?modelName=${encodeURIComponent(editingWeaponName)}`, {
+                method: 'DELETE',
+                headers: { 'X-Admin-Key': adminKey }
+            });
+            await loadWeaponSpecs();
+            closeWeaponSpecModal();
+            renderEditor();
+            showToast('Platform 3D kartı sıfırlandı.');
+        } catch (err) {
+            showToast('Sıfırlama hatası', 'error');
+        }
+    }
+
+    async function saveCountryToServer() {
+        if (!currentCountry) return;
+        const id = (currentCountry.id || '').trim().toLowerCase();
+        const name = (currentCountry.name || '').trim();
+
+        if (!id || !name) {
+            showToast('Ülke ID ve Ülke Adı alanları zorunludur!', 'error');
+            return;
+        }
+
+        currentCountry.id = id;
+        const url = isNewRecord ? '/api/countries' : `/api/countries/${encodeURIComponent(id)}`;
+        const method = isNewRecord ? 'POST' : 'PUT';
+
+        try {
+            const res = await fetch(url, {
+                method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Admin-Key': adminKey
+                },
+                body: JSON.stringify(currentCountry)
+            });
+
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                throw new Error(err.error || 'Kaydetme başarısız');
+            }
+
+            const saved = await res.json();
+            isNewRecord = false;
+            showToast(`${saved.name} başarıyla PostgreSQL veritabanına kaydedildi!`);
+            await loadAllCountries(saved.id);
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    async function deleteCurrentCountry() {
+        if (!currentCountry || isNewRecord) return;
+        if (!confirm(`"${currentCountry.name}" ülkesini veritabanından kalıcı olarak silmek istediğinize emin misiniz?`)) {
+            return;
+        }
+
+        try {
+            const res = await fetch(`/api/countries/${encodeURIComponent(currentCountry.id)}`, {
+                method: 'DELETE',
+                headers: { 'X-Admin-Key': adminKey }
+            });
+            if (!res.ok) throw new Error('Silme işlemi başarısız');
+
+            showToast(`${currentCountry.name} silindi.`);
+            currentCountry = null;
+            await loadAllCountries();
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    function exportAllJson() {
+        const blob = new Blob([JSON.stringify(countries, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `countries_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function renderEditor() {
+        const panel = document.getElementById('editorPanel');
+        if (!currentCountry) return;
+
+        const forceTabsHtml = Object.entries(FORCE_SCHEMA).map(([key, cfg]) => `
+            <button type="button" onclick="switchForceTab('${key}')"
+                    class="px-4 py-2.5 rounded-xl border text-xs font-bold uppercase tracking-wider transition flex items-center space-x-2 ${
+            activeForceTab === key
+                ? 'bg-amber-500/15 border-amber-500/60 text-amber-400'
+                : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'
+        }">
+                <i class="fa-solid ${cfg.icon}"></i>
+                <span>${cfg.label}</span>
+            </button>
+        `).join('');
+
+        const catalogOptionsHtml = Object.values(weaponSpecsMap)
+            .sort((a, b) => a.modelName.localeCompare(b.modelName, 'tr'))
+            .slice(0, 80)
+            .map(w => {
+                const tag3d = w.model3dUrl ? ' [3D Hazır]' : '';
+                return `<option value="${escapeHtml(w.modelName)}">${escapeHtml(w.modelName)}${tag3d}</option>`;
+            }).join('');
+
+        const activeForce = FORCE_SCHEMA[activeForceTab];
+        const categoriesHtml = activeForce.categories.map(cat => {
+            const mapObj = currentCountry[activeForceTab][cat.key] || {};
+            const entries = Object.entries(mapObj);
+
+            const rowsHtml = entries.length === 0
+                ? `<div class="text-xs text-slate-500 italic py-2">Bu kategoride kayıtlı platform yok.</div>`
+                : entries.map(([model, count], idx) => {
+                    const encoded = encodeURIComponent(model);
+                    const has3d = Boolean(weaponSpecsMap[model.toLowerCase().trim()]?.model3dUrl);
+                    return `
+                    <div class="grid grid-cols-12 gap-1.5 items-center bg-slate-950/70 border border-slate-800 rounded-xl p-2">
+                        <input type="text" value="${escapeHtml(model)}"
+                               onchange="renameEquipment('${activeForceTab}', '${cat.key}', ${idx}, this.value)"
+                               class="col-span-6 sm:col-span-7 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
+                        <input type="number" min="0" value="${count}"
+                               onchange="updateEquipmentCount('${activeForceTab}', '${cat.key}', '${encoded}', this.value)"
+                               class="col-span-3 sm:col-span-3 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-amber-400 font-mono font-bold text-right focus:outline-none focus:border-amber-500">
+                        <button type="button" onclick="openWeaponSpecModal('${encoded}')" title="${has3d ? '3D Model & Kartı Düzenle (3D Model Yüklü)' : '3D Model (.glb) Ekle'}"
+                                class="col-span-2 sm:col-span-1 ${has3d ? 'text-emerald-400 bg-emerald-500/15 border border-emerald-500/40' : 'text-amber-400 hover:text-amber-300 bg-slate-900 border border-slate-800'} rounded-lg flex justify-center py-1.5 transition">
+                            <i class="fa-solid fa-cube text-xs"></i>
+                        </button>
+                        <button type="button" onclick="removeEquipment('${activeForceTab}', '${cat.key}', '${encoded}')" title="Sil"
+                                class="col-span-1 text-rose-400 hover:text-rose-300 flex justify-center py-1.5">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                }).join('');
+
+            return `
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                        <h4 class="text-xs font-black uppercase tracking-wider text-slate-200">${cat.title}</h4>
+                        <span class="text-[11px] font-mono text-amber-400">
+                            Toplam: ${Object.values(mapObj).reduce((a, b) => a + Number(b || 0), 0).toLocaleString()}
+                        </span>
+                    </div>
+
+                    <div class="space-y-2">${rowsHtml}</div>
+
+                    <!-- Hazır Katalog Arama & Seçim + Yeni Platform Ekleme -->
+                    <div class="space-y-2 pt-3 border-t border-slate-800/80">
+                        <div class="grid grid-cols-12 gap-2">
+                            <div class="relative col-span-5">
+                                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-amber-400/70 text-[10px]"></i>
+                                <input type="text" oninput="filterCatalogDropdown('${cat.key}', this.value)" placeholder="Katalogda ara (örn: s300)..."
+                                       class="w-full bg-slate-900 border border-amber-500/30 rounded-xl pl-7 pr-2.5 py-1.5 text-[11px] text-amber-200 placeholder-slate-500 focus:outline-none focus:border-amber-500">
+                            </div>
+                            <select id="catalog_select_${cat.key}" onchange="applyCatalogSelection('${cat.key}', this.value)"
+                                    class="col-span-7 bg-slate-900 border border-amber-500/30 rounded-xl px-2.5 py-1.5 text-[11px] text-amber-300 focus:outline-none focus:border-amber-500">
+                                <option value="">— Hazır Silah Seç —</option>
+                                ${catalogOptionsHtml}
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-12 gap-2">
+                            <input type="text" id="new_name_${cat.key}" placeholder="Yeni model / sistem adı..."
+                                   class="col-span-7 sm:col-span-8 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                            <input type="number" min="0" id="new_count_${cat.key}" placeholder="Adet"
+                                   class="col-span-3 sm:col-span-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 font-mono text-right focus:outline-none focus:border-emerald-500">
+                            <button type="button" onclick="addEquipment('${activeForceTab}', '${cat.key}')"
+                                    class="col-span-2 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 rounded-xl text-xs font-bold transition">
+                                + Ekle
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-12 gap-2">
+                            <input type="text" id="new_model_${cat.key}" placeholder="(Opsiyonel) 3D Model (.glb) URL yapıştırın veya sağdan seçin..."
+                                   class="col-span-8 sm:col-span-9 bg-slate-950/70 border border-slate-800/80 rounded-xl px-3 py-1.5 text-[11px] font-mono text-slate-300 placeholder-slate-500 focus:outline-none focus:border-amber-500">
+                            <label class="col-span-4 sm:col-span-3 cursor-pointer bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-xl px-2 py-1.5 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition">
+                                <i class="fa-solid fa-cube"></i>
+                                <span>.GLB Seç</span>
+                                <input type="file" accept=".glb,.gltf" onchange="uploadQuickModel('${cat.key}', this)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        panel.innerHTML = `
+            <!-- Genel Bilgiler -->
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-800">
+                    <div class="flex items-center space-x-3.5">
+                        <img src="https://flagcdn.com/w80/${escapeHtml(currentCountry.flagCode || 'un')}.png" class="w-14 h-10 rounded-lg border border-slate-700 object-cover">
+                        <div>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">
+                                ${isNewRecord ? 'YENİ ÜLKE KAYDI' : 'ÜLKE KİMLİK & GENEL PARAMETRELER'}
+                            </span>
+                            <h2 class="text-2xl font-black text-slate-100">${escapeHtml(currentCountry.name || 'Yeni Ülke')}</h2>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        ${!isNewRecord ? `
+                            <button type="button" onclick="deleteCurrentCountry()" class="px-4 py-2.5 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-xl text-xs font-bold uppercase tracking-wider transition flex items-center space-x-2">
+                                <i class="fa-solid fa-trash"></i>
+                                <span>Ülkeyi Sil</span>
+                            </button>
+                        ` : ''}
+                        <button type="button" onclick="saveCountryToServer()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-black uppercase tracking-wider transition shadow-lg flex items-center space-x-2">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Değişiklikleri Kaydet</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Ülke ID (İngilizce)</label>
+                        <input type="text" value="${escapeHtml(currentCountry.id)}" ${!isNewRecord ? 'disabled' : ''}
+                               onchange="updateBasicField('id', this.value)" placeholder="örn: turkey"
+                               class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-mono text-slate-200 disabled:opacity-50 focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Ülke Adı</label>
+                        <input type="text" value="${escapeHtml(currentCountry.name)}"
+                               onchange="updateBasicField('name', this.value)" placeholder="örn: Türkiye"
+                               class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Global Sıralama (#)</label>
+                        <input type="number" min="1" value="${currentCountry.rank}"
+                               onchange="updateBasicField('rank', this.value)"
+                               class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-mono text-amber-400 font-bold focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Bayrak Kodu (ISO-2)</label>
+                        <input type="text" maxlength="2" value="${escapeHtml(currentCountry.flagCode)}"
+                               onchange="updateBasicField('flagCode', this.value.toLowerCase())" placeholder="tr"
+                               class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-mono text-slate-200 uppercase focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div class="sm:col-span-2 lg:col-span-5">
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Aktif Askeri Personel Sayısı</label>
+                        <input type="number" min="0" value="${currentCountry.activePersonnel}"
+                               onchange="updateBasicField('activePersonnel', this.value)"
+                               class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-amber-400 focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kuvvet Sekmeleri -->
+            <div class="flex flex-wrap gap-2">
+                ${forceTabsHtml}
+            </div>
+
+            <!-- Envanter Kategorileri -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                ${categoriesHtml}
+            </div>
+        `;
+    }
+
+    (async function bootstrap() {
+        if (adminKey && await verifyKey(adminKey)) {
+            document.getElementById('authOverlay').classList.add('hidden');
+            await loadWeaponSpecs();
+            await loadAllCountries();
+        }
+    })();
+</script>
+</body>
+</html>

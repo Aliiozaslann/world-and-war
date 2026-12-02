@@ -5,26 +5,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e4194b29-a866-4844-8f00-a813aec099a4" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/java/config/WeaponCatalogSeeder.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/java/config/WebConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/java/controller/WeaponSpecController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/java/model/WeaponSpec.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/java/repository/CountryRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/java/repository/WeaponSpecRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/resources/data/weapons.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/resources/static/admin.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/resources/static/tactical-map-engine.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/googled03dedb65adf5971 (1).html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/googled03dedb65adf5971 (2).html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/militaryy-inventory/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/militaryy-inventory/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/militaryy-inventory/src/main/java/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/java/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/militaryy-inventory/src/main/java/controller/CountryController.java" beforeDir="false" afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/java/controller/CountryController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/militaryy-inventory/src/main/java/model/AirDefense.java" beforeDir="false" afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/java/model/AirDefense.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/militaryy-inventory/src/main/java/model/Country.java" beforeDir="false" afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/java/model/Country.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/militaryy-inventory/src/main/java/service/CountryService.java" beforeDir="false" afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/java/service/CountryService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/militaryy-inventory/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/resources/application.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/militaryy-inventory/src/main/resources/static/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/militaryy-inventory/src/main/resources/static/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/Main.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/CountryController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/AirDefense.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/AirForces.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/Country.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/LandForces.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/model/NavalForces.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/CountryService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/data/countries.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/app.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/index.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/style.css" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,67 +40,65 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/pom.xml" root0="SKIP_INSPECTION" />
-    <setting file="file://$PROJECT_DIR$/src/main/resources/static/app.js" root0="SKIP_INSPECTION" />
-    <setting file="file://$PROJECT_DIR$/src/main/resources/static/index.html" root0="SKIP_INSPECTION" />
+    <setting file="file://$PROJECT_DIR$/militaryy-inventory/src/main/java/model/AirDefense.java" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0015010481055904" />
-      <entry key="MS500" value="1.4440293438319944" />
-      <entry key="S2" value="6.16701599313911" />
-      <entry key="S5" value="13.690499877437881" />
-      <entry key="S10" value="20.255736011971248" />
-      <entry key="S30" value="29.659136846412927" />
-      <entry key="S60" value="34.26171745584958" />
-      <entry key="M2" value="38.89114947245574" />
-      <entry key="M5" value="54.01893209713907" />
-      <entry key="M10" value="79.32833374299958" />
-      <entry key="M15" value="99.71431635120038" />
-      <entry key="M30" value="149.8909250323421" />
-      <entry key="H1" value="238.12167425635468" />
-      <entry key="H2" value="352.48655378914367" />
-      <entry key="H4" value="452.739444972628" />
-      <entry key="D1" value="574.1692363040173" />
-      <entry key="W1" value="599.6076928262194" />
+      <entry key="MS100" value="1.0000000000296614" />
+      <entry key="MS500" value="1.0122804913667236" />
+      <entry key="S2" value="1.5596073215382509" />
+      <entry key="S5" value="2.5807960925400315" />
+      <entry key="S10" value="5.810564392565223" />
+      <entry key="S30" value="19.57412071247401" />
+      <entry key="S60" value="28.716078757813197" />
+      <entry key="M2" value="36.17944542607537" />
+      <entry key="M5" value="52.79011269821916" />
+      <entry key="M10" value="80.46744793414017" />
+      <entry key="M15" value="104.16511383444134" />
+      <entry key="M30" value="160.92295967809162" />
+      <entry key="H1" value="254.43952329144201" />
+      <entry key="H2" value="375.23560024597657" />
+      <entry key="H4" value="482.56562247857283" />
+      <entry key="D1" value="614.3540289628186" />
+      <entry key="W1" value="642.1869028368667" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="7.08208866113542E-132" />
-      <entry key="S5" value="5.180245488526539E-53" />
-      <entry key="S10" value="1.0153290460197618E-26" />
-      <entry key="S30" value="3.435424462559043E-9" />
-      <entry key="S60" value="8.288480788989008E-5" />
-      <entry key="M2" value="0.012874930648794485" />
-      <entry key="M5" value="0.26577500843117535" />
-      <entry key="M10" value="0.7290742595269553" />
-      <entry key="M15" value="1.0206051957115299" />
-      <entry key="M30" value="1.428709233984112" />
-      <entry key="H1" value="1.690390001545752" />
-      <entry key="H2" value="1.8386897428235733" />
-      <entry key="H4" value="1.917649466599055" />
-      <entry key="D1" value="1.9860333346137173" />
-      <entry key="W1" value="1.9979987646737796" />
+      <entry key="MS100" value="1.5856399685963036E-13" />
+      <entry key="MS500" value="0.002754488610578284" />
+      <entry key="S2" value="0.23358237541897325" />
+      <entry key="S5" value="0.6696862903889201" />
+      <entry key="S10" value="1.0839335835890969" />
+      <entry key="S30" value="1.6038335258661651" />
+      <entry key="S60" value="1.7871731804208213" />
+      <entry key="M2" value="1.8899604775836687" />
+      <entry key="M5" value="2.019757511066215" />
+      <entry key="M10" value="2.3376051914428024" />
+      <entry key="M15" value="2.62281350921689" />
+      <entry key="M30" value="3.1219983556877007" />
+      <entry key="H1" value="3.4992616390588966" />
+      <entry key="H2" value="3.731917639071236" />
+      <entry key="H4" value="3.8612088245330978" />
+      <entry key="D1" value="3.976179200235096" />
+      <entry key="W1" value="3.996579762113486" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.017100042067386564" />
-      <entry key="MS500" value="0.680977625409481" />
-      <entry key="S2" value="5.75798820841663" />
-      <entry key="S5" value="13.48387691491335" />
-      <entry key="S10" value="20.141232208929615" />
-      <entry key="S30" value="29.61707565095028" />
-      <entry key="S60" value="34.239917966507456" />
-      <entry key="M2" value="38.89210957863383" />
-      <entry key="M5" value="54.277413303069814" />
-      <entry key="M10" value="80.05153661696401" />
-      <entry key="M15" value="100.72987060185105" />
-      <entry key="M30" value="151.31583141539164" />
-      <entry key="H1" value="239.80910653917798" />
-      <entry key="H2" value="354.3230780807603" />
-      <entry key="H4" value="454.65570771147543" />
-      <entry key="D1" value="576.1549766531606" />
-      <entry key="W1" value="601.6056478764771" />
+      <entry key="MS100" value="0.8645372313099601" />
+      <entry key="MS500" value="0.9793414248394542" />
+      <entry key="S2" value="1.650657785191716" />
+      <entry key="S5" value="3.0455700546660065" />
+      <entry key="S10" value="6.643500236185266" />
+      <entry key="S30" value="20.98379901691761" />
+      <entry key="S60" value="30.3797480173304" />
+      <entry key="M2" value="37.999123327096044" />
+      <entry key="M5" value="54.77790578310506" />
+      <entry key="M10" value="82.78666902493292" />
+      <entry key="M15" value="106.77435985637237" />
+      <entry key="M30" value="164.03670157796626" />
+      <entry key="H1" value="257.9335188409928" />
+      <entry key="H2" value="378.9641550474359" />
+      <entry key="H4" value="486.4248235487984" />
+      <entry key="D1" value="618.329806317627" />
+      <entry key="W1" value="646.183423156961" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -117,30 +113,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "Maven.militaryy-inventory [package].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.Main.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "onboarding.tips.debug.path": "C:/Users/alima/Desktop/militaryy-inventory/src/main/java/org/example/Main.java",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.militaryy-inventory [package].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.Main.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/alima/Desktop/militaryy-inventory/src/main/java/org/example/Main.java&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="" />
@@ -151,6 +147,16 @@
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
       <module name="militaryy-inventory" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="Main" />
+      <extension name="net.ashald.envfile">
+        <option name="IS_ENABLED" value="false" />
+        <option name="IS_SUBST" value="false" />
+        <option name="IS_PATH_MACRO_SUPPORTED" value="false" />
+        <option name="IS_IGNORE_MISSING_FILES" value="false" />
+        <option name="IS_ENABLE_EXPERIMENTAL_INTEGRATIONS" value="false" />
+        <ENTRIES>
+          <ENTRY IS_ENABLED="true" PARSER="runconfig" IS_EXECUTABLE="false" />
+        </ENTRIES>
+      </extension>
       <method v="2">
         <option name="Make" enabled="true" />
       </method>

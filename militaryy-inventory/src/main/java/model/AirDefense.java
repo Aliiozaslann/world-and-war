@@ -9,8 +9,7 @@ public class AirDefense {
 
     public AirDefense() {}
 
-    public Map<String, Integer> getStrategicLongRange() {
-        return strategicLongRange;
+    public Map<String, Integer> getStrategicLongRange() {return strategicLongRange;
     }
 
     public void setStrategicLongRange(Map<String, Integer> strategicLongRange) {
