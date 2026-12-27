@@ -172,4 +172,12 @@ class InventoryTimelineServiceTest {
     private static Country find(String id) {
         return countries.stream().filter(country -> country.getId().equals(id)).findFirst().orElseThrow();
     }
+
+    /** Suriye envanteri 2024 sonunda çöktü; küçük 2026 tabanı geçmişteki sırasını ilk 20'ye taşımamalı. */
+    @Test
+    void collapsedInventoryDoesNotInflatePastRank() {
+        CountryResponse syria = service.forYear(countries, 2015).stream().filter(c -> c.id().equals("syria")).findFirst().orElseThrow();
+        assertTrue(syria.rank() > 20 && syria.rank() < 54, "2015 sırası: " + syria.rank());
+        assertTrue(syria.airForces().getFighterAircraft().get("MiG-23ML / MF") > 0);
+    }
 }

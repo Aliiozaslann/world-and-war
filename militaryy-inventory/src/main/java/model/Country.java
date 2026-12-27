@@ -1,5 +1,6 @@
 package model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -42,6 +43,11 @@ public class Country {
     @Column(name = "air_defense", columnDefinition = "jsonb")
     private AirDefense airDefense;
 
+    /** countries.json'dan yüklendiğindeki içerik özeti; yönetici panelinden kaydedilen ülkelerde boştur. */
+    @JsonIgnore
+    @Column(name = "seed_fingerprint", length = 64)
+    private String seedFingerprint;
+
     public Country() {}
 
     public int getRank() { return rank; }
@@ -70,4 +76,7 @@ public class Country {
 
     public AirDefense getAirDefense() { return airDefense; }
     public void setAirDefense(AirDefense airDefense) { this.airDefense = airDefense; }
+
+    public String getSeedFingerprint() { return seedFingerprint; }
+    public void setSeedFingerprint(String seedFingerprint) { this.seedFingerprint = seedFingerprint; }
 }

@@ -6,6 +6,7 @@
     const BASE_YEAR = 2026;
     const MAX_YEAR = 2030;
     const DEBOUNCE_MS = 140;
+    const { t } = root.WwI18n;
 
     const ERAS = Object.freeze({
         past: Object.freeze({ key: 'past', label: 'TARİHSEL VERİ', icon: 'fa-clock-rotate-left' }),
@@ -22,7 +23,7 @@
         return Math.min(MAX_YEAR, Math.max(MIN_YEAR, year));
     }
 
-    const formatDelta = value => `${value > 0 ? '+' : '−'}${Math.abs(value).toLocaleString('tr-TR')}`;
+    const formatDelta = value => `${value > 0 ? '+' : '−'}${Math.abs(value).toLocaleString(root.WwI18n.locale)}`;
 
     /** Önceki yıla göre fark rozeti; değişim yoksa boş metin. */
     function deltaBadge(value, unit = '') {
@@ -30,7 +31,7 @@
         if (!Number.isFinite(change) || change === 0) return '';
         const up = change > 0;
         const text = `${formatDelta(change)}${unit}`;
-        return `<span class="ww-delta ${up ? 'is-up' : 'is-down'}" title="Bir önceki yıla göre ${text}"><i class="fa-solid ${up ? 'fa-arrow-up' : 'fa-arrow-down'}" aria-hidden="true"></i>${text}</span>`;
+        return `<span class="ww-delta ${up ? 'is-up' : 'is-down'}" title="${t('Bir önceki yıla göre {change}', { change: text })}"><i class="fa-solid ${up ? 'fa-arrow-up' : 'fa-arrow-down'}" aria-hidden="true"></i>${text}</span>`;
     }
 
     const cache = new Map();
@@ -44,7 +45,7 @@
         if (force) cache.delete(target);
         if (!cache.has(target)) {
             const request = root.WwApi.getCountries(target).then(list => {
-                if (!Array.isArray(list)) throw new Error('Ülke verisi alınamadı.');
+                if (!Array.isArray(list)) throw new Error(t('Ülke verisi alınamadı.'));
                 return list;
             });
             request.catch(() => cache.delete(target));
@@ -74,7 +75,7 @@
             if (year !== selectedYear) return;
             selectedYear = loadedYear;
             renderBar();
-            root.WwUI?.toast?.(`${year} envanteri yüklenemedi: ${error.message}`, { type: 'error' });
+            root.WwUI?.toast?.(t('{year} envanteri yüklenemedi: {error}', { year, error: error.message }), { type: 'error' });
         } finally {
             if (year === selectedYear || selectedYear === loadedYear) bar?.setAttribute('aria-busy', 'false');
         }
@@ -95,10 +96,10 @@
         bar.dataset.era = era.key;
         bar.querySelector('[data-time-year]').textContent = selectedYear;
         const badge = bar.querySelector('[data-time-badge]');
-        badge.innerHTML = `<i class="fa-solid ${era.icon}" aria-hidden="true"></i><span>${era.label}</span>`;
+        badge.innerHTML = `<i class="fa-solid ${era.icon}" aria-hidden="true"></i><span>${t(era.label)}</span>`;
         const slider = bar.querySelector('input[type="range"]');
         slider.value = selectedYear;
-        slider.setAttribute('aria-valuetext', `${selectedYear}, ${era.label.toLocaleLowerCase('tr-TR')}`);
+        slider.setAttribute('aria-valuetext', `${selectedYear}, ${t(era.label).toLocaleLowerCase(root.WwI18n.locale)}`);
         slider.style.setProperty('--fill', `${((selectedYear - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100}%`);
         bar.querySelector('[data-time-step="-1"]').disabled = selectedYear === MIN_YEAR;
         bar.querySelector('[data-time-step="1"]').disabled = selectedYear === MAX_YEAR;
@@ -129,6 +130,7 @@
         });
         bar.querySelector('input[type="range"]').addEventListener('input', event => setYear(event.target.value));
         renderBar();
+        root.addEventListener('ww:langchange', renderBar);
         trackHeaderHeight();
         const active = bar.querySelector('.is-active');
         const strip = active?.parentElement;

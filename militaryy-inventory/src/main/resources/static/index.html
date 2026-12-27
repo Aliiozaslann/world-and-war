@@ -32,6 +32,10 @@
     <link rel="stylesheet" href="/style.css">
     <!-- Ortak public UI, veri yardımcıları ve API katmanı -->
     <link rel="stylesheet" href="/css/warrior-widget.css">
+    <link rel="stylesheet" href="/css/warrior-tour.css">
+    <link rel="stylesheet" href="/css/intro.css">
+    <!-- Dil sistemi: metin üreten tüm betiklerden önce yüklenir -->
+    <script src="/js/i18n.js"></script>
     <script src="/js/ui-components.js"></script>
     <script src="/js/data-utils.js"></script>
     <script src="/js/api-client.js"></script>
@@ -230,78 +234,46 @@
 </head>
 <body class="text-slate-100 min-h-screen bg-slate-950 flex flex-col antialiased selection:bg-amber-500 selection:text-black">
 
-<!-- Giriş Animasyonu Overlay -->
-<div id="ww-intro-overlay" class="fixed inset-0 z-[100] pointer-events-none bg-slate-950">
-    <!-- Merkezde "World and War" başlığı -->
-    <div class="absolute inset-0 flex items-center justify-center">
-        <h1 id="ww-door-title" class="text-8xl sm:text-9xl font-black text-amber-500 tracking-[0.1em] uppercase" style="opacity: 0; transform: scale(0.85);">World and War</h1>
+<!-- Açılış ekranı: başlık ekrana vurur, Savaşçı üstüne iner (js/intro.js) -->
+<div id="ww-intro-overlay" class="wi">
+    <div class="wi-scene">
+        <div class="wi-drop"><div class="wi-squash"><span class="wr-stage"><span class="wr-radar"><i></i><i></i><i></i><i></i></span></span></div></div>
+        <div class="wi-impact" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        <div class="wi-title">World and War</div>
     </div>
-    <!-- Sol kapı (soldan merkeze doğru) -->
-    <div id="ww-door-left" style="position: absolute; top: 0; left: -50%; width: 50%; height: 100%; background: #05080f; transform: translateX(50%); transition: transform 5s cubic-bezier(0.34, 1, 0.64, 1), opacity 0.3s ease-out 5s;">
-    </div>
-    <!-- Sağ kapı (sadeden sola doğru) -->
-    <div id="ww-door-right" style="position: absolute; top: 0; right: -50%; width: 50%; height: 100%; background: #05080f; transform: translateX(-50%); transition: transform 5s cubic-bezier(0.34, 1, 0.64, 1), opacity 0.3s ease-out 5s;">
-    </div>
+    <button type="button" class="wi-skip">Geç <i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
 </div>
-
-<script>
-    // Kapı kapanma animasyonu
-    (function() {
-        const doorLeft = document.getElementById('ww-door-left');
-        const doorRight = document.getElementById('ww-door-right');
-        const title = document.getElementById('ww-door-title');
-        const overlay = document.getElementById('ww-intro-overlay');
-
-        // 200ms sonra kapılar kapanmaya başlar
-        setTimeout(() => {
-            // Sol kapı sola (merkezden başlayıp sola kayar)
-            doorLeft.style.transform = 'translateX(0)';
-
-            // Sağ kapı sağa (merkezden sağa kayar)
-            doorRight.style.transform = 'translateX(0)';
-
-            // Kapılar kapandıktan 4.8 saniye sonra title belirir
-            setTimeout(() => {
-                title.style.opacity = '1';
-                title.style.textShadow = '0 0 100px rgba(245, 158, 11, 0.9), 0 0 200px rgba(245, 158, 11, 0.5)';
-                // Kapılar kaybolur
-                doorLeft.style.opacity = '0';
-                doorRight.style.opacity = '0';
-            }, 4800);
-
-            // 5.5 saniye sonra overlay gizlenir
-            setTimeout(() => {
-                overlay.style.opacity = '0';
-                overlay.style.transition = 'opacity 1s ease-out';
-            }, 5500);
-        }, 200);
-    })();
-</script>
+<script src="/js/warrior-guard.js"></script>
+<script src="/js/intro.js"></script>
 
 <!-- Üst Gezinme Çubuğu -->
 <header class="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur sticky top-0 z-40 px-4 sm:px-6">
     <div class="w-full h-16 flex items-center justify-between">
-        <div class="flex items-center space-x-2.5">
+        <div class="flex items-center space-x-2.5 min-w-0">
             <i class="fa-solid fa-earth-americas text-amber-500 text-xl sm:text-2xl drop-shadow-[0_0_10px_rgba(245,158,11,0.5)]"></i>
             <h1 class="text-base sm:text-xl font-bold tracking-widest uppercase text-slate-100 truncate">World and War</h1>
         </div>
-        <div class="flex items-center space-x-2 sm:space-x-3">
-            <a href="/news.html" title="Haber & Çatışma Merkezi" aria-label="Haber & Çatışma Merkezi" class="px-3 sm:px-4 py-2 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/50 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition flex items-center space-x-1.5">
+        <div class="flex items-center space-x-2 xl:space-x-3 shrink-0 pl-2">
+            <button type="button" data-tour-start title="Bilgilendirme" aria-label="Bilgilendirme: rehber turunu başlat" class="px-3 sm:px-4 py-2 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/50 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition flex items-center space-x-1.5 shrink-0 self-stretch">
+                <i class="fa-solid fa-circle-question text-sky-400"></i>
+                <span class="hidden xl:inline">Bilgilendirme</span>
+            </button>
+            <a href="/news.html" data-tour="news" title="Haber & Çatışma Merkezi" aria-label="Haber & Çatışma Merkezi" class="px-3 sm:px-4 py-2 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/50 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition flex items-center space-x-1.5">
                 <i class="fa-solid fa-satellite-dish text-amber-400"></i>
                 <span class="hidden md:inline">Haber & Çatışma Merkezi</span>
             </a>
-            <button onclick="openScenarioModal()" title="Harp Simülatörü" aria-label="Harp Simülatörü" class="px-3 sm:px-4 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/50 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition flex items-center space-x-1.5 shadow-[0_0_20px_rgba(244,63,94,0.2)]">
+            <button onclick="openScenarioModal()" data-tour="simulator" title="Harp Simülatörü" aria-label="Harp Simülatörü" class="px-3 sm:px-4 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/50 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition flex items-center space-x-1.5 shadow-[0_0_20px_rgba(244,63,94,0.2)]">
                 <i class="fa-solid fa-crosshairs text-rose-400 animate-pulse"></i>
                 <span class="hidden sm:inline">Harp Simülatörü</span>
             </button>
-            <div class="hidden lg:flex items-center space-x-2 text-xs text-slate-400 bg-slate-900/80 border border-slate-800 px-3.5 py-2 rounded-full shadow-inner">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Gerçek Haritalı & Deterministik Harp Motoru</span>
+            <div class="ww-lang" role="group" aria-label="Dil / Language">
+                <button type="button" data-set-lang="tr" lang="tr" title="Türkçe" aria-pressed="true">TR</button>
+                <button type="button" data-set-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
             </div>
         </div>
     </div>
     <!-- Zaman Kontrol Barı: seçili yıl tüm sayfayı ve simülatörün varsayılan envanterini belirler -->
-    <div id="timeControlBar" class="ww-time" role="group" aria-label="Envanter yılı" data-era="current" aria-busy="false">
+    <div id="timeControlBar" data-tour="timeline" class="ww-time" role="group" aria-label="Envanter yılı" data-era="current" aria-busy="false">
         <div class="ww-time-now">
             <button type="button" data-time-step="-1" aria-label="Önceki yıl"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
             <output data-time-year>2026</output>
@@ -324,7 +296,7 @@
 <!-- Sol Ülke Listesi ve 3D İnteraktif Dünya Küresi -->
 <section id="overview-section" class="overview-layout">
     <!-- Sol Panel: Ülke Güç Sıralaması -->
-    <section class="lg:col-span-4 xl:col-span-3 bg-slate-900/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 h-[420px] lg:h-[calc(100vh-112px)] flex flex-col shadow-2xl backdrop-blur-sm">
+    <section data-tour="ranking" class="lg:col-span-4 xl:col-span-3 bg-slate-900/70 border border-slate-800/80 rounded-2xl p-4 sm:p-5 h-[420px] lg:h-[calc(100vh-112px)] flex flex-col shadow-2xl backdrop-blur-sm">
         <div class="mb-3 sm:mb-4">
             <h2 class="text-xs font-bold text-slate-300 uppercase tracking-widest mb-2.5 flex items-center justify-between">
                 <span>Güç Sıralaması (1-100)</span>
@@ -576,6 +548,10 @@
     </div>
 </div>
 <script>
+    // Yukarıdaki sabit metinleri dil sistemine bağlar
+    WwI18n.bind(document.documentElement);
+    const { t, percent } = WwI18n;
+
     // =========================================================================
     // YERLİ SAVUNMA SANAYİİ BAĞIMSIZLIK ENDEKSİ (%)
     // =========================================================================
@@ -618,7 +594,8 @@
         "serbia": [44.0, 21.0], "uae": [23.4, 53.8], "qatar": [25.3, 51.1], "jordan": [30.5, 36.2],
         "north-korea": [40.3, 127.5], "vietnam": [14.0, 108.2], "thailand": [15.8, 100.9], "mexico": [23.6, -102.5],
         "argentina": [-38.4, -63.6], "chile": [-35.6, -71.5], "colombia": [4.5, -74.2], "algeria": [28.0, 1.6],
-        "morocco": [31.7, -7.0], "south-africa": [-30.5, 22.9], "nigeria": [9.0, 8.6], "kazakhstan": [48.0, 66.9]
+        "morocco": [31.7, -7.0], "south-africa": [-30.5, 22.9], "nigeria": [9.0, 8.6], "kazakhstan": [48.0, 66.9],
+        "singapore": [1.35, 103.8], "malaysia": [4.2, 102.0], "denmark": [56.0, 9.5]
     };
 
     // İki ülke arasındaki kuş uçuşu lojistik mesafeyi (km) Haversine formülüyle hesaplar
@@ -892,7 +869,7 @@
                     .polygonLabel(({ properties: d }) => `
                         <div style="background: rgba(11, 17, 32, 0.95); padding: 6px 12px; border-radius: 8px; border: 1px solid #f59e0b; color: #fff; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; box-shadow: 0 0 15px rgba(245,158,11,0.3);">
                             <span style="color: #fbbf24; font-weight: 800; text-transform: uppercase;">${d.NAME}</span>
-                            <span style="display: block; color: #94a3b8; font-size: 10px; margin-top: 2px;">⚡ Tıkla ve Envanteri İncele</span>
+                            <span style="display: block; color: #94a3b8; font-size: 10px; margin-top: 2px;">⚡ ${t('Tıkla ve Envanteri İncele')}</span>
                         </div>
                     `)
                     .onPolygonHover(hoverD => worldGlobe
@@ -947,7 +924,9 @@
     // Uygulama başlangıç yükleyicisi
     async function init() {
         try {
-            init3DGlobe();
+            // Küre, açılış ekranının arkasında görünmez; iniş animasyonu takılmasın diye ekran kapanınca kurulur
+            if (document.getElementById('ww-intro-overlay')) window.addEventListener('ww:introend', init3DGlobe, { once: true });
+            else init3DGlobe();
             await loadWeaponSpecsFromDb();
             const year = window.WwTimeline.year;
             const countries = await window.WwTimeline.load(year);
@@ -979,7 +958,7 @@
         const scrollTop = container.scrollTop;
         container.innerHTML = '';
         if (list.length === 0) {
-            container.innerHTML = '<div class="text-slate-500 p-4 text-center text-xs">Ülke bulunamadı.</div>';
+            container.innerHTML = `<div class="text-slate-500 p-4 text-center text-xs">${t('Ülke bulunamadı.')}</div>`;
             return;
         }
         list.forEach(c => {
@@ -1005,7 +984,7 @@
                     <img src="https://flagcdn.com/w40/${c.flagCode}.png" alt="${c.name}" class="w-6 h-4 rounded object-cover shadow-sm shrink-0">
                     <div class="min-w-0">
                         <div class="font-semibold text-slate-200 text-sm leading-tight">${c.name}</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5 font-mono">Güç <span class="text-amber-300">${toFiniteNumber(c.timeline?.powerScore).toLocaleString('tr-TR')}</span> • Yerli <span class="text-emerald-400">%${domRatio}</span></div>
+                        <div class="text-[10px] text-slate-400 mt-0.5 font-mono">${t('Güç')} <span class="text-amber-300">${toFiniteNumber(c.timeline?.powerScore).toLocaleString(WwI18n.locale)}</span> • ${t('Yerli')} <span class="text-emerald-400">${percent(domRatio)}</span></div>
                     </div>
                 </div>
                 <span class="ml-auto mr-2 pointer-events-none shrink-0">${window.WwTimeline.deltaBadge(c.timeline?.rankChange)}</span>
@@ -1045,20 +1024,20 @@
                     <div class="min-w-0">
                         <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-100 tracking-tight">${country.name}</h3>
                         <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                            <span class="ww-time-badge" data-era="${era.key}"><i class="fa-solid ${era.icon}" aria-hidden="true"></i><span>${country.timeline?.year ?? ''} • ${era.label}</span></span>
-                            <span class="text-xs text-amber-400 font-bold bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">Global Sıralama: #${country.rank}</span>
-                            <span class="text-xs text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30"><i class="fa-solid fa-industry mr-1"></i>Yerli Savunma Oranı${era.key === 'current' ? '' : ' (2026)'}: %${domRatio}</span>
+                            <span class="ww-time-badge" data-era="${era.key}"><i class="fa-solid ${era.icon}" aria-hidden="true"></i><span>${country.timeline?.year ?? ''} • ${t(era.label)}</span></span>
+                            <span class="text-xs text-amber-400 font-bold bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">${t('Global Sıralama')}: #${country.rank}</span>
+                            <span class="text-xs text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30"><i class="fa-solid fa-industry mr-1"></i>${t('Yerli Savunma Oranı')}${era.key === 'current' ? '' : ' (2026)'}: ${percent(domRatio)}</span>
                         </div>
                     </div>
                 </div>
                 <div class="flex items-center flex-wrap gap-2.5 shrink-0">
                     <button onclick="openCompareModal()" class="bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/40 px-3.5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition flex items-center space-x-2">
                         <i class="fa-solid fa-code-compare"></i>
-                        <span>Karşılaştır</span>
+                        <span>${t('Karşılaştır')}</span>
                     </button>
                     <button onclick="openAllianceModal()" class="bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/40 px-3.5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition flex items-center space-x-2">
                         <i class="fa-solid fa-users-rays text-indigo-400"></i>
-                        <span>İttifak Savaşı</span>
+                        <span>${t('İttifak Savaşı')}</span>
                     </button>
                 </div>
             </div>
@@ -1185,7 +1164,7 @@
         const stats = tab.stats.map(([label, groups]) => {
             const total = groups.reduce((sum, group) => sum + sumMap(inventory[group]), 0);
             const change = groups.reduce((sum, group) => sum + toFiniteNumber(changes[group]), 0);
-            return `<div class="ww-stat"><span class="ww-label">${label}</span><div><strong class="${tab.tone}">${total.toLocaleString('tr-TR')}</strong>${window.WwTimeline.deltaBadge(change)}</div></div>`;
+            return `<div class="ww-stat"><span class="ww-label">${t(label)}</span><div><strong class="${tab.tone}">${total.toLocaleString(WwI18n.locale)}</strong>${window.WwTimeline.deltaBadge(change)}</div></div>`;
         }).join('');
         const boxes = tab.boxes.map(([title, icon, category]) => createCategoryBox(
             title, icon, inventory[category], country.timeline?.systemChanges?.[category], changes[category])).join('');
@@ -1197,8 +1176,8 @@
     function createCategoryBox(title, icon, items, itemChanges = {}, totalChange = 0) {
         const badge = window.WwTimeline.deltaBadge;
         const entries = Object.entries(items || {});
-        const head = `<div class="ww-box-head"><h4><i class="${icon}" aria-hidden="true"></i>${title}</h4>${entries.length ? `<span>Top: <strong>${sumMap(items).toLocaleString('tr-TR')}</strong>${badge(totalChange)}</span>` : ''}</div>`;
-        if (!entries.length) return `<div class="ww-box">${head}<div class="text-xs text-slate-500 italic py-2">Bu yıl envanterde kayıt bulunmuyor.</div></div>`;
+        const head = `<div class="ww-box-head"><h4><i class="${icon}" aria-hidden="true"></i>${t(title)}</h4>${entries.length ? `<span>${t('Top')}: <strong>${sumMap(items).toLocaleString(WwI18n.locale)}</strong>${badge(totalChange)}</span>` : ''}</div>`;
+        if (!entries.length) return `<div class="ww-box">${head}<div class="text-xs text-slate-500 italic py-2">${t('Bu yıl envanterde kayıt bulunmuyor.')}</div></div>`;
         const rows = entries.map(([model, count]) => {
             const has3d = Boolean(customWeaponSpecs[model.toLowerCase().trim()]?.model3dUrl);
             const name = window.WwUI.escapeHtml(model);
@@ -1207,14 +1186,16 @@
                 <i class="fa-solid ${has3d ? 'fa-cube text-amber-400' : 'fa-circle-info text-slate-500'}" aria-hidden="true"></i>
                 <span class="ww-model-name">${name}</span>
                 ${badge(itemChanges?.[model])}
-                <span class="ww-model-count">${Number(count).toLocaleString('tr-TR')} ad.</span>
+                <span class="ww-model-count">${Number(count).toLocaleString(WwI18n.locale)} ${t('ad.')}</span>
             </button>`;
         }).join('');
         return `<div class="ww-box">${head}<div>${rows}</div></div>`;
     }
 
     // Ekipman 3D Detay Modalı
+    let openSpecModel = null;
     function showSpecPopup(modelName) {
+        openSpecModel = modelName;
         const baseSpec = generateHeuristicSpec(modelName);
         const dbSpec = customWeaponSpecs[modelName.toLowerCase().trim()];
         const model3dUrl = (dbSpec?.model3dUrl || '').trim();
@@ -1230,16 +1211,19 @@
         }
 
         document.getElementById('specTitle').innerText = dbSpec?.modelName || baseSpec.title;
-        document.getElementById('specCategory').innerText = dbSpec?.category || baseSpec.category;
-        document.getElementById('specOrigin').innerText = dbSpec?.origin || baseSpec.origin;
-        document.getElementById('specSpeed').innerText = dbSpec?.speed || baseSpec.speed;
-        document.getElementById('specRange').innerText = dbSpec?.range || baseSpec.range;
-        document.getElementById('specArmament').innerText = dbSpec?.armament || baseSpec.armament;
-        document.getElementById('specDesc').innerText = dbSpec?.description || baseSpec.desc;
+        document.getElementById('specCategory').innerText = dbSpec?.category || t(baseSpec.category);
+        document.getElementById('specOrigin').innerText = dbSpec?.origin || t(baseSpec.origin);
+        // Türkçe "km/s" saatte kilometredir; İngilizcede saniyede kilometre diye okunmasın
+        const speed = dbSpec?.speed || t(baseSpec.speed);
+        document.getElementById('specSpeed').innerText = WwI18n.lang === 'en' ? speed.replace(/km\/s\b/g, 'km/h') : speed;
+        document.getElementById('specRange').innerText = dbSpec?.range || t(baseSpec.range);
+        document.getElementById('specArmament').innerText = dbSpec?.armament || t(baseSpec.armament);
+        document.getElementById('specDesc').innerText = dbSpec?.description || t(baseSpec.desc);
         document.getElementById('specModal').classList.remove('hidden');
     }
 
     function closeSpecModal() {
+        openSpecModel = null;
         const viewer = document.getElementById('specModelViewer');
         if (viewer) viewer.removeAttribute('src');
         document.getElementById('specModal').classList.add('hidden');
@@ -1280,11 +1264,16 @@
         destroyRadarChart();
         allianceSide1 = []; allianceSide2 = [];
         isCompareMode = true; isAllianceMode = false; compareId = secondCountry.id;
-        document.getElementById('compareViewTitle').innerText = "Askeri Doktrin & Güç Karşılaştırması";
+        renderCompareTitle();
         document.getElementById('singleView').classList.add('hidden');
         document.getElementById('compareView').classList.remove('hidden');
         renderSingleCompare();
         if (window.innerWidth < 1024) document.getElementById('detailSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderCompareTitle() {
+        document.getElementById('compareViewTitle').innerText = isAllianceMode
+            ? t('3v3 Müttefikler Savaşı & Çoklu Blok Simülasyonu') : t('Askeri Doktrin & Güç Karşılaştırması');
     }
 
     function openAllianceModal() {
@@ -1306,8 +1295,8 @@
         document.getElementById('side2Count').innerText = `${allianceSide2.length}/3`;
         const s1 = document.getElementById('side1SlotContainer');
         const s2 = document.getElementById('side2SlotContainer');
-        s1.innerHTML = allianceSide1.length === 0 ? '<div class="text-slate-600 text-xs text-center py-4 italic">Ülke eklenmedi.</div>' : allianceSide1.map(c => `<div class="flex items-center justify-between p-2 bg-slate-900 border border-amber-500/30 rounded-xl text-xs"><div class="flex items-center space-x-2 truncate"><img src="https://flagcdn.com/w40/${c.flagCode}.png" class="w-5 h-3.5 rounded object-cover shadow shrink-0"><span class="font-bold text-slate-200 truncate">${c.name}</span></div><button onclick="removeFromAlliance(1, '${c.id}')" class="text-rose-400 hover:text-rose-300 p-1 shrink-0"><i class="fa-solid fa-trash-can"></i></button></div>`).join('');
-        s2.innerHTML = allianceSide2.length === 0 ? '<div class="text-slate-600 text-xs text-center py-4 italic">Ülke eklenmedi.</div>' : allianceSide2.map(c => `<div class="flex items-center justify-between p-2 bg-slate-900 border border-sky-500/30 rounded-xl text-xs"><div class="flex items-center space-x-2 truncate"><img src="https://flagcdn.com/w40/${c.flagCode}.png" class="w-5 h-3.5 rounded object-cover shadow shrink-0"><span class="font-bold text-slate-200 truncate">${c.name}</span></div><button onclick="removeFromAlliance(2, '${c.id}')" class="text-rose-400 hover:text-rose-300 p-1 shrink-0"><i class="fa-solid fa-trash-can"></i></button></div>`).join('');
+        s1.innerHTML = allianceSide1.length === 0 ? `<div class="text-slate-600 text-xs text-center py-4 italic">${t('Ülke eklenmedi.')}</div>` : allianceSide1.map(c => `<div class="flex items-center justify-between p-2 bg-slate-900 border border-amber-500/30 rounded-xl text-xs"><div class="flex items-center space-x-2 truncate"><img src="https://flagcdn.com/w40/${c.flagCode}.png" class="w-5 h-3.5 rounded object-cover shadow shrink-0"><span class="font-bold text-slate-200 truncate">${c.name}</span></div><button onclick="removeFromAlliance(1, '${c.id}')" class="text-rose-400 hover:text-rose-300 p-1 shrink-0"><i class="fa-solid fa-trash-can"></i></button></div>`).join('');
+        s2.innerHTML = allianceSide2.length === 0 ? `<div class="text-slate-600 text-xs text-center py-4 italic">${t('Ülke eklenmedi.')}</div>` : allianceSide2.map(c => `<div class="flex items-center justify-between p-2 bg-slate-900 border border-sky-500/30 rounded-xl text-xs"><div class="flex items-center space-x-2 truncate"><img src="https://flagcdn.com/w40/${c.flagCode}.png" class="w-5 h-3.5 rounded object-cover shadow shrink-0"><span class="font-bold text-slate-200 truncate">${c.name}</span></div><button onclick="removeFromAlliance(2, '${c.id}')" class="text-rose-400 hover:text-rose-300 p-1 shrink-0"><i class="fa-solid fa-trash-can"></i></button></div>`).join('');
     }
 
     function renderAllianceCountryPool(list) {
@@ -1320,7 +1309,7 @@
             const s1Dis = allianceSide1.length >= 3 || inS1(c.id) || inS2(c.id);
             const s2Dis = allianceSide2.length >= 3 || inS1(c.id) || inS2(c.id);
             div.className = "flex items-center justify-between p-2.5 bg-slate-950/60 border border-slate-800 rounded-xl text-xs";
-            div.innerHTML = `<div class="flex items-center space-x-2 truncate mr-2"><span class="font-bold font-mono text-amber-500 w-5 shrink-0">#${c.rank}</span><img src="https://flagcdn.com/w40/${c.flagCode}.png" class="w-5 h-3.5 rounded object-cover shadow shrink-0"><span class="font-medium text-slate-200 truncate">${c.name}</span></div><div class="flex items-center space-x-1.5 shrink-0"><button onclick="addToAlliance(1, '${c.id}')" ${s1Dis ? 'disabled class="opacity-30 cursor-not-allowed px-2 py-1 bg-slate-800 rounded-lg text-[10px]"' : 'class="px-2 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 rounded-lg font-bold text-[10px] transition"'}>+ 1. Blok</button><button onclick="addToAlliance(2, '${c.id}')" ${s2Dis ? 'disabled class="opacity-30 cursor-not-allowed px-2 py-1 bg-slate-800 rounded-lg text-[10px]"' : 'class="px-2 py-1 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 rounded-lg font-bold text-[10px] transition"'}>+ 2. Blok</button></div>`;
+            div.innerHTML = `<div class="flex items-center space-x-2 truncate mr-2"><span class="font-bold font-mono text-amber-500 w-5 shrink-0">#${c.rank}</span><img src="https://flagcdn.com/w40/${c.flagCode}.png" class="w-5 h-3.5 rounded object-cover shadow shrink-0"><span class="font-medium text-slate-200 truncate">${c.name}</span></div><div class="flex items-center space-x-1.5 shrink-0"><button onclick="addToAlliance(1, '${c.id}')" ${s1Dis ? 'disabled class="opacity-30 cursor-not-allowed px-2 py-1 bg-slate-800 rounded-lg text-[10px]"' : 'class="px-2 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 rounded-lg font-bold text-[10px] transition"'}>+ ${t('1. Blok')}</button><button onclick="addToAlliance(2, '${c.id}')" ${s2Dis ? 'disabled class="opacity-30 cursor-not-allowed px-2 py-1 bg-slate-800 rounded-lg text-[10px]"' : 'class="px-2 py-1 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 rounded-lg font-bold text-[10px] transition"'}>+ ${t('2. Blok')}</button></div>`;
             pool.appendChild(div);
         });
     }
@@ -1341,16 +1330,17 @@
         renderAllianceCountryPool(allCountries);
     }
 
-    document.getElementById('allianceSearchInput').addEventListener('input', (e) => {
-        const term = e.target.value.toLowerCase().trim();
+    function filterAlliancePool() {
+        const term = document.getElementById('allianceSearchInput').value.toLowerCase().trim();
         renderAllianceCountryPool(allCountries.filter(c => c.name.toLowerCase().includes(term)));
-    });
+    }
+    document.getElementById('allianceSearchInput').addEventListener('input', filterAlliancePool);
 
     function startAllianceWar() {
-        if (allianceSide1.length === 0 || allianceSide2.length === 0) { alert("Lütfen her iki tarafa da en az 1 ülke ekleyin!"); return; }
+        if (allianceSide1.length === 0 || allianceSide2.length === 0) { alert(t('Lütfen her iki tarafa da en az 1 ülke ekleyin!')); return; }
         destroyRadarChart(); closeAllianceModal();
         isCompareMode = true; isAllianceMode = true;
-        document.getElementById('compareViewTitle').innerText = "3v3 Müttefikler Savaşı & Çoklu Blok Simülasyonu";
+        renderCompareTitle();
         document.getElementById('singleView').classList.add('hidden');
         document.getElementById('compareView').classList.remove('hidden');
         renderAllianceCompare();
@@ -1406,12 +1396,12 @@
         if (!c1 || !c2) return;
         const score1 = calculateForceScore(c1);
         const score2 = calculateForceScore(c2);
-        const overallWinner = score1.total > score2.total ? c1.name : (score2.total > score1.total ? c2.name : "Eşit");
+        const overallWinner = score1.total > score2.total ? c1.name : (score2.total > score1.total ? c2.name : t('Eşit'));
         renderUnifiedCompareUI({
-            headerTitle1: c1.name, headerSub1: `${window.WwTimeline.year} • Global Sıralama: #${c1.rank} • Yerli Sanayi: %${getDomesticDefenseRatio(c1)}`, flags1: [c1],
-            headerTitle2: c2.name, headerSub2: `${window.WwTimeline.year} • Global Sıralama: #${c2.rank} • Yerli Sanayi: %${getDomesticDefenseRatio(c2)}`, flags2: [c2],
+            headerTitle1: c1.name, headerSub1: `${window.WwTimeline.year} • ${t('Global Sıralama')}: #${c1.rank} • ${t('Yerli Sanayi')}: ${percent(getDomesticDefenseRatio(c1))}`, flags1: [c1],
+            headerTitle2: c2.name, headerSub2: `${window.WwTimeline.year} • ${t('Global Sıralama')}: #${c2.rank} • ${t('Yerli Sanayi')}: ${percent(getDomesticDefenseRatio(c2))}`, flags2: [c2],
             score1, score2, overallWinner,
-            reportText: `<p class="text-slate-200 mb-2"><strong>${c1.name}</strong> ile <strong>${c2.name}</strong> karşılaştırmasında stratejik üstünlük <span class="text-amber-400 font-bold uppercase underline">${overallWinner}</span> tarafındadır.</p>`,
+            reportText: `<p class="text-slate-200 mb-2">${t('{first} ile {second} karşılaştırmasında stratejik üstünlük {winner} tarafındadır.', { first: `<strong>${c1.name}</strong>`, second: `<strong>${c2.name}</strong>`, winner: `<span class="text-amber-400 font-bold uppercase underline">${overallWinner}</span>` })}</p>`,
             rawMetrics1: extractCumulativeMetrics([c1]), rawMetrics2: extractCumulativeMetrics([c2])
         });
     }
@@ -1420,12 +1410,12 @@
         const list1 = allianceSide1; const list2 = allianceSide2;
         const score1 = aggregateAllianceScore(list1); const score2 = aggregateAllianceScore(list2);
         const name1 = list1.map(c => c.name).join(" + "); const name2 = list2.map(c => c.name).join(" + ");
-        const overallWinner = score1.total > score2.total ? "1. Blok (Müttefikler)" : (score2.total > score1.total ? "2. Blok (Karşı Güç)" : "Eşit");
+        const overallWinner = score1.total > score2.total ? t('1. Blok (Müttefikler)') : (score2.total > score1.total ? t('2. Blok (Karşı Güç)') : t('Eşit'));
         renderUnifiedCompareUI({
-            headerTitle1: "1. Blok Müttefik Güçleri", headerSub1: `${list1.length} Ülke Birleşik Envanteri (${window.WwTimeline.year})`, flags1: list1,
-            headerTitle2: "2. Blok Karşı Kuvvetleri", headerSub2: `${list2.length} Ülke Birleşik Envanteri (${window.WwTimeline.year})`, flags2: list2,
+            headerTitle1: t('1. Blok Müttefik Güçleri'), headerSub1: t('{count} Ülke Birleşik Envanteri ({year})', { count: list1.length, year: window.WwTimeline.year }), flags1: list1,
+            headerTitle2: t('2. Blok Karşı Kuvvetleri'), headerSub2: t('{count} Ülke Birleşik Envanteri ({year})', { count: list2.length, year: window.WwTimeline.year }), flags2: list2,
             score1, score2, overallWinner,
-            reportText: `<p class="text-slate-200 mb-2"><strong>[${name1}]</strong> koalisyonu ile <strong>[${name2}]</strong> koalisyonu savaş simülasyonunda kazanan <span class="text-amber-400 font-bold uppercase underline">${overallWinner}</span> olmuştur.</p>`,
+            reportText: `<p class="text-slate-200 mb-2">${t('{first} koalisyonu ile {second} koalisyonu savaş simülasyonunda kazanan {winner} olmuştur.', { first: `<strong>[${name1}]</strong>`, second: `<strong>[${name2}]</strong>`, winner: `<span class="text-amber-400 font-bold uppercase underline">${overallWinner}</span>` })}</p>`,
             rawMetrics1: extractCumulativeMetrics(list1), rawMetrics2: extractCumulativeMetrics(list2)
         });
     }
@@ -1446,13 +1436,13 @@
                 <div class="flex items-center sm:justify-end space-x-3 sm:text-right truncate"><div class="truncate"><h3 class="text-base sm:text-xl font-bold text-slate-100 truncate">${data.headerTitle2}</h3><span class="text-[11px] text-sky-400 font-mono">${data.headerSub2}</span></div><div class="flex -space-x-2 overflow-hidden shrink-0">${(data.flags2 || []).map(f => `<img src="https://flagcdn.com/w80/${f.flagCode}.png" class="inline-block w-9 h-6 sm:w-11 sm:h-7 rounded shadow border border-slate-700 object-cover">`).join('')}</div></div>
             </div>
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center bg-slate-950/40 p-4 sm:p-6 rounded-2xl border border-slate-800">
-                <div class="xl:col-span-6 flex flex-col items-center justify-center p-2"><h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3 flex items-center space-x-2"><i class="fa-solid fa-chart-pie text-amber-500"></i><span>6 Eksenli Taktik Güç Dağılımı</span></h4><div class="w-full max-w-[340px] h-[280px] sm:h-[320px] relative"><canvas id="radarChart"></canvas></div></div>
+                <div class="xl:col-span-6 flex flex-col items-center justify-center p-2"><h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3 flex items-center space-x-2"><i class="fa-solid fa-chart-pie text-amber-500"></i><span>${t('6 Eksenli Taktik Güç Dağılımı')}</span></h4><div class="w-full max-w-[340px] h-[280px] sm:h-[320px] relative"><canvas id="radarChart"></canvas></div></div>
                 <div class="xl:col-span-6 space-y-3"><div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/90 border border-amber-500/30 text-xs sm:text-sm leading-relaxed shadow-lg">${data.reportText}</div>
                     <div class="grid grid-cols-2 gap-2 text-xs">
-                        <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800 truncate"><span class="text-slate-400 block mb-0.5"><i class="fa-solid fa-shield-halved text-amber-500 mr-1"></i> Kara</span><span class="font-bold text-amber-400 truncate block">${landWinner}</span></div>
-                        <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800 truncate"><span class="text-slate-400 block mb-0.5"><i class="fa-solid fa-jet-fighter text-sky-400 mr-1"></i> Hava</span><span class="font-bold text-sky-400 truncate block">${airWinner}</span></div>
-                        <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800 truncate"><span class="text-slate-400 block mb-0.5"><i class="fa-solid fa-ship text-teal-400 mr-1"></i> Deniz</span><span class="font-bold text-teal-400 truncate block">${navalWinner}</span></div>
-                        <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800 truncate"><span class="text-slate-400 block mb-0.5"><i class="fa-solid fa-satellite-dish text-emerald-400 mr-1"></i> Savunma</span><span class="font-bold text-emerald-400 truncate block">${adWinner}</span></div>
+                        <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800 truncate"><span class="text-slate-400 block mb-0.5"><i class="fa-solid fa-shield-halved text-amber-500 mr-1"></i> ${t('Kara')}</span><span class="font-bold text-amber-400 truncate block">${landWinner}</span></div>
+                        <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800 truncate"><span class="text-slate-400 block mb-0.5"><i class="fa-solid fa-jet-fighter text-sky-400 mr-1"></i> ${t('Hava')}</span><span class="font-bold text-sky-400 truncate block">${airWinner}</span></div>
+                        <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800 truncate"><span class="text-slate-400 block mb-0.5"><i class="fa-solid fa-ship text-teal-400 mr-1"></i> ${t('Deniz')}</span><span class="font-bold text-teal-400 truncate block">${navalWinner}</span></div>
+                        <div class="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800 truncate"><span class="text-slate-400 block mb-0.5"><i class="fa-solid fa-satellite-dish text-emerald-400 mr-1"></i> ${t('Savunma')}</span><span class="font-bold text-emerald-400 truncate block">${adWinner}</span></div>
                     </div>
                 </div>
             </div>`;
@@ -1486,12 +1476,12 @@
         ];
 
         metricsCategories.forEach(cat => {
-            baseHtml += `<div class="bg-slate-950/40 border border-slate-800/80 rounded-2xl p-4 sm:p-5"><div class="flex items-center space-x-2 mb-4 pb-2 border-b border-slate-800/80"><i class="fa-solid ${cat.icon} text-amber-500 text-sm"></i><h4 class="font-bold text-slate-200 text-xs sm:text-sm uppercase tracking-wider">${cat.title}</h4></div><div class="space-y-3.5">`;
+            baseHtml += `<div class="bg-slate-950/40 border border-slate-800/80 rounded-2xl p-4 sm:p-5"><div class="flex items-center space-x-2 mb-4 pb-2 border-b border-slate-800/80"><i class="fa-solid ${cat.icon} text-amber-500 text-sm"></i><h4 class="font-bold text-slate-200 text-xs sm:text-sm uppercase tracking-wider">${t(cat.title)}</h4></div><div class="space-y-3.5">`;
             cat.items.forEach(item => {
                 const value1 = toFiniteNumber(item.v1); const value2 = toFiniteNumber(item.v2);
                 const total = (value1 + value2) || 1;
                 const p1 = Math.round((value1 / total) * 100); const p2 = 100 - p1;
-                baseHtml += `<div><div class="flex justify-between items-center text-xs mb-1 font-medium"><span class="font-mono text-xs sm:text-sm ${value1 > value2 ? 'text-amber-400 font-bold' : 'text-slate-300'}">${value1.toLocaleString()}</span><span class="text-slate-400 uppercase tracking-wider text-[10px] sm:text-[11px] truncate px-1">${item.label}</span><span class="font-mono text-xs sm:text-sm ${value2 > value1 ? 'text-sky-400 font-bold' : 'text-slate-300'}">${value2.toLocaleString()}</span></div><div class="w-full bg-slate-900 h-2.5 rounded-full flex overflow-hidden p-0.5 border border-slate-800"><div style="width: ${p1}%" class="bg-amber-500 rounded-l-full transition-all duration-500"></div><div style="width: ${p2}%" class="bg-sky-500 rounded-r-full transition-all duration-500"></div></div></div>`;
+                baseHtml += `<div><div class="flex justify-between items-center text-xs mb-1 font-medium"><span class="font-mono text-xs sm:text-sm ${value1 > value2 ? 'text-amber-400 font-bold' : 'text-slate-300'}">${value1.toLocaleString(WwI18n.locale)}</span><span class="text-slate-400 uppercase tracking-wider text-[10px] sm:text-[11px] truncate px-1">${t(item.label)}</span><span class="font-mono text-xs sm:text-sm ${value2 > value1 ? 'text-sky-400 font-bold' : 'text-slate-300'}">${value2.toLocaleString(WwI18n.locale)}</span></div><div class="w-full bg-slate-900 h-2.5 rounded-full flex overflow-hidden p-0.5 border border-slate-800"><div style="width: ${p1}%" class="bg-amber-500 rounded-l-full transition-all duration-500"></div><div style="width: ${p2}%" class="bg-sky-500 rounded-r-full transition-all duration-500"></div></div></div>`;
             });
             baseHtml += `</div></div>`;
         });
@@ -1528,7 +1518,7 @@
         radarChartInstance = new Chart(ctx, {
             type: 'radar',
             data: {
-                labels: ['Zırhlı/Kara', 'Hava', 'Deniz', 'Savunma', 'SİHA', 'Topçu'],
+                labels: ['Zırhlı/Kara', 'Hava', 'Deniz', 'Savunma', 'SİHA', 'Topçu'].map(label => t(label)),
                 datasets: [
                     { label: label1, data: [land1, air1, naval1, ad1, drone1, art1], backgroundColor: 'rgba(245, 158, 11, 0.25)', borderColor: '#f59e0b', borderWidth: 2, pointBackgroundColor: '#f59e0b', pointBorderColor: '#fff' },
                     { label: label2, data: [land2, air2, naval2, ad2, drone2, art2], backgroundColor: 'rgba(56, 189, 248, 0.25)', borderColor: '#38bdf8', borderWidth: 2, pointBackgroundColor: '#38bdf8', pointBorderColor: '#fff' }
@@ -1548,6 +1538,14 @@
     }
 
     document.getElementById('searchInput').addEventListener('input', () => renderList(getFilteredList()));
+
+    // Dil değişince betikle çizilen bölümler yeni dilde yeniden çizilir; seçimler korunur
+    window.addEventListener('ww:langchange', () => {
+        if (allCountries.length) applyCountries(allCountries);
+        if (isCompareMode) renderCompareTitle();
+        if (openSpecModel) showSpecPopup(openSpecModel);
+        if (!document.getElementById('allianceModal').classList.contains('hidden')) { updateAllianceSlots(); filterAlliancePool(); }
+    });
 
     init();
 </script>
@@ -1735,6 +1733,9 @@
 <div id="pdfReportContainer" class="hidden"></div>
 
 <script>
+    WwI18n.bind(document.getElementById('tacticalCommandModal'));
+    WwI18n.bind(document.getElementById('tacticalBattleOverlay'));
+
     // =========================================================================
     // %100 DETERMİNİSTİK HARP, YERLİ SANAYİ, LOJİSTİK MESAFE VE PDF RAPOR MOTORU
     // =========================================================================
@@ -1879,10 +1880,10 @@
         const preset = COUNTRY_FRONTS_DB[defender.id];
         if (preset && preset.length > 0) return preset.filter(f => !(landlocked && f.isSea));
         const generated = [
-            { id: `${defender.id}_plains`, name: `${defender.name} — Ana Kara Sınır Hattı (Açık Ova)`, terrain: 'plains', isSea: false },
-            { id: `${defender.id}_mountain`, name: `${defender.name} — Dağlık & Geçit Sınır Hattı`, terrain: 'mountain', isSea: false }
+            { id: `${defender.id}_plains`, name: t('{country} — Ana Kara Sınır Hattı (Açık Ova)', { country: defender.name }), terrain: 'plains', isSea: false },
+            { id: `${defender.id}_mountain`, name: t('{country} — Dağlık & Geçit Sınır Hattı', { country: defender.name }), terrain: 'mountain', isSea: false }
         ];
-        if (!landlocked) generated.unshift({ id: `${defender.id}_sea`, name: `${defender.name} — Kıyı & Açık Deniz Cephesi`, terrain: 'sea', isSea: true });
+        if (!landlocked) generated.unshift({ id: `${defender.id}_sea`, name: t('{country} — Kıyı & Açık Deniz Cephesi', { country: defender.name }), terrain: 'sea', isSea: true });
         return generated;
     }
 
@@ -1891,7 +1892,7 @@
     let simYear = 2026;
 
     const simCountryOptions = () => simCountries.map(c => `<option value="${c.id}">#${c.rank} — ${c.name}</option>`).join('');
-    const simYearLabel = year => `${year} • ${window.WwTimeline.eraOf(year).label}`;
+    const simYearLabel = year => `${year} • ${t(window.WwTimeline.eraOf(year).label)}`;
 
     function renderSimYearSelect() {
         const { MIN_YEAR, MAX_YEAR } = window.WwTimeline;
@@ -1913,7 +1914,7 @@
             onTacticalCountryChange();
         } catch (error) {
             select.value = String(simYear);
-            alert(`${year} envanteri yüklenemedi: ${error.message}`);
+            alert(t('{year} envanteri yüklenemedi: {error}', { year, error: error.message }));
         } finally {
             select.disabled = false;
         }
@@ -1927,7 +1928,7 @@
         simCountries = allCountries;
         simYear = simCountries[0]?.timeline?.year ?? window.WwTimeline.year;
         if (!sel1 || !sel2 || simCountries.length === 0) {
-            alert('Ülke envanteri henüz yükleniyor, lütfen 1-2 saniye bekleyip tekrar tıklayın.');
+            alert(t('Ülke envanteri henüz yükleniyor, lütfen 1-2 saniye bekleyip tekrar tıklayın.'));
             return;
         }
 
@@ -1998,9 +1999,26 @@
         const dom1 = getDomesticDefenseRatio(c1);
         const dom2 = getDomesticDefenseRatio(c2);
 
-        document.getElementById('tcSide1Meta').innerHTML = `Yerli Savunma Oranı: <strong class="text-emerald-400">%${dom1}</strong>`;
-        document.getElementById('tcSide2Meta').innerHTML = `Yerli Savunma Oranı: <strong class="text-emerald-400">%${dom2}</strong>`;
-        document.getElementById('tcDistanceMeta').innerHTML = `<i class="fa-solid fa-route mr-1"></i>Lojistik Mesafe: <strong>${distKm.toLocaleString()} km</strong>`;
+        document.getElementById('tcSide1Meta').innerHTML = `${t('Yerli Savunma Oranı')}: <strong class="text-emerald-400">${percent(dom1)}</strong>`;
+        document.getElementById('tcSide2Meta').innerHTML = `${t('Yerli Savunma Oranı')}: <strong class="text-emerald-400">${percent(dom2)}</strong>`;
+        document.getElementById('tcDistanceMeta').innerHTML = `<i class="fa-solid fa-route mr-1"></i>${t('Lojistik Mesafe')}: <strong>${distKm.toLocaleString(WwI18n.locale)} km</strong>`;
+    }
+
+    function renderFrontOptions(defenderLandlocked) {
+        const frontSelect = document.getElementById('tcTheater');
+        frontSelect.innerHTML = currentFrontsList.map(f => {
+            const icon = f.isSea ? `🌊 [${t('DENİZ')}] ` : (f.terrain === 'mountain' ? `⛰️ [${t('DAĞ')}] ` : (f.terrain === 'desert' ? `🏜️ [${t('ÇÖL')}] ` : `🛡️ [${t('OVA')}] `));
+            return `<option value="${f.id}">${icon}${t(f.name)}</option>`;
+        }).join('');
+
+        const coastBadge = document.getElementById('tcCoastBadge');
+        if (defenderLandlocked) {
+            coastBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950/80 border border-rose-500/40 text-rose-300';
+            coastBadge.innerHTML = `<i class="fa-solid fa-lock mr-1"></i>${t('Kıyısı Yok (Gemi Kilitli)')}`;
+        } else {
+            coastBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950/80 border border-sky-500/40 text-sky-300';
+            coastBadge.innerHTML = `<i class="fa-solid fa-water mr-1"></i>${t('Deniz Cephesi Açık')}`;
+        }
     }
 
     function onTacticalCountryChange() {
@@ -2012,20 +2030,7 @@
         const attackerLandlocked = isCountryLandlocked(c1);
         currentFrontsList = getFrontsForDefender(c2);
 
-        const frontSelect = document.getElementById('tcTheater');
-        frontSelect.innerHTML = currentFrontsList.map(f => {
-            const icon = f.isSea ? '🌊 [DENİZ] ' : (f.terrain === 'mountain' ? '⛰️ [DAĞ] ' : (f.terrain === 'desert' ? '🏜️ [ÇÖL] ' : '🛡️ [OVA] '));
-            return `<option value="${f.id}">${icon}${f.name}</option>`;
-        }).join('');
-
-        const coastBadge = document.getElementById('tcCoastBadge');
-        if (defenderLandlocked) {
-            coastBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950/80 border border-rose-500/40 text-rose-300';
-            coastBadge.innerHTML = '<i class="fa-solid fa-lock mr-1"></i>Kıyısı Yok (Gemi Kilitli)';
-        } else {
-            coastBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950/80 border border-sky-500/40 text-sky-300';
-            coastBadge.innerHTML = '<i class="fa-solid fa-water mr-1"></i>Deniz Cephesi Açık';
-        }
+        renderFrontOptions(defenderLandlocked);
 
         selectedFrontObj = currentFrontsList[0];
         const navalAllowed = !defenderLandlocked && Boolean(selectedFrontObj?.isSea);
@@ -2066,7 +2071,7 @@
         const hintEl = document.getElementById('tcTheaterHint');
         if (!hintEl || !selectedFrontObj) return;
         const prof = TERRAIN_PROFILES[selectedFrontObj.terrain] || TERRAIN_PROFILES.plains;
-        hintEl.innerText = prof.hint;
+        hintEl.innerText = t(prof.hint);
     }
 
     function autoFillBalancedForces() {
@@ -2100,7 +2105,7 @@
         const num = parseInt(val, 10) || 0;
         allocatedForces[side].personnel = num;
         const label = document.getElementById(`tc_pers_val_${side}`);
-        if (label) label.innerText = num.toLocaleString();
+        if (label) label.innerText = num.toLocaleString(WwI18n.locale);
         updateLiveAllocationSummary(side);
     }
 
@@ -2109,7 +2114,7 @@
         const num = parseInt(val, 10) || 0;
         if (allocatedForces[side].items[idKey]) allocatedForces[side].items[idKey].selected = num;
         const label = document.getElementById(`tc_item_val_${side}_${btoa(unescape(encodeURIComponent(idKey))).replace(/=/g, '')}`);
-        if (label) label.innerText = num.toLocaleString();
+        if (label) label.innerText = num.toLocaleString(WwI18n.locale);
         updateLiveAllocationSummary(side);
     }
 
@@ -2123,14 +2128,14 @@
     }
 
     function updateLiveAllocationSummary(side) {
-        const t = summarizeSideForces(side);
+        const sum = summarizeSideForces(side);
         const el = document.getElementById(`tc_summary_${side}`);
         if (!el) return;
         el.innerHTML = `
-            <span><i class="fa-solid fa-person-rifle text-rose-400 mr-1"></i>${t.personnel.toLocaleString()} Asker</span>
-            <span><i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i>${(t.tanks + t.armored).toLocaleString()} Zırhlı</span>
-            <span><i class="fa-solid fa-jet-fighter text-sky-400 mr-1"></i>${(t.fighters + t.attackHelis + t.drones).toLocaleString()} Hava</span>
-            <span><i class="fa-solid fa-ship text-teal-400 mr-1"></i>${(t.carriers + t.subs + t.frigates + t.corvettes).toLocaleString()} Deniz</span>
+            <span><i class="fa-solid fa-person-rifle text-rose-400 mr-1"></i>${sum.personnel.toLocaleString(WwI18n.locale)} ${t('Asker')}</span>
+            <span><i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i>${(sum.tanks + sum.armored).toLocaleString(WwI18n.locale)} ${t('Zırhlı')}</span>
+            <span><i class="fa-solid fa-jet-fighter text-sky-400 mr-1"></i>${(sum.fighters + sum.attackHelis + sum.drones).toLocaleString(WwI18n.locale)} ${t('Hava')}</span>
+            <span><i class="fa-solid fa-ship text-teal-400 mr-1"></i>${(sum.carriers + sum.subs + sum.frigates + sum.corvettes).toLocaleString(WwI18n.locale)} ${t('Deniz')}</span>
         `;
     }
 
@@ -2142,7 +2147,7 @@
         const curPers = allocatedForces[side].personnel;
         const accentText = side === 1 ? 'text-rose-400' : 'text-sky-400';
         const accentSlider = side === 1 ? 'accent-rose-500' : 'accent-sky-500';
-        const roleLabel = side === 1 ? 'SALDIRAN KUVVET KOMUTANLIĞI' : 'SAVUNAN KUVVET KOMUTANLIĞI';
+        const roleLabel = side === 1 ? t('SALDIRAN KUVVET KOMUTANLIĞI') : t('SAVUNAN KUVVET KOMUTANLIĞI');
         const domRatio = getDomesticDefenseRatio(country);
 
         let bucketsHtml = '';
@@ -2163,8 +2168,8 @@
                         <div class="flex items-center justify-between text-xs">
                             <span class="font-semibold text-slate-200 truncate pr-2">${model}</span>
                             <span class="font-mono shrink-0">
-                                <strong id="tc_item_val_${side}_${safeDomId}" class="${accentText}">${selected.toLocaleString()}</strong>
-                                <span class="text-slate-500"> / ${max.toLocaleString()}</span>
+                                <strong id="tc_item_val_${side}_${safeDomId}" class="${accentText}">${selected.toLocaleString(WwI18n.locale)}</strong>
+                                <span class="text-slate-500"> / ${max.toLocaleString(WwI18n.locale)}</span>
                             </span>
                         </div>
                         <input type="range" min="0" max="${max}" value="${selected}" ${locked ? 'disabled' : ''}
@@ -2177,8 +2182,8 @@
             bucketsHtml += `
                 <div class="space-y-2">
                     <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800/80">
-                        <span class="flex items-center space-x-1.5"><i class="fa-solid ${b.icon} ${accentText}"></i><span>${b.label}</span></span>
-                        ${locked ? '<span class="text-[9px] font-mono text-rose-400 bg-rose-950/60 border border-rose-500/30 px-2 py-0.5 rounded"><i class="fa-solid fa-lock mr-1"></i>Bu cephede gemi kullanılamaz</span>' : ''}
+                        <span class="flex items-center space-x-1.5"><i class="fa-solid ${b.icon} ${accentText}"></i><span>${t(b.label)}</span></span>
+                        ${locked ? `<span class="text-[9px] font-mono text-rose-400 bg-rose-950/60 border border-rose-500/30 px-2 py-0.5 rounded"><i class="fa-solid fa-lock mr-1"></i>${t('Bu cephede gemi kullanılamaz')}</span>` : ''}
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${rows}</div>
                 </div>
@@ -2194,15 +2199,15 @@
                         <h3 class="text-lg font-black text-slate-100">${country.name}</h3>
                     </div>
                 </div>
-                <span class="text-[11px] font-mono text-emerald-400 bg-emerald-950/50 px-2.5 py-1 rounded-lg border border-emerald-500/30">Yerli: %${domRatio}</span>
+                <span class="text-[11px] font-mono text-emerald-400 bg-emerald-950/50 px-2.5 py-1 rounded-lg border border-emerald-500/30">${t('Yerli')}: ${percent(domRatio)}</span>
             </div>
 
             <div id="tc_summary_${side}" class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 text-[11px] font-mono text-slate-300"></div>
 
             <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-2">
                 <div class="flex items-center justify-between text-xs">
-                    <span class="font-bold text-slate-200 flex items-center space-x-2"><i class="fa-solid fa-users ${accentText}"></i><span>Cepheye Sürülecek Aktif Personel</span></span>
-                    <span class="font-mono text-xs sm:text-sm"><strong id="tc_pers_val_${side}" class="${accentText}">${curPers.toLocaleString()}</strong> <span class="text-slate-500">/ ${maxPers.toLocaleString()}</span></span>
+                    <span class="font-bold text-slate-200 flex items-center space-x-2"><i class="fa-solid fa-users ${accentText}"></i><span>${t('Cepheye Sürülecek Aktif Personel')}</span></span>
+                    <span class="font-mono text-xs sm:text-sm"><strong id="tc_pers_val_${side}" class="${accentText}">${curPers.toLocaleString(WwI18n.locale)}</strong> <span class="text-slate-500">/ ${maxPers.toLocaleString(WwI18n.locale)}</span></span>
                 </div>
                 <input type="range" min="0" max="${maxPers}" step="${Math.max(1, Math.floor(maxPers / 200))}" value="${curPers}"
                        oninput="updatePersonnelSlider(${side}, this.value)"
@@ -2253,46 +2258,46 @@
             if (isDefender && frontObj.terrain === 'mountain') {
                 const defBonus = (pPers + pArtillery) * 0.25;
                 pPers += defBonus;
-                bonuses.push(`Dağlık Mevzi Üstünlüğü: Savunan taraf geçitlerde +${Math.round(defBonus).toLocaleString()} puan kazandı.`);
+                bonuses.push(t('Dağlık Mevzi Üstünlüğü: Savunan taraf geçitlerde +{points} puan kazandı.', { points: Math.round(defBonus).toLocaleString(WwI18n.locale) }));
             }
             if (!isDefender && frontObj.terrain === 'mountain' && own.tanks > 0) {
-                bonuses.push(`Dağlık Arazi Kısıtı: Taarruz eden tankların vuruş gücü -%45 azaldı.`);
+                bonuses.push(t('Dağlık Arazi Kısıtı: Taarruz eden tankların vuruş gücü -%45 azaldı.'));
             }
             if (frontObj.isSea && (own.carriers + own.subs + own.frigates + own.corvettes > 0)) {
-                bonuses.push(`Deniz Cephesi Doktrini: Donanma görev grubu %185 ateş gücü çarpanıyla angaje oldu.`);
+                bonuses.push(t('Deniz Cephesi Doktrini: Donanma görev grubu %185 ateş gücü çarpanıyla angaje oldu.'));
             }
             if (enemyNaval > 0 && own.personnel > 0) {
                 if (own.artillery + own.rockets > 0) {
                     const artAntiShip = pArtillery * 0.65;
                     pArtillery += artAntiShip;
-                    bonuses.push(`Kıyı Obüs & ÇNRA bataryaları düşman filosuna ağır darbe vurdu (+${Math.round(artAntiShip).toLocaleString()}).`);
+                    bonuses.push(t('Kıyı Obüs & ÇNRA bataryaları düşman filosuna ağır darbe vurdu (+{points}).', { points: Math.round(artAntiShip).toLocaleString(WwI18n.locale) }));
                 }
                 if (own.subs > 0) {
                     const subBonus = pNaval * 0.65;
                     pNaval += subBonus;
-                    bonuses.push(`Denizaltı filosu düşman suüstü gemilerine pusu kurdu (+${Math.round(subBonus).toLocaleString()}).`);
+                    bonuses.push(t('Denizaltı filosu düşman suüstü gemilerine pusu kurdu (+{points}).', { points: Math.round(subBonus).toLocaleString(WwI18n.locale) }));
                 }
             }
             if (enemyArmor > 0 && own.personnel > 0) {
                 if (own.drones > 0) {
                     const droneBonus = pDrones * 0.70;
                     pDrones += droneBonus;
-                    bonuses.push(`SİHA filosu düşman tank ve zırhlı hatlarını avladı (+${Math.round(droneBonus).toLocaleString()}).`);
+                    bonuses.push(t('SİHA filosu düşman tank ve zırhlı hatlarını avladı (+{points}).', { points: Math.round(droneBonus).toLocaleString(WwI18n.locale) }));
                 }
                 if (own.artillery + own.rockets > 0) {
                     const artBonus = pArtillery * 0.40;
                     pArtillery += artBonus;
-                    bonuses.push(`Topçu doyurma ateşi zırhlı ilerleyişi baskıladı (+${Math.round(artBonus).toLocaleString()}).`);
+                    bonuses.push(t('Topçu doyurma ateşi zırhlı ilerleyişi baskıladı (+{points}).', { points: Math.round(artBonus).toLocaleString(WwI18n.locale) }));
                 }
             }
             if (enemyAir > 0 && own.personnel > 0 && (own.samLong + own.samMid > 0)) {
                 const samBonus = pSam * 0.75;
                 pSam += samBonus;
-                bonuses.push(`Hava Savunma (SAM) şemsiyesi düşman hava sortilerini önledi (+${Math.round(samBonus).toLocaleString()}).`);
+                bonuses.push(t('Hava Savunma (SAM) şemsiyesi düşman hava sortilerini önledi (+{points}).', { points: Math.round(samBonus).toLocaleString(WwI18n.locale) }));
             }
             if (own.personnel > 0 && (own.tanks + own.artillery + own.fighters === 0) && (enemy.tanks + enemy.artillery + enemy.fighters > 0)) {
                 pPers *= 0.45;
-                bonuses.push(`Ağır silah desteği olmayan piyade birlikleri açık hedefte kaldı (-%55 Etkinlik).`);
+                bonuses.push(t('Ağır silah desteği olmayan piyade birlikleri açık hedefte kaldı (-%55 Etkinlik).'));
             }
 
             let rawPower = Math.max(1, pPers + pArmor + pArtillery + pAir + pDrones + pSam + pNaval);
@@ -2302,7 +2307,7 @@
             const industryMultiplier = Math.max(0.45, Math.min(1.45, 1 + industryDelta));
             rawPower *= industryMultiplier;
             const indPct = Math.round((industryMultiplier - 1) * 100);
-            bonuses.push(`Yerli Savunma Oranı (%${domRatio}) [${dur.label}]: ${indPct >= 0 ? '+' : ''}%${indPct} sürdürülebilirlik etkisi.`);
+            bonuses.push(t('Yerli Savunma Oranı ({ratio}) [{duration}]: {effect} sürdürülebilirlik etkisi.', { ratio: percent(domRatio), duration: t(dur.label), effect: `${indPct >= 0 ? '+' : ''}${percent(indPct)}` }));
 
             // 2. Lojistik Mesafe Çarpanı
             let logisticsMultiplier = 1.0;
@@ -2312,9 +2317,9 @@
                 const netPenalty = Math.max(0.04, basePenalty - carrierMitigation);
                 logisticsMultiplier = Math.max(0.45, 1 - netPenalty);
                 rawPower *= logisticsMultiplier;
-                bonuses.push(`Lojistik Mesafe Cezası (${distKm.toLocaleString()} km): -%${Math.round(netPenalty * 100)} ikmal etkinliği kaybı.`);
+                bonuses.push(t('Lojistik Mesafe Cezası ({distance} km): -{loss} ikmal etkinliği kaybı.', { distance: distKm.toLocaleString(WwI18n.locale), loss: percent(Math.round(netPenalty * 100)) }));
             } else if (isDefender) {
-                bonuses.push(`İç Hat Lojistiği: Kendi topraklarında savunma yaptığı için ikmal kaybı yaşanmadı (%100).`);
+                bonuses.push(t('İç Hat Lojistiği: Kendi topraklarında savunma yaptığı için ikmal kaybı yaşanmadı (%100).'));
             }
 
             return { totalPower: Math.max(1, Math.round(rawPower)), domRatio, industryMultiplier, logisticsMultiplier, bonuses };
@@ -2350,7 +2355,7 @@
 
     // Harita motoru yüklenmediyse uyarı veren yedek kanca (tactical-map-engine.js tarafından otomatik ezilir)
     function startTacticalCanvasAnimation() {
-        alert('Gerçek harita motoru (/tactical-map-engine.js) yüklenemedi! IntelliJ üzerinden Stop -> Run yapıp sayfayı Ctrl+F5 ile yenileyin.');
+        alert(t('Gerçek harita motoru (/tactical-map-engine.js) yüklenemedi! IntelliJ üzerinden Stop -> Run yapıp sayfayı Ctrl+F5 ile yenileyin.'));
     }
 
     // =========================================================================
@@ -2359,22 +2364,22 @@
     function launchTacticalBattle() {
         const c1 = simCountries.find(c => c.id === document.getElementById('tcCountry1').value);
         const c2 = simCountries.find(c => c.id === document.getElementById('tcCountry2').value);
-        if (!c1 || !c2 || c1.id === c2.id) { alert("Lütfen saldıran ve savunan için iki farklı ülke seçin!"); return; }
+        if (!c1 || !c2 || c1.id === c2.id) { alert(t('Lütfen saldıran ve savunan için iki farklı ülke seçin!')); return; }
 
         const f1 = summarizeSideForces(1);
         const f2 = summarizeSideForces(2);
         const total1 = Object.values(f1).reduce((a, b) => a + b, 0);
         const total2 = Object.values(f2).reduce((a, b) => a + b, 0);
         if (total1 === 0 || total2 === 0) {
-            alert("Her iki taraf için de en az bir birlik veya silah sistemi tahsis etmelisiniz!");
+            alert(t('Her iki taraf için de en az bir birlik veya silah sistemi tahsis etmelisiniz!'));
             return;
         }
         // Personel korumalığı: 0 personel seçildiğinde uyarı göster
         if (f1.personnel === 0) {
-            if (!confirm("Saldırık tarafın aktif personeli 0. Bu durum kararlıkları ve ikmal açısından ciddi risk oluşturur. Devam etmek istiyor musunuz?")) return;
+            if (!confirm(t('Saldırık tarafın aktif personeli 0. Bu durum kararlıkları ve ikmal açısından ciddi risk oluşturur. Devam etmek istiyor musunuz?'))) return;
         }
         if (f2.personnel === 0) {
-            if (!confirm("Savunan tarafın aktif personeli 0. Bu durum kararlıkları ve ikmal açısından ciddi risk oluşturur. Devam etmek istiyor musunuz?")) return;
+            if (!confirm(t('Savunan tarafın aktif personeli 0. Bu durum kararlıkları ve ikmal açısından ciddi risk oluşturur. Devam etmek istiyor musunuz?'))) return;
         }
 
         const durationKey = document.getElementById('tcDuration').value || '1m';
@@ -2385,9 +2390,9 @@
         document.getElementById('tbResultModal').classList.add('hidden');
         document.getElementById('tacticalBattleOverlay').classList.remove('hidden');
 
-        document.getElementById('tbTheaterTitle').innerText = `${selectedFrontObj.name} • ${evalResult.dur.label} • ${simYear} envanteri`;
-        document.getElementById('tbSide1Label').innerText = `SALDIRAN: ${c1.name.toUpperCase()} (%50)`;
-        document.getElementById('tbSide2Label').innerText = `SAVUNAN: ${c2.name.toUpperCase()} (%50)`;
+        document.getElementById('tbTheaterTitle').innerText = `${t(selectedFrontObj.name)} • ${t(evalResult.dur.label)} • ${t('{year} envanteri', { year: simYear })}`;
+        document.getElementById('tbSide1Label').innerText = `${t('SALDIRAN')}: ${c1.name.toUpperCase()} (${percent(50)})`;
+        document.getElementById('tbSide2Label').innerText = `${t('SAVUNAN')}: ${c2.name.toUpperCase()} (${percent(50)})`;
         document.getElementById('tbPowerBar1').style.width = '50%';
         document.getElementById('tbPowerBar2').style.width = '50%';
 
@@ -2395,13 +2400,13 @@
         liveFeed.innerHTML = '';
 
         const logsQueue = [
-            { sec: 12, text: `[CEPHE] ${selectedFrontObj.name} | Süre: ${evalResult.dur.label} | Mesafe: ${evalResult.distKm.toLocaleString()} km` },
-            { sec: 11, text: `[SALDIRAN - ${c1.name}] Yerli Sanayi: %${evalResult.r1.domRatio} | ${f1.personnel.toLocaleString()} asker, ${f1.tanks} tank cephede.` },
-            { sec: 10, text: `[SAVUNAN - ${c2.name}] Yerli Sanayi: %${evalResult.r2.domRatio} | ${f2.personnel.toLocaleString()} asker, ${f2.tanks} tank mevzide.` },
-            { sec: 8, text: evalResult.r1.bonuses[0] || `[TAARRUZ] ${c1.name} öncü birlikleri ateş üstünlüğü arıyor.` },
-            { sec: 6, text: evalResult.r2.bonuses[0] || `[SAVUNMA] ${c2.name} karşı batarya ve hava savunma ateşi açtı.` },
-            { sec: 4, text: `[LOJİSTİK] ${evalResult.dur.label} boyunca ikmal hatları ve yerli üretim kapasitesi belirleyici oluyor.` },
-            { sec: 2, text: `[RAPOR] Kesin kayıp verileri ve harekat sonuç raporu hazırlanıyor...` }
+            { sec: 12, text: t('[CEPHE] {front} | Süre: {duration} | Mesafe: {distance} km', { front: t(selectedFrontObj.name), duration: t(evalResult.dur.label), distance: evalResult.distKm.toLocaleString(WwI18n.locale) }) },
+            { sec: 11, text: t('[SALDIRAN - {country}] Yerli Sanayi: {ratio} | {soldiers} asker, {tanks} tank cephede.', { country: c1.name, ratio: percent(evalResult.r1.domRatio), soldiers: f1.personnel.toLocaleString(WwI18n.locale), tanks: f1.tanks }) },
+            { sec: 10, text: t('[SAVUNAN - {country}] Yerli Sanayi: {ratio} | {soldiers} asker, {tanks} tank mevzide.', { country: c2.name, ratio: percent(evalResult.r2.domRatio), soldiers: f2.personnel.toLocaleString(WwI18n.locale), tanks: f2.tanks }) },
+            { sec: 8, text: evalResult.r1.bonuses[0] || t('[TAARRUZ] {country} öncü birlikleri ateş üstünlüğü arıyor.', { country: c1.name }) },
+            { sec: 6, text: evalResult.r2.bonuses[0] || t('[SAVUNMA] {country} karşı batarya ve hava savunma ateşi açtı.', { country: c2.name }) },
+            { sec: 4, text: t('[LOJİSTİK] {duration} boyunca ikmal hatları ve yerli üretim kapasitesi belirleyici oluyor.', { duration: t(evalResult.dur.label) }) },
+            { sec: 2, text: t('[RAPOR] Kesin kayıp verileri ve harekat sonuç raporu hazırlanıyor...') }
         ];
 
         let remaining = 12;
@@ -2427,12 +2432,12 @@
             const curP2 = 100 - curP1;
             document.getElementById('tbPowerBar1').style.width = `${curP1}%`;
             document.getElementById('tbPowerBar2').style.width = `${curP2}%`;
-            document.getElementById('tbSide1Label').innerText = `SALDIRAN: ${c1.name.toUpperCase()} (%${curP1})`;
-            document.getElementById('tbSide2Label').innerText = `SAVUNAN: ${c2.name.toUpperCase()} (%${curP2})`;
+            document.getElementById('tbSide1Label').innerText = `${t('SALDIRAN')}: ${c1.name.toUpperCase()} (${percent(curP1)})`;
+            document.getElementById('tbSide2Label').innerText = `${t('SAVUNAN')}: ${c2.name.toUpperCase()} (${percent(curP2)})`;
 
-            if (remaining > 8) document.getElementById('tbPhaseLabel').innerText = "1. FAZ: KEŞİF, SİHA & TOPÇU HAZIRLIK ATEŞİ";
-            else if (remaining > 4) document.getElementById('tbPhaseLabel').innerText = "2. FAZ: ANA TAARRUZ, LOJİSTİK & SANAYİ YIPRANMASI";
-            else document.getElementById('tbPhaseLabel').innerText = "3. FAZ: KESİN SONUÇ & KAYIP RAPORLAMASI";
+            if (remaining > 8) document.getElementById('tbPhaseLabel').innerText = t('1. FAZ: KEŞİF, SİHA & TOPÇU HAZIRLIK ATEŞİ');
+            else if (remaining > 4) document.getElementById('tbPhaseLabel').innerText = t('2. FAZ: ANA TAARRUZ, LOJİSTİK & SANAYİ YIPRANMASI');
+            else document.getElementById('tbPhaseLabel').innerText = t('3. FAZ: KESİN SONUÇ & KAYIP RAPORLAMASI');
 
             if (remaining <= 0) {
                 clearInterval(battleTimerInterval);
@@ -2459,12 +2464,12 @@
 
         document.getElementById('tbPowerBar1').style.width = `${winProb1}%`;
         document.getElementById('tbPowerBar2').style.width = `${winProb2}%`;
-        document.getElementById('tbSide1Label').innerText = `SALDIRAN: ${c1.name.toUpperCase()} (%${winProb1})`;
-        document.getElementById('tbSide2Label').innerText = `SAVUNAN: ${c2.name.toUpperCase()} (%${winProb2})`;
-        document.getElementById('tbTimerBadge').innerText = 'TAMAMLANDI';
+        document.getElementById('tbSide1Label').innerText = `${t('SALDIRAN')}: ${c1.name.toUpperCase()} (${percent(winProb1)})`;
+        document.getElementById('tbSide2Label').innerText = `${t('SAVUNAN')}: ${c2.name.toUpperCase()} (${percent(winProb2)})`;
+        document.getElementById('tbTimerBadge').innerText = t('TAMAMLANDI');
 
         const winner = winProb1 >= winProb2 ? c1 : c2;
-        const winnerRole = winProb1 >= winProb2 ? 'SALDIRAN KAZANDI' : 'SAVUNAN KAZANDI';
+        const winnerRole = winProb1 >= winProb2 ? t('SALDIRAN KAZANDI') : t('SAVUNAN KAZANDI');
         const winPct = Math.max(winProb1, winProb2);
 
         const renderBonuses = (list) => list.map(b => `<li class="flex items-start space-x-2"><i class="fa-solid fa-check text-emerald-400 mt-1 text-[10px]"></i><span>${b}</span></li>`).join('');
@@ -2473,18 +2478,18 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">${frontObj.name}</span>
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-md">Süre: ${dur.label}</span>
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-sky-300 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 rounded-md">Envanter: ${simYearLabel(year)}</span>
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 rounded-md">Mesafe: ${distKm.toLocaleString()} km</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-md">${t(frontObj.name)}</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-md">${t('Süre')}: ${t(dur.label)}</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-sky-300 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 rounded-md">${t('Envanter')}: ${simYearLabel(year)}</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 rounded-md">${t('Mesafe')}: ${distKm.toLocaleString(WwI18n.locale)} km</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-black text-slate-100 mt-2">
                         ${winnerRole}: <span class="text-amber-400">${winner.name}</span>
                     </h2>
                 </div>
                 <div class="bg-slate-950 border border-amber-500/40 rounded-2xl px-5 py-3 text-center shrink-0">
-                    <span class="text-[10px] font-mono uppercase text-slate-400 block">Zafer Oranı</span>
-                    <span class="text-2xl sm:text-3xl font-black font-mono text-amber-400">%${winPct}</span>
+                    <span class="text-[10px] font-mono uppercase text-slate-400 block">${t('Zafer Oranı')}</span>
+                    <span class="text-2xl sm:text-3xl font-black font-mono text-amber-400">${percent(winPct)}</span>
                 </div>
             </div>
 
@@ -2493,19 +2498,19 @@
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-2.5">
                             <img src="https://flagcdn.com/w40/${c1.flagCode}.png" class="w-6 h-4 rounded object-cover">
-                            <strong class="text-sm text-rose-400">SALDIRAN: ${c1.name}</strong>
+                            <strong class="text-sm text-rose-400">${t('SALDIRAN')}: ${c1.name}</strong>
                         </div>
-                        <span class="font-mono font-bold text-rose-300">${r1.totalPower.toLocaleString()} Puan</span>
+                        <span class="font-mono font-bold text-rose-300">${r1.totalPower.toLocaleString(WwI18n.locale)} ${t('Puan')}</span>
                     </div>
                     <div class="bg-slate-900/80 rounded-xl p-3 space-y-1 font-mono text-[11px]">
-                        <div class="text-rose-400 font-bold uppercase text-[10px] mb-1">Saldıran Kayıpları (Kesin Hesap)</div>
-                        <div class="flex justify-between"><span>Personel Kaybı:</span><strong class="text-rose-300">-${losses1.personnel.toLocaleString()} / ${f1.personnel.toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Tank Kaybı:</span><strong class="text-rose-300">-${losses1.tanks.toLocaleString()} / ${f1.tanks.toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Zırhlı Araç Kaybı:</span><strong class="text-rose-300">-${losses1.armored.toLocaleString()} / ${f1.armored.toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Obüs / ÇNRA Kaybı:</span><strong class="text-rose-300">-${losses1.artillery.toLocaleString()} / ${(f1.artillery + f1.rockets).toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Uçak / SİHA Kaybı:</span><strong class="text-rose-300">-${losses1.air.toLocaleString()} / ${(f1.fighters + f1.attackHelis + f1.drones).toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Hava Savunma Kaybı:</span><strong class="text-rose-300">-${losses1.sam.toLocaleString()} / ${(f1.samLong + f1.samMid).toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Donanma Kaybı:</span><strong class="text-rose-300">-${losses1.naval.toLocaleString()} / ${(f1.carriers + f1.subs + f1.frigates + f1.corvettes).toLocaleString()}</strong></div>
+                        <div class="text-rose-400 font-bold uppercase text-[10px] mb-1">${t('Saldıran Kayıpları (Kesin Hesap)')}</div>
+                        <div class="flex justify-between"><span>${t('Personel Kaybı:')}</span><strong class="text-rose-300">-${losses1.personnel.toLocaleString(WwI18n.locale)} / ${f1.personnel.toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Tank Kaybı:')}</span><strong class="text-rose-300">-${losses1.tanks.toLocaleString(WwI18n.locale)} / ${f1.tanks.toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Zırhlı Araç Kaybı:')}</span><strong class="text-rose-300">-${losses1.armored.toLocaleString(WwI18n.locale)} / ${f1.armored.toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Obüs / ÇNRA Kaybı:')}</span><strong class="text-rose-300">-${losses1.artillery.toLocaleString(WwI18n.locale)} / ${(f1.artillery + f1.rockets).toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Uçak / SİHA Kaybı:')}</span><strong class="text-rose-300">-${losses1.air.toLocaleString(WwI18n.locale)} / ${(f1.fighters + f1.attackHelis + f1.drones).toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Hava Savunma Kaybı:')}</span><strong class="text-rose-300">-${losses1.sam.toLocaleString(WwI18n.locale)} / ${(f1.samLong + f1.samMid).toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Donanma Kaybı:')}</span><strong class="text-rose-300">-${losses1.naval.toLocaleString(WwI18n.locale)} / ${(f1.carriers + f1.subs + f1.frigates + f1.corvettes).toLocaleString(WwI18n.locale)}</strong></div>
                     </div>
                     <ul class="space-y-1 text-[11px] text-slate-300">${renderBonuses(r1.bonuses)}</ul>
                 </div>
@@ -2514,19 +2519,19 @@
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-2.5">
                             <img src="https://flagcdn.com/w40/${c2.flagCode}.png" class="w-6 h-4 rounded object-cover">
-                            <strong class="text-sm text-sky-400">SAVUNAN: ${c2.name}</strong>
+                            <strong class="text-sm text-sky-400">${t('SAVUNAN')}: ${c2.name}</strong>
                         </div>
-                        <span class="font-mono font-bold text-sky-300">${r2.totalPower.toLocaleString()} Puan</span>
+                        <span class="font-mono font-bold text-sky-300">${r2.totalPower.toLocaleString(WwI18n.locale)} ${t('Puan')}</span>
                     </div>
                     <div class="bg-slate-900/80 rounded-xl p-3 space-y-1 font-mono text-[11px]">
-                        <div class="text-sky-400 font-bold uppercase text-[10px] mb-1">Savunan Kayıpları (Kesin Hesap)</div>
-                        <div class="flex justify-between"><span>Personel Kaybı:</span><strong class="text-rose-300">-${losses2.personnel.toLocaleString()} / ${f2.personnel.toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Tank Kaybı:</span><strong class="text-rose-300">-${losses2.tanks.toLocaleString()} / ${f2.tanks.toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Zırhlı Araç Kaybı:</span><strong class="text-rose-300">-${losses2.armored.toLocaleString()} / ${f2.armored.toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Obüs / ÇNRA Kaybı:</span><strong class="text-rose-300">-${losses2.artillery.toLocaleString()} / ${(f2.artillery + f2.rockets).toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Uçak / SİHA Kaybı:</span><strong class="text-rose-300">-${losses2.air.toLocaleString()} / ${(f2.fighters + f2.attackHelis + f2.drones).toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Hava Savunma Kaybı:</span><strong class="text-rose-300">-${losses2.sam.toLocaleString()} / ${(f2.samLong + f2.samMid).toLocaleString()}</strong></div>
-                        <div class="flex justify-between"><span>Donanma Kaybı:</span><strong class="text-rose-300">-${losses2.naval.toLocaleString()} / ${(f2.carriers + f2.subs + f2.frigates + f2.corvettes).toLocaleString()}</strong></div>
+                        <div class="text-sky-400 font-bold uppercase text-[10px] mb-1">${t('Savunan Kayıpları (Kesin Hesap)')}</div>
+                        <div class="flex justify-between"><span>${t('Personel Kaybı:')}</span><strong class="text-rose-300">-${losses2.personnel.toLocaleString(WwI18n.locale)} / ${f2.personnel.toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Tank Kaybı:')}</span><strong class="text-rose-300">-${losses2.tanks.toLocaleString(WwI18n.locale)} / ${f2.tanks.toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Zırhlı Araç Kaybı:')}</span><strong class="text-rose-300">-${losses2.armored.toLocaleString(WwI18n.locale)} / ${f2.armored.toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Obüs / ÇNRA Kaybı:')}</span><strong class="text-rose-300">-${losses2.artillery.toLocaleString(WwI18n.locale)} / ${(f2.artillery + f2.rockets).toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Uçak / SİHA Kaybı:')}</span><strong class="text-rose-300">-${losses2.air.toLocaleString(WwI18n.locale)} / ${(f2.fighters + f2.attackHelis + f2.drones).toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Hava Savunma Kaybı:')}</span><strong class="text-rose-300">-${losses2.sam.toLocaleString(WwI18n.locale)} / ${(f2.samLong + f2.samMid).toLocaleString(WwI18n.locale)}</strong></div>
+                        <div class="flex justify-between"><span>${t('Donanma Kaybı:')}</span><strong class="text-rose-300">-${losses2.naval.toLocaleString(WwI18n.locale)} / ${(f2.carriers + f2.subs + f2.frigates + f2.corvettes).toLocaleString(WwI18n.locale)}</strong></div>
                     </div>
                     <ul class="space-y-1 text-[11px] text-slate-300">${renderBonuses(r2.bonuses)}</ul>
                 </div>
@@ -2536,14 +2541,14 @@
                 <button type="button" onclick="downloadBattlePdfReport()"
                         class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-black uppercase tracking-wider transition shadow-lg flex items-center space-x-2">
                     <i class="fa-solid fa-file-pdf"></i>
-                    <span>Harekat Raporunu PDF İndir</span>
+                    <span>${t('Harekat Raporunu PDF İndir')}</span>
                 </button>
                 <div class="flex flex-wrap gap-2.5">
                     <button type="button" onclick="reopenForceAllocation()" class="px-4 py-2.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 rounded-xl text-xs font-bold transition">
-                        <i class="fa-solid fa-sliders mr-1.5"></i> Birlik / Süre Değiştir
+                        <i class="fa-solid fa-sliders mr-1.5"></i> ${t('Birlik / Süre Değiştir')}
                     </button>
                     <button type="button" onclick="closeTacticalBattle()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold transition">
-                        Ana Ekrana Dön
+                        ${t('Ana Ekrana Dön')}
                     </button>
                 </div>
             </div>
@@ -2554,75 +2559,75 @@
     // Resmi PDF Harekat Analiz Raporu Oluşturucu
     function downloadBattlePdfReport() {
         if (!lastSimSummary || typeof html2pdf === 'undefined') {
-            alert('PDF motoru henüz hazır değil, lütfen sayfayı yenileyip tekrar deneyin.');
+            alert(t('PDF motoru henüz hazır değil, lütfen sayfayı yenileyip tekrar deneyin.'));
             return;
         }
 
         const { c1, c2, f1, f2, evalResult, year } = lastSimSummary;
         const { r1, r2, losses1, losses2, winProb1, winProb2, frontObj, dur, distKm } = evalResult;
-        const winner = winProb1 >= winProb2 ? `${c1.name} (Saldıran)` : `${c2.name} (Savunan)`;
-        const dateStr = new Date().toLocaleDateString('tr-TR');
+        const winner = winProb1 >= winProb2 ? `${c1.name} (${t('Saldıran')})` : `${c2.name} (${t('Savunan')})`;
+        const dateStr = new Date().toLocaleDateString(WwI18n.locale);
 
         const reportEl = document.createElement('div');
         reportEl.style.cssText = 'width:760px;padding:28px;background:#ffffff;color:#0f172a;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;';
         reportEl.innerHTML = `
             <div style="border-bottom:3px solid #0f172a;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;">
                 <div>
-                    <div style="font-size:10px;letter-spacing:2px;color:#b45309;font-weight:bold;">WORLD AND WAR — KARAR DESTEK & HAREKAT ANALİZ SİSTEMİ</div>
-                    <h1 style="margin:4px 0 0;font-size:20px;font-weight:900;">TAKTİK HARP SİMÜLASYON RAPORU</h1>
+                    <div style="font-size:10px;letter-spacing:2px;color:#b45309;font-weight:bold;">${t('WORLD AND WAR — KARAR DESTEK & HAREKAT ANALİZ SİSTEMİ')}</div>
+                    <h1 style="margin:4px 0 0;font-size:20px;font-weight:900;">${t('TAKTİK HARP SİMÜLASYON RAPORU')}</h1>
                 </div>
                 <div style="text-align:right;font-size:11px;color:#475569;">
-                    <div><strong>Tarih:</strong> ${dateStr}</div>
-                    <div><strong>Envanter yılı:</strong> ${simYearLabel(year)}</div>
-                    <div><strong>Model:</strong> Deterministik (Sıfır Sapma)</div>
+                    <div><strong>${t('Tarih:')}</strong> ${dateStr}</div>
+                    <div><strong>${t('Envanter yılı:')}</strong> ${simYearLabel(year)}</div>
+                    <div><strong>${t('Model:')}</strong> ${t('Deterministik (Sıfır Sapma)')}</div>
                 </div>
             </div>
 
             <table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:11px;">
                 <tr>
-                    <td style="padding:8px;border:1px solid #cbd5e1;background:#f8fafc;"><strong>Saldıran:</strong> ${c1.name} (Yerli Sanayi: %${r1.domRatio})</td>
-                    <td style="padding:8px;border:1px solid #cbd5e1;background:#f8fafc;"><strong>Savunan:</strong> ${c2.name} (Yerli Sanayi: %${r2.domRatio})</td>
+                    <td style="padding:8px;border:1px solid #cbd5e1;background:#f8fafc;"><strong>${t('Saldıran:')}</strong> ${c1.name} (${t('Yerli Sanayi')}: ${percent(r1.domRatio)})</td>
+                    <td style="padding:8px;border:1px solid #cbd5e1;background:#f8fafc;"><strong>${t('Savunan:')}</strong> ${c2.name} (${t('Yerli Sanayi')}: ${percent(r2.domRatio)})</td>
                 </tr>
                 <tr>
-                    <td style="padding:8px;border:1px solid #cbd5e1;"><strong>Seçilen Cephe:</strong> ${frontObj.name}</td>
-                    <td style="padding:8px;border:1px solid #cbd5e1;"><strong>Savaş Süresi:</strong> ${dur.label}</td>
+                    <td style="padding:8px;border:1px solid #cbd5e1;"><strong>${t('Seçilen Cephe:')}</strong> ${t(frontObj.name)}</td>
+                    <td style="padding:8px;border:1px solid #cbd5e1;"><strong>${t('Savaş Süresi:')}</strong> ${t(dur.label)}</td>
                 </tr>
                 <tr>
-                    <td style="padding:8px;border:1px solid #cbd5e1;"><strong>Lojistik Mesafe:</strong> ${distKm.toLocaleString()} km</td>
-                    <td style="padding:8px;border:1px solid #cbd5e1;background:#fef3c7;"><strong>Harekat Sonucu:</strong> ${winner} (%${Math.max(winProb1, winProb2)})</td>
+                    <td style="padding:8px;border:1px solid #cbd5e1;"><strong>${t('Lojistik Mesafe:')}</strong> ${distKm.toLocaleString(WwI18n.locale)} km</td>
+                    <td style="padding:8px;border:1px solid #cbd5e1;background:#fef3c7;"><strong>${t('Harekat Sonucu:')}</strong> ${winner} (${percent(Math.max(winProb1, winProb2))})</td>
                 </tr>
             </table>
 
-            <h2 style="font-size:13px;margin:14px 0 6px;border-left:4px solid #b45309;padding-left:8px;">KUVVET TAHSİSİ VE KESİN KAYIP TABLOSU</h2>
+            <h2 style="font-size:13px;margin:14px 0 6px;border-left:4px solid #b45309;padding-left:8px;">${t('KUVVET TAHSİSİ VE KESİN KAYIP TABLOSU')}</h2>
             <table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:11px;text-align:center;">
                 <thead>
                     <tr style="background:#0f172a;color:#ffffff;">
-                        <th style="padding:7px;border:1px solid #334155;text-align:left;">Kuvvet Sınıfı</th>
-                        <th style="padding:7px;border:1px solid #334155;">${c1.name} (Katılan)</th>
-                        <th style="padding:7px;border:1px solid #334155;">${c1.name} (Kayıp)</th>
-                        <th style="padding:7px;border:1px solid #334155;">${c2.name} (Katılan)</th>
-                        <th style="padding:7px;border:1px solid #334155;">${c2.name} (Kayıp)</th>
+                        <th style="padding:7px;border:1px solid #334155;text-align:left;">${t('Kuvvet Sınıfı')}</th>
+                        <th style="padding:7px;border:1px solid #334155;">${c1.name} (${t('Katılan')})</th>
+                        <th style="padding:7px;border:1px solid #334155;">${c1.name} (${t('Kayıp')})</th>
+                        <th style="padding:7px;border:1px solid #334155;">${c2.name} (${t('Katılan')})</th>
+                        <th style="padding:7px;border:1px solid #334155;">${c2.name} (${t('Kayıp')})</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Aktif Personel</td><td style="border:1px solid #cbd5e1;">${f1.personnel.toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.personnel.toLocaleString()}</td><td style="border:1px solid #cbd5e1;">${f2.personnel.toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.personnel.toLocaleString()}</td></tr>
-                    <tr style="background:#f8fafc;"><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Ana Muharebe Tankı</td><td style="border:1px solid #cbd5e1;">${f1.tanks.toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.tanks.toLocaleString()}</td><td style="border:1px solid #cbd5e1;">${f2.tanks.toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.tanks.toLocaleString()}</td></tr>
-                    <tr><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Zırhlı Araç (ZMA/ZPT)</td><td style="border:1px solid #cbd5e1;">${f1.armored.toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.armored.toLocaleString()}</td><td style="border:1px solid #cbd5e1;">${f2.armored.toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.armored.toLocaleString()}</td></tr>
-                    <tr style="background:#f8fafc;"><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Obüs & ÇNRA</td><td style="border:1px solid #cbd5e1;">${(f1.artillery + f1.rockets).toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.artillery.toLocaleString()}</td><td style="border:1px solid #cbd5e1;">${(f2.artillery + f2.rockets).toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.artillery.toLocaleString()}</td></tr>
-                    <tr><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Savaş Uçağı / Helikopter / SİHA</td><td style="border:1px solid #cbd5e1;">${(f1.fighters + f1.attackHelis + f1.drones).toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.air.toLocaleString()}</td><td style="border:1px solid #cbd5e1;">${(f2.fighters + f2.attackHelis + f2.drones).toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.air.toLocaleString()}</td></tr>
-                    <tr style="background:#f8fafc;"><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Hava Savunma (SAM)</td><td style="border:1px solid #cbd5e1;">${(f1.samLong + f1.samMid).toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.sam.toLocaleString()}</td><td style="border:1px solid #cbd5e1;">${(f2.samLong + f2.samMid).toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.sam.toLocaleString()}</td></tr>
-                    <tr><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">Donanma (Gemi / Denizaltı)</td><td style="border:1px solid #cbd5e1;">${(f1.carriers + f1.subs + f1.frigates + f1.corvettes).toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.naval.toLocaleString()}</td><td style="border:1px solid #cbd5e1;">${(f2.carriers + f2.subs + f2.frigates + f2.corvettes).toLocaleString()}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.naval.toLocaleString()}</td></tr>
-                    <tr style="background:#f1f5f9;font-weight:bold;"><td style="padding:7px;border:1px solid #cbd5e1;text-align:left;">TOPLAM MUHAREBE PUANI</td><td colspan="2" style="border:1px solid #cbd5e1;">${r1.totalPower.toLocaleString()} Puan (%${winProb1})</td><td colspan="2" style="border:1px solid #cbd5e1;">${r2.totalPower.toLocaleString()} Puan (%${winProb2})</td></tr>
+                    <tr><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">${t('Aktif Personel')}</td><td style="border:1px solid #cbd5e1;">${f1.personnel.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.personnel.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;">${f2.personnel.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.personnel.toLocaleString(WwI18n.locale)}</td></tr>
+                    <tr style="background:#f8fafc;"><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">${t('Ana Muharebe Tankı')}</td><td style="border:1px solid #cbd5e1;">${f1.tanks.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.tanks.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;">${f2.tanks.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.tanks.toLocaleString(WwI18n.locale)}</td></tr>
+                    <tr><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">${t('Zırhlı Araç (ZMA/ZPT)')}</td><td style="border:1px solid #cbd5e1;">${f1.armored.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.armored.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;">${f2.armored.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.armored.toLocaleString(WwI18n.locale)}</td></tr>
+                    <tr style="background:#f8fafc;"><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">${t('Obüs & ÇNRA')}</td><td style="border:1px solid #cbd5e1;">${(f1.artillery + f1.rockets).toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.artillery.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;">${(f2.artillery + f2.rockets).toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.artillery.toLocaleString(WwI18n.locale)}</td></tr>
+                    <tr><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">${t('Savaş Uçağı / Helikopter / SİHA')}</td><td style="border:1px solid #cbd5e1;">${(f1.fighters + f1.attackHelis + f1.drones).toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.air.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;">${(f2.fighters + f2.attackHelis + f2.drones).toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.air.toLocaleString(WwI18n.locale)}</td></tr>
+                    <tr style="background:#f8fafc;"><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">${t('Hava Savunma (SAM)')}</td><td style="border:1px solid #cbd5e1;">${(f1.samLong + f1.samMid).toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.sam.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;">${(f2.samLong + f2.samMid).toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.sam.toLocaleString(WwI18n.locale)}</td></tr>
+                    <tr><td style="padding:6px;border:1px solid #cbd5e1;text-align:left;">${t('Donanma (Gemi / Denizaltı)')}</td><td style="border:1px solid #cbd5e1;">${(f1.carriers + f1.subs + f1.frigates + f1.corvettes).toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses1.naval.toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;">${(f2.carriers + f2.subs + f2.frigates + f2.corvettes).toLocaleString(WwI18n.locale)}</td><td style="border:1px solid #cbd5e1;color:#b91c1c;font-weight:bold;">-${losses2.naval.toLocaleString(WwI18n.locale)}</td></tr>
+                    <tr style="background:#f1f5f9;font-weight:bold;"><td style="padding:7px;border:1px solid #cbd5e1;text-align:left;">${t('TOPLAM MUHAREBE PUANI')}</td><td colspan="2" style="border:1px solid #cbd5e1;">${r1.totalPower.toLocaleString(WwI18n.locale)} ${t('Puan')} (${percent(winProb1)})</td><td colspan="2" style="border:1px solid #cbd5e1;">${r2.totalPower.toLocaleString(WwI18n.locale)} ${t('Puan')} (${percent(winProb2)})</td></tr>
                 </tbody>
             </table>
 
             <div style="display:flex;gap:14px;font-size:10.5px;">
                 <div style="flex:1;border:1px solid #cbd5e1;padding:10px;border-radius:6px;">
-                    <div style="font-weight:bold;margin-bottom:5px;color:#991b1b;">${c1.name} — Taktik & Sanayi Etkenleri</div>
+                    <div style="font-weight:bold;margin-bottom:5px;color:#991b1b;">${c1.name} — ${t('Taktik & Sanayi Etkenleri')}</div>
                     <ul style="margin:0;padding-left:16px;">${r1.bonuses.map(b => `<li>${b}</li>`).join('')}</ul>
                 </div>
                 <div style="flex:1;border:1px solid #cbd5e1;padding:10px;border-radius:6px;">
-                    <div style="font-weight:bold;margin-bottom:5px;color:#0369a1;">${c2.name} — Taktik & Sanayi Etkenleri</div>
+                    <div style="font-weight:bold;margin-bottom:5px;color:#0369a1;">${c2.name} — ${t('Taktik & Sanayi Etkenleri')}</div>
                     <ul style="margin:0;padding-left:16px;">${r2.bonuses.map(b => `<li>${b}</li>`).join('')}</ul>
                 </div>
             </div>
@@ -2637,6 +2642,24 @@
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
         }).from(reportEl).save();
     }
+
+    // Dil değişince açık komuta masası yeni dilde çizilir; seçilen cephe ve kuvvet dağılımı korunur
+    window.addEventListener('ww:langchange', () => {
+        if (document.getElementById('tacticalCommandModal').classList.contains('hidden')) return;
+        const [c1, c2] = ['tcCountry1', 'tcCountry2'].map(id => simCountries.find(c => c.id === document.getElementById(id).value));
+        if (!c1 || !c2) return;
+        const defenderLandlocked = isCountryLandlocked(c2);
+        currentFrontsList = getFrontsForDefender(c2);
+        selectedFrontObj = currentFrontsList.find(front => front.id === selectedFrontObj?.id) || currentFrontsList[0];
+        const navalAllowed = !defenderLandlocked && Boolean(selectedFrontObj.isSea);
+        renderSimYearSelect();
+        renderFrontOptions(defenderLandlocked);
+        document.getElementById('tcTheater').value = selectedFrontObj.id;
+        updateLogisticsPreview();
+        updateTheaterHintUI();
+        renderAllocationPanel(1, c1, navalAllowed && !isCountryLandlocked(c1));
+        renderAllocationPanel(2, c2, navalAllowed);
+    });
 
     function reopenForceAllocation() {
         closeTacticalBattle();
@@ -2656,5 +2679,7 @@
 <script src="/js/public-app.js"></script>
 <!-- Sağ alt köşedeki Savaşçı muhafızı ve komuta paneli -->
 <script src="/js/warrior-widget.js"></script>
+<!-- Savaşçı eşliğinde rehber turu -->
+<script src="/js/warrior-tour.js"></script>
 </body>
 </html>

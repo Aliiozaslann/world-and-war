@@ -1,0 +1,103 @@
+/* Rehber turu: spotlight perdesi, taktik çerçeve ve Savaşçı'nın konuşma kartı (js/warrior-tour.js). Tüm sınıflar .wt- ile başlar. */
+
+.wt {
+    --wt-amber: #f59e0b;
+    --wt-amber-soft: #fcd34d;
+    --wt-line: #334155;
+    --wt-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+    position: fixed;
+    inset: 0;
+    z-index: 110; /* giriş animasyonunun (100) ve tüm pencerelerin üstünde */
+    overflow: hidden;
+    color: #e2e8f0;
+    animation: wt-fade .25s ease-out both;
+}
+.wt *, .wt *::before, .wt *::after { box-sizing: border-box; }
+@keyframes wt-fade { from { opacity: 0; } }
+
+/* Hedefin üstü clip-path ile kesilir; kesilen alanda ne karartma ne bulanıklık kalır */
+.wt-veil {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 15, .78);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+.wt-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border: 1px solid rgba(245, 158, 11, .55);
+    border-radius: 14px;
+    pointer-events: none;
+}
+.wt-frame[hidden] { display: none; }
+/* Köşe işaretleri */
+.wt-frame::before {
+    --l: 18px;
+    --t: 2px;
+    --c: linear-gradient(var(--wt-amber-soft), var(--wt-amber-soft));
+    content: '';
+    position: absolute;
+    inset: -5px;
+    background:
+        var(--c) 0 0 / var(--l) var(--t), var(--c) 0 0 / var(--t) var(--l),
+        var(--c) 100% 0 / var(--l) var(--t), var(--c) 100% 0 / var(--t) var(--l),
+        var(--c) 0 100% / var(--l) var(--t), var(--c) 0 100% / var(--t) var(--l),
+        var(--c) 100% 100% / var(--l) var(--t), var(--c) 100% 100% / var(--t) var(--l);
+    background-repeat: no-repeat;
+}
+/* Gölge sabittir, yalnızca saydamlığı değişir; her karede yeniden boyanmaz */
+.wt-frame::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    box-shadow: 0 0 26px 2px rgba(245, 158, 11, .5);
+    animation: wt-glow 1.8s ease-in-out infinite alternate;
+}
+@keyframes wt-glow { from { opacity: .45; } }
+
+.wt-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: min(372px, calc(100% - 24px));
+    max-height: calc(100% - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px;
+    border: 1px solid var(--wt-line);
+    border-radius: 18px;
+    background: rgba(11, 14, 20, .94);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+    font-size: 14px;
+    line-height: 1.6;
+}
+.wt-card:focus { outline: none; }
+.wt .wt-card button:focus-visible { outline: 2px solid var(--wt-amber-soft); outline-offset: 2px; }
+
+.wt-head { display: flex; align-items: center; gap: 10px; }
+.wt-avatar { flex: none; width: 46px; height: 46px; padding: 3px; border: 1px solid rgba(245, 158, 11, .55); border-radius: 13px; background: radial-gradient(circle at 50% 35%, #1e293b, #070a10); }
+.wt-avatar svg { display: block; width: 100%; height: 100%; }
+.wt-id { flex: 1; min-width: 0; font: 700 11px/1.5 var(--wt-mono); color: var(--wt-amber-soft); }
+.wt-count { display: block; color: #94a3b8; font-weight: 600; }
+
+.wt-title { margin: 12px 0 4px; color: #f8fafc; font-size: 16px; font-weight: 800; line-height: 1.35; }
+.wt-text { margin: 0; color: #cbd5e1; }
+
+.wt-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.wt .wt-button { min-height: 40px; padding: 0 16px; border: 1px solid var(--wt-line); border-radius: 12px; background: rgba(30, 41, 59, .6); color: #e2e8f0; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.wt .wt-button:hover:not(:disabled) { border-color: #64748b; background: #1e293b; }
+.wt .wt-button:disabled { opacity: .4; cursor: default; }
+.wt .wt-skip { flex: none; padding: 0 12px; font-size: 12px; }
+.wt .wt-next { flex: 1; max-width: 190px; border-color: var(--wt-amber); background: var(--wt-amber); color: #0b0e14; }
+.wt .wt-next:hover:not(:disabled) { border-color: #fbbf24; background: #fbbf24; }
+
+@media (prefers-reduced-motion: reduce) {
+    .wt, .wt-frame::after { animation: none; }
+}
+@media print { .wt { display: none; } }

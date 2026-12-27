@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const window = {};
-vm.runInNewContext(fs.readFileSync('src/main/resources/static/js/arms-deals.js', 'utf8'), { window, console, Intl });
+for (const name of ['i18n.js', 'arms-deals.js']) vm.runInNewContext(fs.readFileSync(`src/main/resources/static/js/${name}`, 'utf8'), { window, console, Intl });
 const { dealsFor, formatUsd } = window.WwArmsDeals;
 
 const deals = [

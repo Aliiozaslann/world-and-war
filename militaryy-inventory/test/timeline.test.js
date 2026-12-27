@@ -4,7 +4,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const load = (file, window = {}) => {
-    vm.runInNewContext(fs.readFileSync(`src/main/resources/static/js/${file}`, 'utf8'), { window, console, Intl, setTimeout, clearTimeout });
+    for (const name of ['i18n.js', file]) {
+        vm.runInNewContext(fs.readFileSync(`src/main/resources/static/js/${name}`, 'utf8'), { window, console, Intl, setTimeout, clearTimeout });
+    }
     return window;
 };
 

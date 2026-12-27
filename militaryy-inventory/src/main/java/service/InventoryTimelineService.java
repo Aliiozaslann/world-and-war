@@ -45,7 +45,8 @@ public class InventoryTimelineService {
 
     record Meta(int minYear, int baseYear, int maxYear, String description, String anchorRules, String disclaimer) {}
 
-    record Score(Map<String, Double> weights, double elasticity, double scaleExponent, double orderedShare, String orderedPattern) {}
+    record Score(Map<String, Double> weights, double elasticity, double scaleExponent, double orderedShare, String orderedPattern,
+                 double maxRatio) {}
 
     record LifecycleRule(String match, List<String> categories, Integer serviceStartYear, Integer rampYears,
                          Double factor2010, Double factor2030) {}
@@ -164,7 +165,9 @@ public class InventoryTimelineService {
         double base = 100 / Math.pow(Math.max(1, country.getRank()), score.scaleExponent());
         if (year == data.meta().baseYear()) return base;
         double reference = weigh(snapshot(country, data.meta().baseYear()), data.meta().baseYear());
-        return reference <= 0 ? base : base * Math.pow(weigh(snapshot, year) / reference, score.elasticity());
+        if (reference <= 0) return base;
+        // Ordusunu kaybetmiş ülke (ör. Suriye) küçülen 2026 tabanı yüzünden geçmişte olduğundan güçlü görünmesin
+        return base * Math.min(score.maxRatio(), Math.pow(weigh(snapshot, year) / reference, score.elasticity()));
     }
 
     private double weigh(Snapshot snapshot, int year) {
@@ -326,7 +329,7 @@ public class InventoryTimelineService {
         return Math.round(value * 10) / 10.0;
     }
 
-    static Map<String, Map<String, Integer>> systemsOf(Country country) {
+    public static Map<String, Map<String, Integer>> systemsOf(Country country) {
         LandForces land = country.getLandForces() == null ? new LandForces() : country.getLandForces();
         AirForces air = country.getAirForces() == null ? new AirForces() : country.getAirForces();
         NavalForces naval = country.getNavalForces() == null ? new NavalForces() : country.getNavalForces();

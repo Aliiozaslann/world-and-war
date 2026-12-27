@@ -90,7 +90,8 @@ class WarriorChatApiTest {
         assertEquals("usa,russia", pair(general));
         assertTrue(general.get("answer").asText().contains("1. Amerika Birleşik Devletleri"));
 
-        assertTrue(chat("COMPARE", "userQuestion", "Nijerya mı Mısır mı güçlü?").get("answer").asText().contains("alınamayan: Nijerya"));
+        assertEquals("nigeria,egypt", pair(chat("COMPARE", "userQuestion", "Nijerya mı Mısır mı güçlü?")));
+        assertTrue(chat("COMPARE", "userQuestion", "Venezuela mı Mısır mı güçlü?").get("answer").asText().contains("alınamayan: Venezuela"));
     }
 
     @Test

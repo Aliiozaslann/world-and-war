@@ -32,6 +32,21 @@ body > header.sticky {
     backdrop-filter: blur(18px) saturate(140%);
 }
 
+/* Dar ekranda site adı kesilmek yerine iki satıra iner; en darda yalnızca simge kalır */
+@media (max-width: 860px) {
+    body > header.sticky :is(h1, a > .truncate) { width: min-content; min-width: 5.6em; font-size: 12px; line-height: 1.2; letter-spacing: .04em; white-space: normal; }
+}
+@media (max-width: 359px) {
+    body > header.sticky :is(h1, a > .truncate) { position: absolute; width: 1px; min-width: 0; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* Dil seçici: etkin dil <html lang> üzerinden boyanır, böylece ilk çizimde de doğrudur */
+.ww-lang { display: inline-flex; align-self: stretch; flex: none; padding: 3px; border: 1px solid var(--ww-hair-hot); border-radius: 12px; background: var(--ww-inset); }
+.ww-lang button { min-width: 32px; min-height: 28px; padding: 0 8px; border-radius: 9px; color: #94a3b8; font: 700 12px/1 var(--ww-mono); transition: background-color .2s, color .2s; }
+.ww-lang button:hover { color: #f8fafc; }
+.ww-lang button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 1px; }
+html[lang="tr"] .ww-lang [data-set-lang="tr"], html[lang="en"] .ww-lang [data-set-lang="en"] { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0b0e14; box-shadow: 0 0 14px rgba(245, 158, 11, .35); }
+
 #detailSection, #overview-section.overview-layout > section:first-child {
     background: var(--ww-glass);
     border-color: var(--ww-hair);

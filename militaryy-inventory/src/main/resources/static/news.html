@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/css/warrior-widget.css">
+    <link rel="stylesheet" href="/css/warrior-tour.css">
     <style>
         body { background: #05080f; }
         [hidden] { display: none !important; }
@@ -41,19 +42,30 @@
         @media (max-width: 640px) { #conflictMap { height: 280px; } }
     </style>
     <link rel="stylesheet" href="/css/command-theme.css">
+    <script src="/js/i18n.js"></script>
 </head>
 <body class="text-slate-100 min-h-screen bg-slate-950 flex flex-col antialiased selection:bg-amber-500 selection:text-black">
 
 <header class="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur sticky top-0 z-40 px-4 sm:px-6">
-    <div class="w-full h-16 flex items-center justify-between gap-3">
+    <div class="w-full h-16 flex items-center justify-between gap-2 sm:gap-3">
         <a href="/" class="flex items-center space-x-2.5 min-w-0">
             <i class="fa-solid fa-earth-americas text-amber-500 text-xl sm:text-2xl drop-shadow-[0_0_10px_rgba(245,158,11,0.5)]"></i>
-            <span class="text-base sm:text-xl font-bold tracking-widest uppercase text-slate-100 truncate">World and War</span>
+            <span class="text-sm sm:text-xl font-bold tracking-wider sm:tracking-widest uppercase text-slate-100 truncate">World and War</span>
         </a>
-        <a href="/" class="px-3 sm:px-4 py-2 bg-slate-800/60 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition flex items-center space-x-1.5 shrink-0">
-            <i class="fa-solid fa-arrow-left text-amber-400"></i>
-            <span>Ana Ekran</span>
-        </a>
+        <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
+            <button type="button" data-tour-start title="Bilgilendirme" aria-label="Bilgilendirme: rehber turunu başlat" class="px-3 sm:px-4 py-2 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/50 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition flex items-center space-x-1.5 shrink-0">
+                <i class="fa-solid fa-circle-question text-sky-400"></i>
+                <span class="hidden sm:inline">Bilgilendirme</span>
+            </button>
+            <a href="/" class="px-3 sm:px-4 py-2 bg-slate-800/60 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition flex items-center space-x-1.5 shrink-0">
+                <i class="fa-solid fa-arrow-left text-amber-400"></i>
+                <span>Ana Ekran</span>
+            </a>
+            <div class="ww-lang" role="group" aria-label="Dil / Language">
+                <button type="button" data-set-lang="tr" lang="tr" title="Türkçe" aria-pressed="true">TR</button>
+                <button type="button" data-set-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+            </div>
+        </div>
     </div>
 </header>
 
@@ -63,7 +75,7 @@
         <h1 class="text-xl sm:text-2xl font-black mt-1">Haber & Çatışma Merkezi</h1>
     </div>
 
-    <div class="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Haber merkezi bölümleri">
+    <div data-tour="tabs" class="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Haber merkezi bölümleri">
         <button type="button" role="tab" id="tab-news" aria-controls="panel-news" data-tab="news" class="nc-tab px-4 py-2.5 border border-slate-800 bg-slate-900/70 text-slate-400 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-bolt mr-1.5"></i>Son Dakika & Savunma Haberleri</button>
         <button type="button" role="tab" id="tab-deals" aria-controls="panel-deals" data-tab="deals" class="nc-tab px-4 py-2.5 border border-slate-800 bg-slate-900/70 text-slate-400 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-file-signature mr-1.5"></i>Dünyadaki Silah Alımları</button>
         <button type="button" role="tab" id="tab-conflicts" aria-controls="panel-conflicts" data-tab="conflicts" class="nc-tab px-4 py-2.5 border border-slate-800 bg-slate-900/70 text-slate-400 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-crosshairs mr-1.5"></i>Aktif Savaşların Son Durumu</button>
@@ -95,7 +107,7 @@
     </section>
 
     <section id="panel-conflicts" role="tabpanel" aria-labelledby="tab-conflicts" hidden>
-        <div class="border border-slate-800/80 rounded-2xl overflow-hidden mb-4">
+        <div data-tour="map" class="border border-slate-800/80 rounded-2xl overflow-hidden mb-4">
             <div id="conflictMap" role="region" aria-label="Çatışma bölgeleri haritası"></div>
         </div>
         <form data-filters="conflicts" class="flex flex-wrap gap-2 mb-4">
@@ -131,8 +143,13 @@
     </section>
 </main>
 
+<!-- Yukarıdaki sabit metinleri dil sistemine bağlar -->
+<script>WwI18n.bind(document.documentElement);</script>
 <script src="/js/api-client.js"></script>
 <script src="/js/news-app.js"></script>
+<script src="/js/warrior-guard.js"></script>
 <script src="/js/warrior-widget.js"></script>
+<!-- Savaşçı eşliğinde rehber turu -->
+<script src="/js/warrior-tour.js"></script>
 </body>
 </html>

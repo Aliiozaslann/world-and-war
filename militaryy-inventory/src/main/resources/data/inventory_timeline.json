@@ -27,6 +27,7 @@
       "pointDefenseAndGun": 0.6
     },
     "elasticity": 0.27,
+    "maxRatio": 1.25,
     "orderedShare": 0.35,
     "orderedPattern": "Sipariş|Tedarik|İnşa|Plan|Teslimat",
     "scaleExponent": 0.35
@@ -161,13 +162,14 @@
       "systems": {
         "mainBattleTanks": {
           "M1A2 SEPv3 / SEPv2 Abrams": {"2010": 1590, "2020": 2300, "2030": 2900},
-          "M1A1 Abrams": {"2010": 4300, "2015": 3200, "2020": 2400, "2030": 1300}
+          "M1A1 Abrams (Depo)": {"2010": 4300, "2015": 3200, "2020": 2400, "2030": 1300}
         },
         "armoredVehicles": {
-          "JLTV / Oshkosh (MRAP)": {"2019": 2000, "2022": 9000, "2030": 19500},
+          "JLTV / Oshkosh (MRAP)": {"2019": 2000, "2022": 9000, "2030": 26897},
           "AMPV": {"2023": 60, "2030": 1700},
           "M113A3": {"2010": 9000, "2030": 3200},
-          "M2A3/A4 Bradley (ZMA)": {"2010": 5200, "2030": 4200}
+          "M2A3/A4 Bradley (ZMA)": {"2010": 5200, "2030": 3276},
+          "ACV (Amfibi Muharebe Aracı)": {"2020": 18, "2023": 150, "2030": 600}
         },
         "rocketArtillery": {
           "M142 HIMARS": {"2010": 330, "2020": 363, "2030": 520}
@@ -178,8 +180,9 @@
           "F-15E / EX Strike Eagle": {"2010": 223, "2020": 219, "2024": 225, "2030": 310},
           "F-16C/D Fighting Falcon": {"2010": 1150, "2020": 930, "2030": 690},
           "F/A-18E/F Super Hornet": {"2010": 410, "2015": 500, "2020": 540, "2030": 505},
-          "F-15C/D Eagle": {"2010": 400, "2015": 260, "2020": 230, "2024": 90, "2026": 0},
-          "AV-8B Harrier II+": {"2010": 131, "2020": 110, "2024": 60, "2026": 0}
+          "F-15C/D Eagle": {"2010": 400, "2015": 260, "2020": 230, "2024": 150, "2030": 0},
+          "AV-8B Harrier II": {"2010": 131, "2020": 110, "2024": 60, "2027": 0},
+          "EA-18G Growler": {"2010": 40, "2015": 110, "2020": 158}
         },
         "attackHelicopters": {
           "AH-64D / E Apache": {"2010": 690, "2030": 810},
@@ -187,26 +190,30 @@
           "AH-1W Super Cobra": {"2010": 150, "2015": 95, "2020": 0}
         },
         "ucavAndDrones": {
-          "MQ-9A Reaper": {"2010": 90, "2015": 230, "2020": 300, "2030": 240},
-          "MQ-1B Predator": {"2010": 165, "2015": 120, "2018": 0}
+          "MQ-9A Reaper": {"2010": 90, "2015": 230, "2020": 300, "2030": 124},
+          "MQ-1B Predator": {"2010": 165, "2015": 120, "2018": 0},
+          "MQ-1C Gray Eagle": {"2010": 20, "2015": 110, "2020": 200}
         },
         "transportAndTanker": {
           "C-17 Globemaster III": {"2010": 200, "2013": 222},
           "C-130J Super Hercules": {"2010": 90, "2020": 210, "2030": 310},
           "KC-135 Stratotanker": {"2010": 415, "2030": 325},
           "KC-46A Pegasus": {"2019": 18, "2022": 55, "2030": 145},
-          "KC-10A Extender": {"2010": 59, "2020": 55, "2024": 0}
+          "KC-10A Extender": {"2010": 59, "2020": 55, "2024": 0},
+          "P-8A Poseidon": {"2012": 8, "2016": 50, "2020": 100}
         },
         "aircraftCarriers": {
           "Nimitz Sınıfı Nükleer Uçak Gemisi (CVN)": {"2010": 10, "2027": 9, "2030": 8},
           "Gerald R. Ford Sınıfı (CVN)": {"2017": 1, "2027": 2, "2030": 3},
           "Wasp / America Sınıfı LHD/LHA": {"2010": 10, "2015": 9},
-          "USS Enterprise (CVN-65)": {"2010": 1, "2012": 1, "2013": 0}
+          "USS Enterprise (CVN-65)": {"2010": 1, "2012": 1, "2013": 0},
+          "Lewis B. Puller Sınıfı İleri Üs Gemisi": {"2015": 1, "2020": 3}
         },
         "submarines": {
           "Virginia Sınıfı Nükleer Saldırı (SSN)": {"2010": 7, "2015": 12, "2020": 19, "2030": 30},
           "Los Angeles Sınıfı (SSN)": {"2010": 43, "2015": 39, "2020": 32, "2030": 14},
-          "Columbia Sınıfı Nükleer Balistik (SSBN)": {"2029": 1, "2030": 1}
+          "Columbia Sınıfı Nükleer Balistik (SSBN)": {"2029": 1, "2030": 1},
+          "Ohio Sınıfı Nükleer Seyir Füzesi (SSGN)": {"2010": 4, "2025": 4, "2027": 2, "2028": 0}
         },
         "destroyersAndFrigates": {
           "Arleigh Burke Sınıfı Muhrip (DDG)": {"2010": 57, "2016": 62, "2020": 68, "2030": 82},
@@ -216,7 +223,7 @@
         },
         "corvettesAndPatrol": {
           "Freedom / Independence Sınıfı LCS": {"2010": 2, "2015": 6, "2020": 22},
-          "Cyclone Sınıfı Devriye Botu": {"2010": 13, "2020": 12, "2030": 0}
+          "Cyclone Sınıfı Devriye Botu": {"2010": 13, "2020": 12}
         },
         "strategicLongRange": {
           "THAAD (Yüksek İrtifa Savunma Bataryası)": {"2010": 2, "2012": 3, "2015": 5, "2019": 7, "2028": 8},
@@ -236,16 +243,16 @@
         "mainBattleTanks": {
           "T-90M Proryv": {"2020": 20, "2022": 85, "2030": 900},
           "T-80BVM / T-80U": {"2010": 1600, "2017": 700, "2020": 480, "2030": 650},
-          "T-72B3 / B3M": {"2013": 120, "2017": 900, "2021": 2000, "2024": 1500, "2030": 1450},
           "T-72B (Eski Standart)": {"2010": 3000, "2015": 2000, "2020": 900, "2024": 300, "2026": 0},
-          "T-62M / T-55 (Depo/Modifiye)": {"2022": 200, "2024": 900, "2030": 300}
+          "T-62M / T-55 (Depo/Modifiye)": {"2022": 200, "2024": 900, "2030": 300},
+          "T-72B3 / B3M / T-72B": {"2013": 120, "2017": 900, "2021": 2000, "2024": 1500, "2030": 1579}
         },
         "armoredVehicles": {
-          "BMP-2M Berezhok": {"2010": 4000, "2021": 3200, "2030": 1700},
           "BMP-3": {"2010": 500, "2021": 640, "2030": 1000},
           "BTR-82A (8x8)": {"2013": 250, "2020": 1500, "2030": 2000},
           "Tigr-M / Typhoon-K": {"2010": 300, "2020": 1800},
-          "MT-LB": {"2010": 5000, "2021": 4500}
+          "MT-LB": {"2010": 5000, "2021": 4500},
+          "BMP-2 / BMP-2M Berezhok": {"2010": 4000, "2021": 3200, "2030": 1295}
         },
         "selfPropelledArtillery": {
           "2S19 Msta-S (152mm)": {"2010": 550, "2021": 820},
@@ -253,8 +260,8 @@
           "2S35 Koalitsiya-SV": {"2024": 6, "2030": 120}
         },
         "rocketArtillery": {
-          "BM-21 Grad (122mm)": {"2010": 1300, "2021": 1050, "2030": 700},
-          "TOS-1A / TOS-2": {"2010": 24, "2020": 50}
+          "TOS-1A / TOS-2": {"2010": 24, "2020": 50},
+          "BM-21 Grad / Tornado-G (122mm)": {"2010": 1300, "2021": 1050, "2030": 700}
         },
         "fighterAircraft": {
           "Su-57 Felon (5. Nesil)": {"2020": 1, "2021": 4, "2023": 14, "2030": 70},
@@ -288,13 +295,13 @@
         "destroyersAndFrigates": {
           "Admiral Gorshkov Sınıfı Fırkateyn (Proje 22350)": {"2018": 1, "2020": 2, "2023": 3, "2028": 5, "2030": 7},
           "Admiral Grigorovich Sınıfı Fırkateyn": {"2016": 2, "2017": 3},
-          "Pyotr Velikiy Nükleer Kruvazör": {"2010": 1, "2029": 0},
-          "Admiral Nakhimov (Modernize Kirov Sınıfı)": {"2027": 1}
+          "Admiral Nakhimov (Modernize Kirov Sınıfı)": {"2027": 1},
+          "Kirov Sınıfı Nükleer Muharebe Kruvazörü": {"2010": 1, "2029": 0}
         },
         "corvettesAndPatrol": {
           "Karakurt Sınıfı Korvet (Kalibr Taşıyıcı)": {"2018": 1, "2020": 3, "2023": 8, "2030": 18},
-          "Steregushchiy Sınıfı Korvet": {"2010": 1, "2014": 4, "2020": 6, "2030": 15},
-          "Buyan-M Sınıfı Korvet": {"2013": 2, "2015": 5, "2020": 9, "2030": 12}
+          "Buyan-M Sınıfı Korvet": {"2013": 2, "2015": 5, "2020": 9, "2030": 12},
+          "Steregushchiy / Gremyashchiy Sınıfı Korvet": {"2010": 1, "2014": 4, "2020": 6, "2030": 15}
         },
         "strategicLongRange": {
           "S-400 Triumf (SA-21 Alayları)": {"2010": 4, "2015": 26, "2020": 50, "2030": 66},
@@ -313,13 +320,13 @@
         "mainBattleTanks": {
           "Type 99A / Type 99": {"2010": 300, "2015": 700, "2020": 1080, "2030": 1600},
           "Type 96A / Type 96B": {"2010": 1500, "2020": 2500},
-          "Type 15 (Hafif Dağ Tankı)": {"2018": 40, "2021": 250, "2030": 800},
+          "Type 15 (Hafif Dağ Tankı)": {"2018": 40, "2021": 250, "2030": 1600},
           "Type 59 (Yedek/Modernize)": {"2010": 4300, "2015": 2850, "2020": 1500, "2030": 0}
         },
         "armoredVehicles": {
-          "ZBD-04A (Paletli ZMA)": {"2010": 400, "2015": 1200, "2020": 1900, "2030": 3000},
           "ZBL-08 (8x8 ZPT/ZMA)": {"2010": 250, "2015": 1200, "2020": 2400, "2030": 4000},
-          "Dongfeng Mengshi CSZ181 (4x4 / 6x6)": {"2018": 300, "2021": 3500, "2030": 11000}
+          "Dongfeng Mengshi CSZ181 (4x4 / 6x6)": {"2018": 300, "2021": 3500, "2030": 11000},
+          "ZBD-04 / ZBD-04A (Paletli ZMA)": {"2010": 400, "2015": 1200, "2020": 1900, "2030": 3000}
         },
         "selfPropelledArtillery": {
           "PLZ-05 (155mm)": {"2010": 80, "2020": 350, "2030": 750},
@@ -329,12 +336,12 @@
         "fighterAircraft": {
           "J-20A Mighty Dragon (5. Nesil)": {"2017": 8, "2019": 22, "2021": 90, "2023": 170, "2030": 480},
           "J-16 Hidden Dragon (4.5 Nesil)": {"2015": 24, "2018": 90, "2021": 190, "2030": 390},
-          "J-10C Firebird": {"2016": 12, "2018": 75, "2021": 170, "2030": 300},
           "J-15 Flying Shark (Uçak Gemisi Konuşlu)": {"2013": 5, "2016": 18, "2020": 36, "2030": 85},
           "Su-35 / Su-30MKK": {"2010": 73, "2016": 77, "2018": 97, "2030": 70},
           "J-7 / J-7G": {"2010": 580, "2015": 420, "2020": 220, "2023": 0},
           "J-8F / J-8H": {"2010": 290, "2015": 160, "2020": 70, "2023": 0},
-          "J-35A (5. Nesil)": {"2027": 24, "2030": 110}
+          "J-35A (5. Nesil)": {"2027": 24, "2030": 110},
+          "J-10A/B/C Firebird": {"2016": 12, "2018": 75, "2021": 170, "2030": 625}
         },
         "attackHelicopters": {
           "WZ-10 Fierce Thunderbolt": {"2011": 12, "2015": 96, "2020": 160, "2030": 290},
@@ -396,7 +403,7 @@
         },
         "selfPropelledArtillery": {
           "K9 Vajra-T (155mm)": {"2018": 10, "2019": 45, "2021": 100, "2030": 200},
-          "FV433 Abbot": {"2010": 80, "2030": 0}
+          "FV433 Abbot": {"2010": 80}
         },
         "rocketArtillery": {
           "Pinaka Mk-1 / Mk-2 (214mm)": {"2010": 36, "2020": 80, "2030": 210}
@@ -404,8 +411,8 @@
         "fighterAircraft": {
           "Dassault Rafale DH/EH": {"2020": 8, "2021": 26, "2022": 36},
           "Su-30MKI Flanker-H": {"2010": 125, "2015": 215, "2020": 260, "2030": 272},
-          "MiG-29UPG": {"2010": 62, "2030": 60},
-          "Mirage 2000H/I": {"2010": 51, "2030": 40},
+          "MiG-29UPG": {"2010": 62, "2030": 54},
+          "Mirage 2000H/I": {"2010": 51, "2030": 32},
           "HAL Tejas Mk1 / Mk1A": {"2016": 3, "2018": 12, "2020": 20, "2030": 130},
           "MiG-21 Bison": {"2010": 220, "2015": 170, "2020": 80, "2024": 36, "2025": 0},
           "MiG-27ML": {"2010": 110, "2015": 75, "2018": 36, "2019": 0},
@@ -439,7 +446,7 @@
           "Kolkata Sınıfı Muhrip (Project 15A)": {"2014": 1, "2015": 2, "2016": 3},
           "Shivalik / Nilgiri Sınıfı Fırkateyn": {"2010": 1, "2012": 3, "2025": 5, "2030": 10},
           "Talwar Sınıfı Fırkateyn": {"2010": 3, "2012": 5, "2013": 6, "2028": 8},
-          "Rajput Sınıfı Muhrip": {"2010": 5, "2018": 4, "2021": 2, "2025": 0}
+          "Rajput Sınıfı Muhrip": {"2010": 5, "2018": 4, "2021": 3, "2028": 0}
         },
         "corvettesAndPatrol": {
           "Kamorta Sınıfı ASW Korvet": {"2014": 1, "2016": 2, "2017": 3, "2020": 4}
@@ -500,7 +507,7 @@
           "Sejong the Great Sınıfı Ağır Aegis Muhrip (KDX-III)": {"2010": 2, "2012": 3, "2028": 5, "2030": 6},
           "Daegu / Chungnam Sınıfı Fırkateyn (FFX-II/III)": {"2018": 1, "2021": 4, "2023": 8, "2030": 14},
           "Incheon Sınıfı Fırkateyn": {"2013": 1, "2015": 4, "2016": 6},
-          "Ulsan Sınıfı Fırkateyn": {"2010": 9, "2015": 6, "2020": 2, "2023": 0}
+          "Ulsan Sınıfı Fırkateyn": {"2010": 9, "2015": 6, "2020": 4, "2027": 0}
         },
         "corvettesAndPatrol": {
           "Pohang Sınıfı Korvet": {"2010": 21, "2015": 18, "2020": 11, "2030": 0},
@@ -533,7 +540,7 @@
         },
         "selfPropelledArtillery": {
           "Archer (155mm 8x8)": {"2023": 14},
-          "AS-90 (155mm)": {"2010": 134, "2015": 89, "2030": 0},
+          "AS-90 (155mm)": {"2010": 134, "2015": 89},
           "RCH 155 (Boxer Tabanlı)": {"2029": 12, "2030": 36}
         },
         "fighterAircraft": {
@@ -545,10 +552,10 @@
         "attackHelicopters": {
           "AH-64E Apache Guardian": {"2021": 14, "2024": 40},
           "WAH-64D Apache AH1": {"2010": 66, "2020": 48, "2022": 20, "2024": 0},
-          "Wildcat AH1": {"2014": 8, "2016": 26, "2017": 34}
+          "Wildcat AH1 / HMA2": {"2014": 8, "2016": 26, "2017": 34}
         },
         "ucavAndDrones": {
-          "MQ-9A Reaper / Protector RG Mk1": {"2010": 5, "2014": 10}
+          "Protector RG Mk1 (MQ-9B)": {"2024": 3, "2025": 10}
         },
         "transportAndTanker": {
           "Voyager KC2/KC3 (A330 MRTT)": {"2012": 3, "2014": 9, "2016": 14},
@@ -558,7 +565,7 @@
         },
         "aircraftCarriers": {
           "HMS Queen Elizabeth Sınıfı Uçak Gemisi (65.000 ton)": {"2017": 1, "2019": 2},
-          "Albion Sınıfı LPD (Amfibi Çıkarma)": {"2010": 2, "2028": 0},
+          "Albion Sınıfı LPD (Amfibi Çıkarma)": {"2010": 2},
           "Invincible Sınıfı Hafif Uçak Gemisi": {"2010": 2, "2011": 1, "2014": 0},
           "HMS Ocean (LPH)": {"2010": 1, "2017": 1, "2018": 0}
         },
@@ -568,7 +575,7 @@
         },
         "destroyersAndFrigates": {
           "Tip 45 Daring Sınıfı Hava Savunma Muhribi (DDG)": {"2010": 3, "2012": 5, "2013": 6},
-          "Tip 23 Duke Sınıfı Denizaltı Savunma Fırkateyni": {"2010": 13, "2020": 13, "2030": 6},
+          "Tip 23 Duke Sınıfı Denizaltı Savunma Fırkateyni": {"2010": 13, "2020": 13, "2030": 3},
           "Tip 26 City Sınıfı Fırkateyn (İnşaat/Teslimat)": {"2024": 2, "2030": 4},
           "Tip 31 Inspiration Sınıfı Fırkateyn": {"2028": 1, "2030": 4},
           "Tip 42 Muhrip": {"2010": 4, "2012": 2, "2013": 0},
@@ -591,7 +598,7 @@
       "systems": {
         "mainBattleTanks": {
           "Type 10": {"2012": 13, "2016": 66, "2020": 103, "2030": 140},
-          "Type 74 (Kısmi Yedek)": {"2010": 560, "2015": 380, "2020": 180, "2024": 90, "2030": 0}
+          "Type 74 (Kısmi Yedek)": {"2010": 560, "2015": 380, "2020": 180, "2024": 90}
         },
         "armoredVehicles": {
           "Type 16 MCV (8x8 105mm Tank Avcısı)": {"2016": 24, "2019": 100, "2022": 170, "2030": 290}
@@ -628,7 +635,7 @@
           "Mogami Sınıfı Çok Maksatlı Gizli Fırkateyn (FFM)": {"2022": 2, "2023": 4, "2024": 6, "2028": 12},
           "Asahi / Akizuki Sınıfı Muhrip": {"2012": 1, "2014": 4, "2018": 5, "2019": 6},
           "Aegis Sistem Donanımlı Gemi (ASEV)": {"2028": 1, "2029": 2},
-          "Hatsuyuki / Asagiri Sınıfı Muhrip": {"2010": 16, "2015": 11, "2021": 6, "2026": 0}
+          "Asagiri Sınıfı Muhrip": {"2010": 8, "2023": 8, "2030": 2}
         },
         "strategicLongRange": {
           "MIM-104 Patriot (PAC-3 MSE) Bataryaları": {"2010": 16, "2030": 28},
@@ -698,7 +705,7 @@
         },
         "submarines": {
           "Reis Sınıfı (Tip 214 AIP - TCG Piri Reis)": {"2024": 1, "2025": 2, "2027": 3, "2028": 4, "2029": 5, "2030": 6},
-          "Ay Sınıfı (Tip 209/1200)": {"2010": 6, "2016": 5, "2020": 4, "2028": 3, "2030": 2}
+          "Ay Sınıfı (Tip 209/1200)": {"2010": 6, "2016": 5, "2020": 4, "2028": 2, "2030": 2}
         },
         "destroyersAndFrigates": {
           "İ-Sınıfı (TCG İstanbul)": {"2024": 1, "2027": 2, "2028": 4, "2029": 5, "2030": 6},
@@ -709,7 +716,7 @@
           "Rüzgar / Doğan / Yıldız Sınıfı Hücumbot": {"2010": 14, "2015": 12, "2030": 6},
           "Burak Sınıfı (D'Estienne d'Orves)": {"2010": 6, "2030": 4},
           "Tuzla Sınıfı Karakol Botu": {"2011": 4, "2013": 11, "2015": 16},
-          "Hisar Sınıfı Açık Deniz Karakol Gemisi": {"2027": 2, "2028": 4, "2030": 8}
+          "Hisar Sınıfı Açık Deniz Karakol (TCG Akhisar)": {"2025": 0, "2027": 2, "2028": 4, "2030": 8}
         },
         "strategicLongRange": {
           "S-400 Triumf (SA-21 Bataryası)": {"2019": 4},
@@ -722,8 +729,8 @@
         },
         "pointDefenseAndGun": {
           "KORKUT 35mm Kundağı Motorlu Hava Savunma": {"2018": 4, "2020": 20, "2030": 75},
-          "Sungur Kaideye Monteli Cirit": {"2021": 4, "2030": 90},
-          "ÇELİK KUBBE Entegre Yakın Savunma (GÜRZ / GÖKBERK)": {"2027": 8, "2030": 48}
+          "ÇELİK KUBBE Entegre Yakın Savunma (GÜRZ / GÖKBERK)": {"2027": 8, "2030": 48},
+          "Sungur (Kaideye Monteli)": {"2021": 4, "2030": 90}
         }
       }
     },
@@ -736,7 +743,7 @@
           "Type 85-IIAP": {"2010": 300, "2030": 120}
         },
         "selfPropelledArtillery": {
-          "SH-15 (155mm Kamyon Obüs)": {"2021": 20, "2023": 90, "2030": 290}
+          "SH-15 (155mm Kamyon Obüs)": {"2021": 20, "2023": 90, "2030": 580}
         },
         "rocketArtillery": {
           "Fatah-1 / Fatah-2 (Kılavuzlu ÇNRA)": {"2021": 12, "2030": 160}
@@ -757,7 +764,7 @@
           "Shahpar I/II": {"2013": 4, "2020": 15, "2030": 45}
         },
         "submarines": {
-          "Hangor Sınıfı (Tip 039B AIP - Teslimat Sürecinde)": {"2026": 2, "2027": 4, "2028": 6, "2029": 8}
+          "Hangor Sınıfı (Tip 039B AIP - Teslimat Sürecinde)": {"2027": 4, "2028": 6, "2029": 8}
         },
         "destroyersAndFrigates": {
           "Tughril Sınıfı Fırkateyn (Tip 054A/P)": {"2021": 1, "2022": 2, "2023": 4},
@@ -781,7 +788,7 @@
       "personnel": {"2010": 185000, "2015": 175000, "2030": 168000},
       "systems": {
         "mainBattleTanks": {
-          "C1 Ariete / C1 AMV": {"2010": 200, "2030": 125},
+          "C1 Ariete / C1 AMV": {"2010": 200, "2030": 94},
           "Leopard 2A8IT (Sipariş/Teslimat)": {"2026": 20, "2030": 110}
         },
         "armoredVehicles": {
@@ -801,7 +808,7 @@
           "AW249 Fenice (Yeni Nesil - Test)": {"2024": 2, "2030": 30}
         },
         "ucavAndDrones": {
-          "MQ-1C Predator A+": {"2010": 6, "2030": 0},
+          "MQ-1C Predator A+": {"2010": 6},
           "MQ-9A Reaper": {"2010": 3, "2012": 6, "2030": 12}
         },
         "transportAndTanker": {
@@ -917,7 +924,7 @@
         },
         "attackHelicopters": {
           "Eurocopter Tiger UHT": {"2010": 22, "2015": 38, "2019": 51, "2030": 20},
-          "H145M (Hafif Muharip)": {"2027": 40, "2030": 62}
+          "H145M": {"2024": 2, "2025": 10, "2027": 40, "2030": 62}
         },
         "ucavAndDrones": {
           "Heron TP (Silahlı Kiralık İHA)": {"2024": 3}
@@ -977,7 +984,7 @@
           "M142 HIMARS (Homar-A)": {"2023": 18, "2030": 110}
         },
         "fighterAircraft": {
-          "F-35A Lightning II (Husarz - Teslimatlar)": {"2025": 2, "2028": 20, "2030": 32},
+          "F-35A Lightning II (Husarz - Teslimatlar)": {"2025": 2, "2028": 73, "2030": 32},
           "FA-50GF / FA-50PL Fighting Eagle": {"2023": 12, "2028": 36, "2030": 48},
           "MiG-29A (Kalan Filo)": {"2010": 32, "2018": 28, "2022": 28, "2023": 14, "2028": 0},
           "Su-22M4 Fitter": {"2010": 48, "2015": 32, "2020": 18, "2024": 12, "2025": 0}
@@ -1033,7 +1040,7 @@
         },
         "attackHelicopters": {
           "Ka-52 Alligator (Nil Timsahı)": {"2017": 15, "2019": 46},
-          "AH-64D Apache": {"2010": 35, "2015": 45}
+          "AH-64D / E Apache": {"2010": 35, "2015": 45}
         },
         "ucavAndDrones": {
           "Wing Loong I / II": {"2016": 6, "2020": 24}
@@ -1087,7 +1094,7 @@
           "PULS (Elbit Çoklu Füze/Roketatar)": {"2020": 8, "2030": 70}
         },
         "fighterAircraft": {
-          "F-35I Adir (5. Nesil Özel Versiyon)": {"2016": 2, "2018": 12, "2020": 26, "2023": 39, "2028": 45, "2030": 58},
+          "F-35I Adir (5. Nesil Özel Versiyon)": {"2016": 2, "2018": 12, "2020": 26, "2023": 39, "2028": 55, "2030": 58},
           "F-15C/D Baz": {"2010": 42, "2030": 34},
           "F-16A/B Netz": {"2010": 90, "2014": 50, "2016": 0}
         },
@@ -1131,29 +1138,33 @@
           "Karrar": {"2018": 10, "2030": 260}
         },
         "fighterAircraft": {
-          "Su-35 Flanker-E (Teslimat Aşaması)": {"2025": 4, "2030": 48},
           "F-4D/E Phantom II": {"2010": 65, "2030": 35},
-          "F-14A Tomcat": {"2010": 44, "2030": 25},
-          "F-5E/F Tiger II / Kowsar": {"2010": 75, "2030": 40}
+          "F-14A Tomcat": {"2010": 44, "2025": 40, "2030": 6},
+          "F-5E/F Tiger II / Kowsar": {"2010": 75, "2030": 40},
+          "Su-35 Flanker-E (Sipariş)": {"2027": 16, "2028": 32, "2030": 48}
         },
         "ucavAndDrones": {
-          "Mohajer-6": {"2018": 10, "2021": 50, "2030": 160},
+          "Mohajer-6": {"2018": 10, "2021": 50, "2030": 354},
           "Shahed-129": {"2013": 4, "2018": 28, "2030": 70},
           "Kaman-22": {"2022": 3, "2030": 45}
         },
         "aircraftCarriers": {
           "Shahid Bagheri Sınıfı SİHA Taşıyıcı Gemisi (Devrim Muhafızları)": {"2025": 1},
-          "Makran Seferi İleri Üs Gemisi": {"2021": 1}
+          "Makran Seferi İleri Üs Gemisi": {"2021": 1, "2025": 1},
+          "Hengam / Karbala Sınıfı Çıkarma Gemisi": {"2010": 10, "2025": 10}
         },
         "submarines": {
-          "Fateh Sınıfı Kıyı Denizaltısı": {"2019": 1, "2023": 2, "2030": 4},
-          "Ghadir Sınıfı Cep Denizaltısı": {"2010": 10, "2015": 14}
+          "Fateh Sınıfı Kıyı Denizaltısı": {"2019": 1, "2023": 2, "2025": 2},
+          "Ghadir Sınıfı Cep Denizaltısı": {"2010": 10, "2015": 14, "2025": 14}
         },
         "destroyersAndFrigates": {
-          "Moudge Sınıfı Fırkateyn (Jamaran / Dena)": {"2010": 1, "2015": 2, "2018": 3, "2021": 4, "2030": 7}
+          "Moudge Sınıfı Fırkateyn (Jamaran / Dena)": {"2010": 1, "2015": 2, "2018": 3, "2021": 4, "2025": 4},
+          "Alvand Sınıfı Fırkateyn": {"2010": 3, "2025": 3}
         },
         "corvettesAndPatrol": {
-          "Shahid Soleimani Sınıfı Füze Katamaranı": {"2022": 1, "2024": 3, "2030": 7}
+          "Shahid Soleimani Sınıfı Füze Katamaranı": {"2022": 1, "2024": 3, "2025": 3},
+          "Bayandor Sınıfı Korvet": {"2010": 2, "2025": 2},
+          "Hendijan / Parvin / Kaivan Sınıfı Karakol Botu": {"2010": 16, "2025": 16}
         },
         "strategicLongRange": {
           "Bavar-373 (Yerli Uzun Menzil SAM)": {"2019": 2, "2023": 8, "2030": 24},
@@ -1200,13 +1211,13 @@
           "NAe São Paulo (Uçak Gemisi)": {"2010": 1, "2016": 1, "2017": 0}
         },
         "submarines": {
-          "Riachuelo Sınıfı (Scorpène Dizel)": {"2022": 1, "2024": 2, "2027": 3, "2028": 4},
+          "Riachuelo Sınıfı (Scorpène Dizel)": {"2022": 1, "2024": 2, "2025": 3},
           "Tupi Sınıfı (Tip 209/1400)": {"2010": 5, "2022": 4, "2030": 2}
         },
         "destroyersAndFrigates": {
-          "Tamandaré Sınıfı Gizli Fırkateyn (MEKO A-100MB - Teslimat)": {"2026": 1, "2027": 2, "2028": 3, "2029": 4},
           "Niterói Sınıfı Fırkateyn": {"2010": 6, "2030": 3},
-          "Greenhalgh Sınıfı (Tip 22)": {"2010": 3, "2018": 2, "2020": 1, "2029": 0}
+          "Greenhalgh Sınıfı (Tip 22)": {"2010": 3, "2018": 2, "2020": 1, "2029": 0},
+          "Tamandaré Sınıfı Gizli Fırkateyn (MEKO A-100MB)": {"2025": 1, "2029": 4}
         },
         "corvettesAndPatrol": {
           "Amazonas Sınıfı Açık Deniz Karakol (OPV)": {"2012": 2, "2013": 3}
@@ -1218,14 +1229,14 @@
       "systems": {
         "mainBattleTanks": {
           "Leopard 2 (A4/A6/Strv 122)": {"2023": 71, "2030": 120},
-          "Abrams M1A1": {"2023": 31, "2030": 70},
+          "Abrams M1A1": {"2023": 31, "2030": 199},
           "Challenger 2": {"2023": 14},
           "PT-91 Twardy": {"2023": 58},
           "T-72 (B/AMT/EA/M1)": {"2010": 350, "2021": 140, "2022": 400},
           "T-64BV / Bulat": {"2010": 950, "2021": 700, "2030": 260}
         },
         "armoredVehicles": {
-          "M2A2 Bradley ODS-SA": {"2023": 180, "2030": 280},
+          "M2A2 Bradley ODS-SA": {"2023": 180, "2030": 467},
           "CV9035 / CV9040": {"2023": 50, "2030": 220},
           "Marder 1A3": {"2023": 60},
           "Stryker (8x8)": {"2023": 130, "2030": 320},
@@ -1241,7 +1252,7 @@
         "rocketArtillery": {
           "M142 HIMARS / M270 MLRS": {"2022": 35, "2030": 70},
           "BM-21 Grad / RM-70 Vampire": {"2010": 320, "2021": 250},
-          "Vilkha (300mm)": {"2018": 8}
+          "BM-30 Smerch / Vilkha (300mm)": {"2010": 80, "2021": 75}
         },
         "fighterAircraft": {
           "F-16AM/BM Fighting Falcon (Batı Yardımları)": {"2024": 10, "2028": 60, "2030": 80},
@@ -1262,14 +1273,14 @@
           "An-26 / An-74": {"2010": 30}
         },
         "destroyersAndFrigates": {
-          "Hetman Ivan Mazepa (Ada Sınıfı Korvet / MİLGEM Türkiye İnşaası - Donatım/Test)": {"2024": 1},
-          "Hetman Ivan Vyhovskyi (Ada Sınıfı - İnşaat)": {"2025": 1},
           "Hetman Sahaydaçnıy (Krivak III)": {"2010": 1, "2021": 1, "2022": 0}
         },
         "corvettesAndPatrol": {
           "Island Sınıfı Karakol Botu": {"2019": 2, "2021": 5},
           "Gyurza-M Sınıfı Zırhlı Hücumbot": {"2016": 2, "2018": 6},
-          "Sea Baby / Magura V5 İnsansız İDA Kamikaze Filosu": {"2022": 10, "2030": 260}
+          "Sea Baby / Magura V5 İnsansız İDA Kamikaze Filosu": {"2022": 10, "2030": 260},
+          "Hetman Ivan Mazepa (Ada Sınıfı Korvet / MİLGEM Türkiye İnşaası - Donatım/Test)": {"2024": 1},
+          "Hetman Ivan Vyhovskyi (Ada Sınıfı - İnşaat)": {"2025": 0}
         },
         "strategicLongRange": {
           "MIM-104 Patriot (PAC-2/PAC-3) Bataryası": {"2023": 3, "2030": 12},
@@ -1328,7 +1339,8 @@
           "A400M Atlas (Sipariş)": {"2025": 1}
         },
         "aircraftCarriers": {
-          "Makassar Sınıfı LPD (Amfibi Çıkarma Gemisi)": {"2010": 4, "2011": 5}
+          "Makassar Sınıfı LPD (Amfibi Çıkarma Gemisi)": {"2010": 4, "2011": 5},
+          "KRI Sriwijaya (Eski Giuseppe Garibaldi - Hafif Uçak Gemisi)": {"2025": 0}
         },
         "submarines": {
           "Nagapasa Sınıfı (DSME 1400 / Tip 209)": {"2017": 1, "2018": 2, "2021": 3},
@@ -1337,7 +1349,8 @@
         "destroyersAndFrigates": {
           "Martadinata Sınıfı Fırkateyn (SIGMA 10514)": {"2017": 1, "2018": 2},
           "Ahmad Yani Sınıfı (Van Speijk)": {"2010": 6, "2018": 5, "2030": 0},
-          "İstanbul Sınıfı Fırkateyn (MİLGEM)": {"2028": 1, "2029": 2}
+          "İstanbul Sınıfı Fırkateyn (MİLGEM)": {"2028": 1, "2029": 2},
+          "Brawijaya Sınıfı Fırkateyn (PPA)": {"2024": 0, "2025": 2}
         },
         "corvettesAndPatrol": {
           "Sampari Sınıfı Hızlı Hücumbot (KCR-60M)": {"2014": 3, "2018": 4, "2022": 6}
@@ -1476,9 +1489,6 @@
         "transportAndTanker": {
           "A330 MRTT (Tanker)": {"2011": 2, "2014": 6, "2030": 10}
         },
-        "destroyersAndFrigates": {
-          "MMS Multi-Mission Surface Combatant (Freedom LCS türevi)": {"2026": 4}
-        },
         "corvettesAndPatrol": {
           "Al Jubail Sınıfı Korvet (Avante 2200)": {"2022": 2, "2023": 4, "2024": 5, "2030": 8}
         },
@@ -1497,14 +1507,14 @@
       "personnel": {"2010": 290000, "2015": 215000, "2019": 165000},
       "systems": {
         "mainBattleTanks": {
-          "M1A2T Abrams (Teslimatlar)": {"2025": 38, "2027": 108},
-          "CM-11 Brave Tiger": {"2030": 380}
+          "CM-11 Brave Tiger": {"2030": 380},
+          "M1A2T Abrams": {"2024": 38, "2025": 80}
         },
         "armoredVehicles": {
           "CM-32 / CM-34 Clouded Leopard (8x8)": {"2010": 200, "2015": 400, "2020": 560, "2030": 1100}
         },
         "rocketArtillery": {
-          "M142 HIMARS (Sipariş/Teslimat)": {"2024": 11, "2027": 29}
+          "M142 HIMARS": {"2024": 11, "2027": 29}
         },
         "fighterAircraft": {
           "F-16V Block 70/72 / F-16A/B Block 20 MLU": {"2010": 146, "2020": 142, "2027": 155, "2028": 180, "2029": 206},
@@ -1523,7 +1533,7 @@
           "Yushan Sınıfı LPD (Amfibi Hücum Gemisi)": {"2022": 1}
         },
         "submarines": {
-          "Hai Kun Sınıfı (Yerli Dizel-Elektrik IDS)": {"2026": 1, "2030": 3}
+          "Hai Kun Sınıfı (Yerli Dizel-Elektrik - Test)": {"2030": 3}
         },
         "destroyersAndFrigates": {
           "Cheng Kung Sınıfı Fırkateyn (Oliver Hazard Perry)": {"2010": 8, "2018": 10},
@@ -1555,7 +1565,7 @@
           "Yak-130 (Hafif Muharip)": {"2027": 12}
         },
         "selfPropelledArtillery": {
-          "K9A1 Thunder (155mm)": {"2027": 10, "2028": 20}
+          "K9A1 Thunder (155mm - Teslimat)": {"2025": 0}
         },
         "transportAndTanker": {
           "C-295M": {"2014": 1, "2015": 3}
@@ -1663,7 +1673,7 @@
         "ucavAndDrones": {
           "Wing Loong II": {"2022": 8},
           "CH-4B Rainbow": {"2018": 5},
-          "Aksungur / Anka SİHA": {"2023": 4}
+          "Aksungur / Anka SİHA (Sipariş)": {"2025": 0}
         },
         "aircraftCarriers": {
           "Kalaat Béni Abbès (LPD / Amfibi Hücum)": {"2015": 1}
@@ -1708,9 +1718,6 @@
           "JAS-39C/D Gripen": {"2010": 98, "2030": 60},
           "JAS-39E Gripen (Yeni Nesil - Teslimat)": {"2023": 2, "2025": 6, "2030": 58}
         },
-        "transportAndTanker": {
-          "GlobalEye (Bombardier Global 6000 AEW&C)": {"2026": 3}
-        },
         "submarines": {
           "Blekinge Sınıfı (A26 - İnşaat)": {"2015": 2},
           "Södermanland Sınıfı (AIP)": {"2010": 2, "2021": 1, "2029": 0}
@@ -1742,7 +1749,7 @@
           "KN-09 (300mm)": {"2014": 12}
         },
         "fighterAircraft": {
-          "MiG-21 / J-7": {"2010": 175, "2030": 110}
+          "MiG-21 / J-7": {"2010": 175, "2030": 41}
         },
         "ucavAndDrones": {
           "Saetbyol-9 (Reaper Kopyası)": {"2023": 1, "2030": 30}
@@ -1753,7 +1760,8 @@
           "Romeo Sınıfı (Tip 033)": {"2010": 22, "2030": 14}
         },
         "destroyersAndFrigates": {
-          "Amnok Sınıfı Fırkateyn (Seyir Füzesi Taşıyıcı)": {"2021": 1, "2023": 2, "2030": 5}
+          "Amnok Sınıfı Fırkateyn (Seyir Füzesi Taşıyıcı)": {"2021": 1, "2023": 2, "2030": 5},
+          "Choe Hyon Sınıfı Muhrip": {"2024": 0, "2025": 2, "2030": 6}
         },
         "strategicLongRange": {
           "Pyongae-5 (KN-06 / S-300 Kopyası)": {"2012": 2, "2017": 10},
@@ -1781,7 +1789,7 @@
           "MQ-9B SkyGuardian (Tedarik)": {"2023": 11}
         },
         "transportAndTanker": {
-          "CC-330 Husky (A330 MRTT Tanker)": {"2023": 2, "2027": 9},
+          "CC-330 Husky (A330 MRTT Tanker)": {"2023": 2, "2027": 3},
           "CC-177 Globemaster III": {"2010": 4, "2015": 5},
           "CC-130J Super Hercules": {"2010": 4, "2012": 17},
           "P-8A Poseidon": {"2027": 3, "2028": 9, "2030": 14}
@@ -1852,7 +1860,7 @@
         },
         "fighterAircraft": {
           "F-16A/B MLU (Danimarka Tedariki)": {"2025": 6},
-          "A-4AR Fightinghawk": {"2010": 34, "2015": 24, "2030": 8},
+          "A-4AR Fightinghawk": {"2010": 34, "2015": 24},
           "Mirage III / 5 / Finger": {"2010": 28, "2014": 12, "2015": 0}
         },
         "submarines": {
@@ -1967,8 +1975,7 @@
       "personnel": {"2010": 120000, "2018": 125000, "2030": 155000},
       "systems": {
         "mainBattleTanks": {
-          "Sabrah ASCOD II (Hafif Tank 105mm)": {"2022": 4},
-          "Sabrah Pandur II (8x8)": {"2023": 4}
+          "Sabrah ASCOD II (Hafif Tank 105mm)": {"2022": 4}
         },
         "selfPropelledArtillery": {
           "ATMOS 2000 (155mm Kamyon Obüs)": {"2021": 12}
@@ -1976,7 +1983,7 @@
         "fighterAircraft": {
           "FA-50PH Fighting Eagle": {"2015": 2, "2017": 12, "2029": 18, "2030": 24},
           "A-29B Super Tucano": {"2020": 6},
-          "OV-10 Bronco": {"2010": 10, "2030": 0}
+          "SF-260TP (Hafif Taarruz)": {"2010": 10}
         },
         "attackHelicopters": {
           "T129 ATAK (Türkiye'den Tedarik)": {"2022": 2, "2023": 4, "2024": 6}
@@ -1986,15 +1993,20 @@
         },
         "destroyersAndFrigates": {
           "Jose Rizal Sınıfı Fırkateyn (HDC-3000)": {"2020": 1, "2021": 2},
-          "Del Pilar Sınıfı Açık Deniz Karakol Fırkateyni (Hamilton)": {"2011": 1, "2013": 2, "2016": 3}
+          "Miguel Malvar Sınıfı Fırkateyn (HDC-3100)": {"2024": 0, "2025": 2}
         },
         "corvettesAndPatrol": {
           "Conrado Yap Sınıfı Korvet (Pohang)": {"2019": 1},
-          "HDC-3100 Korvet (İnşaat)": {"2025": 2, "2028": 4},
-          "Shaldag Mk V Hızlı Hücumbot (FAIC-M)": {"2022": 2, "2024": 6}
+          "HDC-3100 Korvet (İnşaat)": {"2025": 2},
+          "Shaldag Mk V Hızlı Hücumbot (FAIC-M)": {"2022": 2, "2024": 6},
+          "Del Pilar Sınıfı Açık Deniz Karakol Fırkateyni (Hamilton)": {"2011": 1, "2013": 2, "2016": 3},
+          "Rajah Sulayman Sınıfı OPV": {"2025": 0, "2028": 6}
         },
         "mediumShortRange": {
           "SPYDER-ER (GBADS Sistemi)": {"2022": 2, "2023": 3}
+        },
+        "armoredVehicles": {
+          "Sabrah Pandur II (8x8)": {"2023": 4}
         }
       }
     },
@@ -2094,7 +2106,8 @@
           "Yak-130 (Hafif Muharip)": {"2015": 13}
         },
         "attackHelicopters": {
-          "Mi-171Sh (Silahlı Nakliye/Taarruz)": {"2010": 12}
+          "Mi-171Sh (Silahlı Nakliye/Taarruz)": {"2010": 12},
+          "T129 ATAK": {"2027": 0, "2028": 6}
         },
         "transportAndTanker": {
           "C-130J Super Hercules": {"2019": 2, "2023": 5}
@@ -2125,7 +2138,7 @@
           "Oshkosh JLTV (4x4)": {"2020": 38, "2023": 128}
         },
         "mediumShortRange": {
-          "IRIS-T SLS (Kısa İrtifa)": {"2024": 2}
+          "IRIS-T SLM (Sipariş)": {"2024": 0, "2025": 1, "2028": 3}
         },
         "transportAndTanker": {
           "C-27J Spartan": {"2023": 1, "2024": 2}
@@ -2139,7 +2152,7 @@
       "personnel": {"2010": 29125},
       "systems": {
         "fighterAircraft": {
-          "MiG-29M/SM/UB (Modernize)": {"2010": 5, "2017": 10, "2019": 14, "2030": 12},
+          "MiG-29M/SM/UB (Modernize)": {"2010": 5, "2017": 10, "2019": 14, "2030": 9},
           "MiG-21bis": {"2010": 20, "2015": 12, "2020": 4, "2021": 0},
           "Dassault Rafale F4": {"2028": 3, "2030": 9}
         },
@@ -2151,14 +2164,17 @@
           "T-72B1MS": {"2020": 11, "2021": 30}
         },
         "strategicLongRange": {
-          "HQ-17AE (FK-3 Çin Hava Savunma Sistemi)": {"2022": 3},
-          "Pantsir-S1E": {"2020": 1}
+          "HQ-22 (FK-3)": {"2021": 0, "2022": 4}
         },
         "ucavAndDrones": {
           "CH-95 (Çin Yapımı Silahlı İHA)": {"2020": 6}
         },
         "rocketArtillery": {
-          "PULS (Çoklu Füze/Roket)": {"2027": 10}
+          "PULS (Çoklu Füze/Roketatar)": {"2024": 0, "2025": 20}
+        },
+        "mediumShortRange": {
+          "Pantsir-S1E": {"2020": 1},
+          "HQ-17AE": {"2023": 0, "2024": 2}
         }
       }
     },
@@ -2207,39 +2223,63 @@
       "personnel": {"2010": 325000, "2013": 178000, "2018": 142500, "2023": 169000, "2025": 60000, "2030": 130000},
       "systems": {
         "mainBattleTanks": {
-          "T-72M1 / AV": {"2010": 1600, "2015": 1100, "2024": 800},
-          "T-62M": {"2010": 1000, "2024": 550},
-          "T-55": {"2010": 2000, "2015": 1400, "2024": 900},
-          "T-90S": {"2015": 20, "2018": 60}
+          "T-72M1 / AV": {"2010": 1600, "2015": 1100, "2024": 800, "2025": 150},
+          "T-62M": {"2010": 1000, "2024": 550, "2025": 150},
+          "T-55": {"2010": 2000, "2015": 1400, "2024": 900, "2025": 200},
+          "T-90S": {"2015": 20, "2018": 60, "2024": 40, "2025": 10}
         },
         "armoredVehicles": {
-          "BMP-1 / BMP-2": {"2010": 2200, "2015": 1400, "2024": 950}
+          "BMP-1 / BMP-2": {"2010": 2200, "2015": 1400, "2024": 950, "2025": 200},
+          "BTR-60 / BTR-152": {"2010": 300, "2024": 300, "2025": 80},
+          "BRDM-2": {"2010": 200, "2024": 200, "2025": 50}
         },
         "fighterAircraft": {
-          "MiG-29 / MiG-29SM": {"2010": 40, "2024": 30},
-          "MiG-23ML / MF": {"2010": 135, "2015": 85, "2024": 55},
-          "Su-24M2": {"2010": 20},
-          "Su-22M4": {"2010": 50, "2024": 28},
+          "MiG-29 / MiG-29SM": {"2010": 40, "2024": 30, "2025": 0},
+          "MiG-23ML / MF": {"2010": 135, "2015": 85, "2024": 55, "2025": 0},
+          "Su-24M2": {"2010": 20, "2024": 15, "2025": 0},
+          "Su-22M4": {"2010": 50, "2024": 28, "2025": 2},
           "MiG-21bis / MF": {"2010": 160, "2015": 85, "2020": 50, "2024": 30, "2025": 0},
           "MiG-25": {"2010": 30, "2015": 4, "2018": 0}
         },
         "attackHelicopters": {
-          "Mi-24 / Mi-25 Hind": {"2010": 45}
+          "Mi-24 / Mi-25 Hind": {"2010": 45, "2024": 25, "2025": 2},
+          "Mi-8 / Mi-17 (Silahlı)": {"2010": 30, "2024": 30, "2025": 8}
         },
         "rocketArtillery": {
-          "TOS-1A": {"2017": 3}
+          "TOS-1A": {"2017": 3, "2024": 3, "2025": 0},
+          "BM-21 Grad": {"2010": 150, "2024": 150, "2025": 50},
+          "M-63 Plamen": {"2010": 200, "2024": 200, "2025": 0}
         },
         "destroyersAndFrigates": {
           "Petya III Sınıfı Fırkateyn": {"2010": 2, "2017": 1, "2018": 0}
         },
         "strategicLongRange": {
-          "S-300PMU-2 (Kısıtlı)": {"2018": 3, "2022": 1}
+          "S-300PMU-2 (Kısıtlı)": {"2018": 3, "2022": 1, "2024": 1, "2025": 0},
+          "S-200 Vega (SA-5)": {"2010": 12, "2024": 12, "2025": 0}
         },
         "mediumShortRange": {
-          "S-75 Dvina": {"2010": 320, "2024": 90}
+          "S-75 Dvina": {"2010": 320, "2024": 90, "2025": 0},
+          "Buk-M2E": {"2010": 8, "2024": 8, "2025": 0},
+          "Pechora-2M": {"2010": 24, "2024": 24, "2025": 0},
+          "2K12 Kub": {"2010": 30, "2024": 30, "2025": 0}
         },
         "pointDefenseAndGun": {
-          "Pantsir-S1": {"2010": 36}
+          "Pantsir-S1": {"2010": 36, "2024": 36, "2025": 4},
+          "Tor-M2E": {"2010": 6, "2024": 6, "2025": 0},
+          "ZSU-23-4 Shilka": {"2010": 150, "2024": 150, "2025": 20},
+          "Strela-10 / Igla": {"2010": 300, "2024": 300, "2025": 30}
+        },
+        "selfPropelledArtillery": {
+          "2S3 Akatsiya": {"2010": 50, "2024": 50, "2025": 10}
+        },
+        "transportAndTanker": {
+          "An-26": {"2010": 4, "2024": 4, "2025": 1},
+          "Il-76": {"2010": 2, "2024": 2, "2025": 1}
+        },
+        "corvettesAndPatrol": {
+          "Pauk I Sınıfı Korvet": {"2010": 1, "2024": 1, "2025": 0},
+          "Osa II Sınıfı Füze Hücumbotu": {"2010": 8, "2024": 8, "2025": 0},
+          "Spear Sınıfı Torpido Botu": {"2010": 6, "2024": 6, "2025": 0}
         }
       }
     },
@@ -2267,7 +2307,7 @@
           "Bayraktar TB2 (Sipariş)": {"2023": 18}
         },
         "selfPropelledArtillery": {
-          "K9 Tunet (155mm)": {"2027": 12, "2028": 36, "2029": 54}
+          "K9 Tunet (155mm - Teslimat)": {"2025": 0, "2027": 12, "2028": 36, "2029": 54}
         },
         "strategicLongRange": {
           "MIM-104 Patriot (PAC-2 / PAC-3 MSE Bataryası)": {"2020": 1, "2023": 4, "2025": 7}
@@ -2276,7 +2316,7 @@
           "C-27J Spartan": {"2010": 4, "2015": 7}
         },
         "corvettesAndPatrol": {
-          "Hisar Sınıfı Açık Deniz Karakol Gemisi": {"2027": 1}
+          "Hisar Sınıfı Korvet (Akhisar)": {"2024": 0, "2025": 1}
         }
       }
     },
@@ -2296,6 +2336,15 @@
         },
         "armoredVehicles": {
           "LAV II Stryker (Sipariş)": {"2024": 30}
+        },
+        "mainBattleTanks": {
+          "K2 Black Panther": {"2028": 18, "2030": 54}
+        },
+        "corvettesAndPatrol": {
+          "Pohang Sınıfı Korvet (Ferré)": {"2015": 1, "2021": 2}
+        },
+        "aircraftCarriers": {
+          "BAP Pisco Sınıfı LPD (Makassar)": {"2018": 1, "2025": 2}
         }
       }
     },
@@ -2324,8 +2373,9 @@
       "personnel": {"2010": 46000, "2030": 50000},
       "systems": {
         "mainBattleTanks": {
-          "Leopard 2A7 (Almanya ile Ortak Tabur)": {"2016": 18, "2029": 28, "2030": 46},
-          "Leopard 2A6NL": {"2010": 60, "2011": 0}
+          "Leopard 2A6NL": {"2010": 60, "2011": 0},
+          "Leopard 2A6MA2 (Almanya ile Ortak Tabur)": {"2016": 18},
+          "Leopard 2A8NL": {"2028": 10, "2030": 46}
         },
         "selfPropelledArtillery": {
           "PzH 2000 (155mm)": {"2010": 38, "2020": 54}
@@ -2334,11 +2384,10 @@
           "Boxer (8x8 ZPT/Komuta)": {"2013": 20, "2018": 200}
         },
         "rocketArtillery": {
-          "M142 HIMARS (Sipariş)": {"2023": 20}
+          "PULS (Çoklu Füze/Roketatar - Teslimat)": {"2023": 0, "2025": 4, "2028": 20}
         },
         "fighterAircraft": {
-          "F-35A Lightning II": {"2013": 2, "2019": 8, "2021": 22, "2023": 36, "2030": 58},
-          "F-16AM (Ukrayna'ya Devir Sürecinde)": {"2010": 87, "2015": 68, "2020": 56, "2024": 36, "2028": 0}
+          "F-35A Lightning II": {"2013": 2, "2019": 8, "2021": 22, "2023": 36, "2030": 58}
         },
         "attackHelicopters": {
           "AH-64E Apache Guardian": {"2022": 4, "2025": 28},
@@ -2375,9 +2424,9 @@
           "Leopard 1A5BE": {"2010": 40, "2013": 16, "2014": 0}
         },
         "armoredVehicles": {
-          "Griffon (VBMR 6x6 ZMA - Sipariş)": {"2018": 382},
           "Jaguar (6x6 Keşif - Sipariş)": {"2018": 60},
-          "Caesar 6x6 NG (155mm Kamyon Obüs - Sipariş)": {"2022": 28}
+          "Griffon (VBMR 6x6 - Teslimat)": {"2024": 0, "2025": 30, "2030": 382},
+          "Oshkosh CLV Falcon (4x4)": {"2022": 0, "2023": 60}
         },
         "fighterAircraft": {
           "F-16AM/BM Block 20 MLU": {"2010": 60, "2030": 0},
@@ -2392,7 +2441,10 @@
           "C-130H Hercules": {"2010": 11, "2018": 9, "2020": 4, "2021": 0}
         },
         "corvettesAndPatrol": {
-          "rMCM Sınıfı Yeni Nesil Mayın Avlama Gemisi (Ortak Proje)": {"2019": 6}
+          "City Sınıfı Yeni Nesil Mayın Avlama Gemisi (rMCM)": {"2024": 0, "2025": 1, "2030": 6}
+        },
+        "selfPropelledArtillery": {
+          "Caesar 6x6 NG (155mm Kamyon Obüs - Sipariş)": {"2028": 28}
         }
       }
     },
@@ -2404,7 +2456,8 @@
         },
         "fighterAircraft": {
           "Eurofighter Typhoon (Tranche 1)": {"2010": 15, "2030": 15},
-          "Saab 105Ö": {"2010": 24, "2016": 16, "2020": 0}
+          "Saab 105Ö": {"2010": 24, "2016": 16, "2020": 0},
+          "M-346FA": {"2027": 0, "2028": 6, "2029": 12}
         },
         "attackHelicopters": {
           "AW169M (Hafif Çok Maksatlı/Silahlı)": {"2022": 4, "2030": 36}
@@ -2424,7 +2477,7 @@
           "Stryker (8x8)": {"2024": 4, "2030": 183}
         },
         "fighterAircraft": {
-          "F-16C/D Block 70": {"2026": 1, "2027": 8, "2028": 14, "2029": 16},
+          "F-16C/D Block 70": {"2027": 8, "2028": 14, "2029": 16},
           "MiG-29A/UB": {"2010": 15, "2029": 0},
           "MiG-21bis": {"2010": 12, "2014": 6, "2015": 0}
         }
@@ -2473,11 +2526,13 @@
           "ARES 150 Hercules Hızlı Devriye Botu (Türkiye Yapımı)": {"2016": 2}
         },
         "strategicLongRange": {
-          "MIM-104 Patriot (PAC-3 MSE Bataryası)": {"2018": 2, "2020": 4},
-          "NASAMS Extended Range": {"2023": 2}
+          "MIM-104 Patriot (PAC-3 MSE Bataryası)": {"2018": 2, "2020": 4}
         },
         "submarines": {
           "Midget Submarine (Cosmos Deep-Sea İtalyan Yapımı)": {"2023": 2}
+        },
+        "mediumShortRange": {
+          "NASAMS Extended Range": {"2023": 2}
         }
       }
     },
@@ -2508,7 +2563,8 @@
     "uzbekistan": {
       "systems": {
         "fighterAircraft": {
-          "Su-27 Flanker": {"2010": 34}
+          "Su-27 Flanker": {"2010": 34},
+          "J-10CE": {"2025": 0, "2028": 12}
         },
         "ucavAndDrones": {
           "Bayraktar TB2": {"2023": 4},
@@ -2553,11 +2609,11 @@
           "AH-1Z Viper (Tedarik Aşaması)": {"2024": 12},
           "UH-60M Black Hawk (Silahlandırma Programı)": {"2017": 4, "2020": 9}
         },
-        "strategicLongRange": {
-          "MANTIS (Almanya Hibesi - Üs Koruma)": {"2023": 2}
-        },
         "mediumShortRange": {
           "Barak MX (Tedarik Programı)": {"2024": 1}
+        },
+        "pointDefenseAndGun": {
+          "MANTIS (Almanya Hibesi - Üs Koruma)": {"2022": 0, "2023": 2}
         }
       }
     },
@@ -2596,7 +2652,7 @@
     "belarus": {
       "systems": {
         "fighterAircraft": {
-          "Su-30SM Flanker-C+": {"2019": 4, "2025": 6, "2028": 12},
+          "Su-30SM Flanker-C+": {"2019": 4, "2024": 4, "2025": 12},
           "Su-27P/UBM1": {"2010": 20, "2012": 0},
           "Yak-130": {"2015": 4, "2019": 12}
         },
@@ -2639,8 +2695,8 @@
       "systems": {
         "fighterAircraft": {
           "Eurofighter Typhoon (AESA Radarlı Tranche 3)": {"2021": 2, "2023": 14},
-          "F/A-18E/F Super Hornet": {"2024": 10},
-          "F/A-18C/D Legacy Hornet": {"2010": 39, "2022": 33, "2030": 0}
+          "F/A-18C/D Legacy Hornet": {"2010": 39, "2022": 33, "2030": 0},
+          "F/A-18E/F Super Hornet (Teslimat)": {"2020": 0, "2024": 10}
         },
         "ucavAndDrones": {
           "Bayraktar TB2": {"2024": 6}
@@ -2672,9 +2728,9 @@
           "Kfir C.2 / C.7 (Modernizasyon Sürecinde)": {"2010": 10}
         },
         "destroyersAndFrigates": {
-          "SLNS Gajabahu Açık Deniz Devriye Fırkateyni (Hamilton)": {"2019": 1},
           "SLNS Parakramabahu (Tip 053H2G)": {"2019": 1},
-          "SLNS Sayurala (AOPV Vikram türevi)": {"2017": 1, "2018": 2}
+          "SLNS Sayurala (AOPV Vikram türevi)": {"2017": 1, "2018": 2},
+          "SLNS Gajabahu / Samudura Açık Deniz Devriye Gemisi": {"2010": 1, "2019": 2}
         }
       }
     },
@@ -2683,7 +2739,8 @@
       "systems": {
         "fighterAircraft": {
           "Su-30K Flanker": {"2024": 2},
-          "MiG-23BN / UB": {"2010": 16}
+          "MiG-23BN / UB": {"2010": 16},
+          "Su-35": {"2024": 0, "2025": 6}
         },
         "mainBattleTanks": {
           "T-72B / T-72UA1": {"2011": 100, "2013": 200}
@@ -2696,11 +2753,12 @@
         },
         "ucavAndDrones": {
           "Bayraktar TB2": {"2021": 4},
-          "Wing Loong I": {"2021": 3},
-          "Qods Mohajer-6": {"2021": 2}
+          "Qods Mohajer-6": {"2021": 2},
+          "Wing Loong II": {"2021": 3}
         },
         "strategicLongRange": {
-          "HQ-9 (FD-2000 İhracat Versiyonu)": {"2023": 2}
+          "HQ-9 (FD-2000 İhracat Versiyonu)": {"2023": 2},
+          "S-400": {"2024": 0, "2025": 4}
         },
         "mediumShortRange": {
           "Pantsir-S1": {"2019": 4}
@@ -2757,12 +2815,10 @@
         "ucavAndDrones": {
           "Bayraktar TB2": {"2021": 6}
         },
-        "destroyersAndFrigates": {
-          "Deňiz Han Korvet/Fırkateyni (Dearsan C92 - Türkiye İnşaası)": {"2021": 1}
-        },
         "corvettesAndPatrol": {
           "Edermen Sınıfı Hızlı Hücumbot (NTPB 400 - Dearsan)": {"2012": 2, "2015": 10},
-          "Tarantul Sınıfı Füze Korveti": {"2011": 2}
+          "Tarantul Sınıfı Füze Korveti": {"2011": 2},
+          "Deňiz Han Korvet/Fırkateyni (Dearsan C92 - Türkiye İnşaası)": {"2021": 1}
         },
         "mainBattleTanks": {
           "T-90SA": {"2010": 10, "2011": 30}
@@ -2815,7 +2871,7 @@
       "personnel": {"2010": 10640, "2018": 19850, "2030": 27000},
       "systems": {
         "mainBattleTanks": {
-          "Leopard 2A8 (Tedarik Sürecinde)": {"2024": 54}
+          "Leopard 2A8 (Sipariş)": {"2027": 0, "2028": 10, "2030": 44}
         },
         "armoredVehicles": {
           "Vilkas (Boxer 8x8 ZMA)": {"2017": 4, "2021": 88},
@@ -2823,16 +2879,13 @@
         },
         "selfPropelledArtillery": {
           "PzH 2000 (155mm)": {"2016": 8, "2019": 21},
-          "CAESAR NG (155mm)": {"2022": 18}
+          "CAESAR Mk2 (155mm - Sipariş)": {"2030": 48}
         },
         "rocketArtillery": {
-          "M142 HIMARS (Teslimat/Sipariş)": {"2022": 8}
+          "M142 HIMARS (Teslimat/Sipariş)": {"2025": 0}
         },
         "attackHelicopters": {
           "UH-60M Black Hawk (Teslimat Aşaması)": {"2025": 4}
-        },
-        "ucavAndDrones": {
-          "Bayraktar TB2 (Halk Bağışı / Tedarik)": {"2022": 1}
         },
         "mediumShortRange": {
           "NASAMS III (AMRAAM-ER Bataryaları)": {"2020": 2}
@@ -2882,7 +2935,7 @@
           "MIM-104 Patriot (PAC-3 MSE)": {"2023": 2}
         },
         "mainBattleTanks": {
-          "M1A2 SEPv3 Abrams": {"2028": 14, "2030": 50}
+          "M1A2 SEPv3 Abrams": {"2025": 0}
         }
       }
     },
@@ -2917,7 +2970,8 @@
       "systems": {
         "armoredVehicles": {
           "Patria 6x6": {"2021": 50},
-          "CVR(T) Scimitar / Spartan": {"2015": 40, "2020": 170}
+          "CVR(T) Scimitar / Spartan": {"2015": 40, "2020": 170},
+          "ASCOD 2 Hunter (Teslimat)": {"2025": 0, "2030": 84}
         },
         "selfPropelledArtillery": {
           "M109A5Ö (155mm)": {"2017": 20, "2021": 53}
@@ -2937,9 +2991,9 @@
       "personnel": {"2010": 5450, "2018": 6600},
       "systems": {
         "armoredVehicles": {
-          "CV9035NL (ZMA)": {"2016": 20, "2019": 79},
-          "Nurol Ejder Yalçın 4x4": {"2024": 40},
-          "Otokar Arma 6x6": {"2024": 50}
+          "Otokar Arma 6x6": {"2024": 50},
+          "CV9035EE": {"2016": 20, "2019": 44},
+          "Nurol NMS 4x4 (Teslimat)": {"2024": 40}
         },
         "selfPropelledArtillery": {
           "K9 Kõu (155mm)": {"2020": 6, "2023": 24},
@@ -2988,11 +3042,11 @@
         },
         "attackHelicopters": {
           "H145M (Spike Füzeli Taarruz/Destek - Teslimat)": {"2024": 6},
-          "Mi-35P Hind (Sırbistan'a Devir Öncesi)": {"2010": 11, "2030": 0}
+          "Mi-35P Hind (Sırbistan'a Devir Öncesi)": {"2010": 11}
         },
         "corvettesAndPatrol": {
           "Commodore Andreas Ioannides Açık Deniz Karakol Gemisi (OPV 62)": {"2017": 1},
-          "Sa'ar 4.5 Sınıfı Füze Hücumbotu": {"2018": 1}
+          "Al Mabrukah (Alasia) Karakol Gemisi": {"2018": 1}
         },
         "strategicLongRange": {
           "Barak MX (Tedarik Programı)": {"2024": 1}
@@ -3063,7 +3117,7 @@
     "uruguay": {
       "systems": {
         "fighterAircraft": {
-          "A-29 Super Tucano": {"2027": 6}
+          "A-29B Super Tucano": {"2025": 0, "2027": 6}
         },
         "corvettesAndPatrol": {
           "ROU 04 General Artigas (Lüneburg Sınıfı Destek/Karakol)": {"2010": 1}
@@ -3099,6 +3153,307 @@
         },
         "attackHelicopters": {
           "H145M (Polis/Savunma Çok Maksatlı)": {"2019": 2}
+        }
+      }
+    },
+    "singapore": {
+      "systems": {
+        "mainBattleTanks": {
+          "Leopard 2SG": {"2010": 96, "2012": 156, "2018": 170}
+        },
+        "armoredVehicles": {
+          "Hunter AFV (Paletli ZMA)": {"2019": 20, "2022": 80},
+          "Terrex AV-81 (8x8)": {"2010": 135, "2014": 400}
+        },
+        "fighterAircraft": {
+          "F-15SG Strike Eagle": {"2010": 18, "2012": 24, "2018": 40},
+          "F-35B Lightning II": {"2025": 0, "2028": 12},
+          "F-35A Lightning II": {"2029": 4, "2030": 8}
+        },
+        "attackHelicopters": {
+          "AH-64D Apache Longbow": {"2010": 20}
+        },
+        "transportAndTanker": {
+          "P-8A Poseidon": {"2028": 2, "2029": 4}
+        },
+        "submarines": {
+          "Invincible Sınıfı (Tip 218SG AIP)": {"2023": 0, "2024": 2, "2025": 4, "2030": 6},
+          "Archer Sınıfı (Västergötland AIP)": {"2011": 1, "2013": 2}
+        },
+        "corvettesAndPatrol": {
+          "Independence Sınıfı Kıyı Görev Gemisi": {"2016": 0, "2017": 3, "2020": 8}
+        },
+        "rocketArtillery": {
+          "M142 HIMARS": {"2010": 18, "2011": 24}
+        },
+        "strategicLongRange": {
+          "Aster 30 SAMP/T": {"2019": 0, "2020": 2}
+        }
+      }
+    },
+    "nigeria": {
+      "systems": {
+        "mainBattleTanks": {
+          "VT-4": {"2020": 17}
+        },
+        "fighterAircraft": {
+          "JF-17 Thunder Block II": {"2021": 3},
+          "A-29B Super Tucano": {"2020": 0, "2021": 12},
+          "M-346FA (Sipariş/Teslimat)": {"2027": 6, "2028": 16, "2030": 24}
+        },
+        "attackHelicopters": {
+          "T129 ATAK": {"2023": 0, "2024": 2, "2025": 6}
+        },
+        "ucavAndDrones": {
+          "Bayraktar TB2": {"2022": 6}
+        },
+        "aircraftCarriers": {
+          "NNS Kada (LST-100)": {"2022": 1}
+        },
+        "corvettesAndPatrol": {
+          "Centenary Sınıfı OPV (P18N)": {"2014": 0, "2015": 1, "2016": 2},
+          "Thunder / Okpabana Sınıfı OPV (Hamilton)": {"2012": 1, "2015": 2},
+          "OPV 76 (Dearsan)": {"2025": 0}
+        },
+        "armoredVehicles": {
+          "Ezugwu (Yerli MRAP)": {"2019": 0, "2020": 25, "2023": 80}
+        }
+      }
+    },
+    "norway": {
+      "systems": {
+        "mainBattleTanks": {
+          "Leopard 2A8 NOR": {"2025": 0, "2027": 20, "2028": 54}
+        },
+        "rocketArtillery": {
+          "K239 Chunmoo": {"2028": 8, "2029": 16}
+        },
+        "fighterAircraft": {
+          "F-35A Lightning II": {"2017": 10, "2019": 15, "2022": 36, "2024": 49, "2025": 52},
+          "F-16AM/BM": {"2010": 57, "2020": 45, "2021": 30, "2022": 0}
+        },
+        "selfPropelledArtillery": {
+          "K9 VIDAR (155mm)": {"2019": 4, "2020": 24, "2022": 28, "2030": 52}
+        },
+        "transportAndTanker": {
+          "P-8A Poseidon": {"2021": 0, "2022": 5},
+          "P-3C/N Orion": {"2010": 6, "2022": 4, "2023": 0},
+          "C-130J-30 Super Hercules": {"2010": 4}
+        },
+        "submarines": {
+          "Tip 212CD": {"2029": 1, "2030": 2}
+        },
+        "destroyersAndFrigates": {
+          "Fridtjof Nansen Sınıfı Fırkateyn (Aegis)": {"2010": 4, "2011": 5, "2018": 4},
+          "Tip 26 Fırkateyn": {"2029": 1, "2030": 2}
+        },
+        "corvettesAndPatrol": {
+          "Skjold Sınıfı Gizli Füze Korveti": {"2010": 4, "2012": 6}
+        }
+      }
+    },
+    "south-africa": {
+      "systems": {
+        "armoredVehicles": {
+          "Badger 8x8": {"2028": 30, "2030": 90}
+        },
+        "fighterAircraft": {
+          "JAS-39C/D Gripen": {"2010": 15, "2012": 26}
+        },
+        "attackHelicopters": {
+          "Rooivalk Mk1": {"2011": 6, "2013": 11}
+        },
+        "corvettesAndPatrol": {
+          "Warrior Sınıfı Kıyı Karakol Gemisi (MMIPV)": {"2021": 0, "2022": 1, "2024": 2, "2025": 3}
+        }
+      }
+    },
+    "malaysia": {
+      "systems": {
+        "armoredVehicles": {
+          "AV8 Gempita (8x8)": {"2014": 12, "2018": 150, "2021": 257}
+        },
+        "fighterAircraft": {
+          "FA-50M Block 20": {"2025": 0, "2027": 12, "2028": 18},
+          "MiG-29N": {"2010": 10, "2016": 10, "2017": 0}
+        },
+        "attackHelicopters": {
+          "MD 530G": {"2021": 0, "2022": 6}
+        },
+        "ucavAndDrones": {
+          "Anka-S (Silahsız Deniz Karakol Yapılandırması)": {"2025": 0}
+        },
+        "transportAndTanker": {
+          "A400M Atlas": {"2015": 2, "2017": 4}
+        },
+        "destroyersAndFrigates": {
+          "Maharaja Lela Sınıfı Fırkateyn": {"2027": 2, "2028": 4, "2029": 5}
+        },
+        "corvettesAndPatrol": {
+          "Keris Sınıfı Kıyı Görev Gemisi": {"2019": 1, "2021": 3, "2022": 4},
+          "Ada Sınıfı Korvet (Türkiye)": {"2027": 1, "2028": 3}
+        }
+      }
+    },
+    "denmark": {
+      "systems": {
+        "fighterAircraft": {
+          "F-35A Lightning II": {"2021": 2, "2023": 10, "2024": 17, "2025": 23},
+          "F-16AM/BM": {"2010": 48, "2020": 43, "2024": 24, "2025": 12, "2026": 0}
+        },
+        "selfPropelledArtillery": {
+          "ATMOS 2000 (155mm)": {"2022": 0, "2023": 8, "2024": 19}
+        },
+        "rocketArtillery": {
+          "PULS (Çoklu Füze/Roketatar)": {"2023": 0, "2024": 8}
+        },
+        "mainBattleTanks": {
+          "Leopard 2A7DK": {"2010": 0, "2019": 8, "2023": 44},
+          "Leopard 2A5DK": {"2010": 57, "2018": 44, "2023": 0}
+        },
+        "destroyersAndFrigates": {
+          "Iver Huitfeldt Sınıfı Hava Savunma Fırkateyni": {"2010": 0, "2012": 3}
+        },
+        "mediumShortRange": {
+          "NASAMS 3 (Kiralık)": {"2024": 0, "2025": 1}
+        },
+        "armoredVehicles": {
+          "Piranha V (8x8)": {"2018": 20, "2023": 309}
+        }
+      }
+    },
+    "switzerland": {
+      "systems": {
+        "fighterAircraft": {
+          "F-5E/F Tiger II": {"2010": 54, "2015": 53, "2020": 25, "2027": 9, "2028": 0},
+          "F/A-18C/D Hornet": {"2010": 33, "2016": 30},
+          "F-35A Lightning II": {"2028": 8, "2030": 24}
+        },
+        "strategicLongRange": {
+          "MIM-104 Patriot": {"2030": 1}
+        },
+        "mediumShortRange": {
+          "IRIS-T SLM": {"2028": 2, "2030": 5}
+        }
+      }
+    },
+    "finland": {
+      "systems": {
+        "mainBattleTanks": {
+          "Leopard 2A6FIN": {"2014": 0, "2015": 20, "2019": 100}
+        },
+        "fighterAircraft": {
+          "F/A-18C/D Hornet MLU2": {"2010": 62, "2025": 60, "2030": 0},
+          "F-35A Lightning II": {"2024": 0, "2025": 2, "2027": 30, "2030": 64}
+        },
+        "destroyersAndFrigates": {
+          "Pohjanmaa Sınıfı Korvet/Fırkateyn": {"2027": 1, "2028": 2, "2029": 4}
+        },
+        "strategicLongRange": {
+          "David's Sling": {"2028": 1}
+        },
+        "mediumShortRange": {
+          "NASAMS II FIN (ITO 12)": {"2012": 2, "2015": 8}
+        }
+      }
+    },
+    "uae": {
+      "systems": {
+        "fighterAircraft": {
+          "Rafale F4": {"2027": 6, "2028": 20, "2030": 50}
+        },
+        "armoredVehicles": {
+          "Rabdan (8x8)": {"2018": 20, "2022": 300}
+        },
+        "ucavAndDrones": {
+          "Wing Loong II": {"2017": 4, "2020": 15}
+        },
+        "strategicLongRange": {
+          "THAAD": {"2015": 0, "2016": 2}
+        },
+        "mediumShortRange": {
+          "KM-SAM Cheongung II": {"2023": 0, "2024": 2, "2028": 10}
+        },
+        "transportAndTanker": {
+          "GlobalEye (AEW&C)": {"2020": 3, "2024": 5}
+        },
+        "corvettesAndPatrol": {
+          "Baynunah Sınıfı Korvet": {"2011": 1, "2014": 4, "2017": 6},
+          "Gowind Bani Yas Sınıfı Korvet": {"2022": 0, "2023": 1, "2024": 2},
+          "Abu Dhabi Sınıfı Korvet (Comandanti)": {"2013": 1}
+        },
+        "aircraftCarriers": {
+          "Makassar Sınıfı LPD": {"2028": 1}
+        }
+      }
+    },
+    "kazakhstan": {
+      "systems": {
+        "fighterAircraft": {
+          "Su-30SM Flanker": {"2015": 4, "2019": 20, "2024": 30, "2030": 42},
+          "MiG-29": {"2010": 39, "2022": 12, "2024": 0},
+          "MiG-31": {"2010": 32, "2021": 20, "2023": 0}
+        },
+        "transportAndTanker": {
+          "A400M Atlas": {"2023": 0, "2024": 1, "2027": 2}
+        },
+        "armoredVehicles": {
+          "Arlan (4x4 MRAP)": {"2016": 30, "2022": 180}
+        }
+      }
+    },
+    "azerbaijan": {
+      "systems": {
+        "mainBattleTanks": {
+          "T-90S": {"2013": 10, "2015": 93}
+        },
+        "armoredVehicles": {
+          "BMP-3 (ZMA)": {"2010": 0, "2013": 18, "2018": 118}
+        },
+        "selfPropelledArtillery": {
+          "Nora B-52": {"2028": 16, "2030": 48},
+          "DİTA (155mm)": {"2027": 12, "2030": 72}
+        },
+        "fighterAircraft": {
+          "JF-17C Thunder Block III": {"2023": 0, "2024": 3, "2025": 8, "2028": 40}
+        },
+        "ucavAndDrones": {
+          "Bayraktar TB2": {"2020": 20, "2024": 30},
+          "Bayraktar Akıncı": {"2023": 0, "2024": 3}
+        },
+        "transportAndTanker": {
+          "C-27J Spartan": {"2023": 0, "2024": 1, "2025": 2}
+        },
+        "strategicLongRange": {
+          "HQ-9BE": {"2024": 0, "2025": 2},
+          "S-300PMU-2 Favorit": {"2011": 2}
+        },
+        "rocketArtillery": {
+          "Polonez-M": {"2017": 0, "2018": 10},
+          "TOS-1A": {"2013": 6, "2017": 36},
+          "TRG-300 Kaplan": {"2012": 0, "2014": 20, "2017": 36}
+        },
+        "corvettesAndPatrol": {
+          "Tufan Sınıfı OPV (Sa'ar 62 - Sahil Güvenlik)": {"2013": 0, "2015": 2, "2019": 6}
+        }
+      }
+    },
+    "jordan": {
+      "systems": {
+        "mainBattleTanks": {
+          "Al-Hussein (Challenger 1)": {"2010": 390, "2018": 300},
+          "Leclerc": {"2019": 0, "2020": 20, "2022": 80}
+        },
+        "armoredVehicles": {
+          "Marder 1A3 (ZMA)": {"2015": 0, "2016": 16, "2020": 75},
+          "B1 Centauro (105mm)": {"2013": 0, "2014": 24, "2016": 141}
+        },
+        "rocketArtillery": {
+          "M142 HIMARS": {"2010": 0, "2012": 12}
+        },
+        "fighterAircraft": {
+          "F-16V Block 70": {"2027": 0, "2028": 6, "2029": 12},
+          "F-16AM/BM Block 20 MLU": {"2010": 46}
         }
       }
     }

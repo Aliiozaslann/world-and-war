@@ -1,0 +1,93 @@
+/* Açılış ekranı: başlık çakar, Savaşçı üstüne iner (~0,9 sn), ~2,4 sn'de ekran kararıp ana sayfaya geçilir.
+   Yalnızca transform ve opacity canlandırılır; sahneyi intro.js'in eklediği .is-playing başlatır. */
+.wi {
+    --land: .92s;
+    --amber: #f59e0b;
+    --wr-sky: #38bdf8; /* .wr-stage kullanır */
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    background:
+        radial-gradient(60vmax 34vmax at 50% 56%, rgba(245, 158, 11, .16), transparent 70%),
+        linear-gradient(rgba(56, 189, 248, .05) 1px, transparent 1px) 0 0 / 100% 44px,
+        linear-gradient(90deg, rgba(56, 189, 248, .05) 1px, transparent 1px) 0 0 / 44px 100%,
+        #05070c;
+}
+.wi-scene { position: relative; margin-top: clamp(110px, 26vmin, 210px); }
+
+.wi-title {
+    position: relative;
+    padding: 0 .1em;
+    color: #f1f5f9;
+    font: 900 clamp(1.5rem, 7.6vw, 6.4rem)/1 Inter, "Segoe UI", system-ui, sans-serif;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 .03em 0 #94a3b8, 0 .06em 0 #475569, 0 .1em .5em rgba(245, 158, 11, .55);
+    opacity: 0;
+}
+
+/* Muhafız başlığın üst kenarında durur */
+.wi-drop { position: absolute; left: 0; right: 0; bottom: calc(100% - .5rem); z-index: 1; display: grid; justify-items: center; perspective: 700px; }
+/* will-change: ekran dışındayken de hazır çizilsin, düşüş ilk kareden görünsün */
+.wi-squash { transform: translate3d(0, -120vh, 0); transform-origin: 50% 100%; will-change: transform; }
+.wi .wr-stage { --s: clamp(130px, 30vmin, 230px); perspective: 900px; }
+.wi .wr-stage::before { display: none; }
+.wi .wr-guard { filter: drop-shadow(0 0 14px rgba(245, 158, 11, .55)); }
+
+.wi-impact { position: absolute; left: 50%; top: 0; width: 0; height: 0; perspective: 600px; }
+.wi-impact i, .wi-impact b { position: absolute; border-radius: 50%; opacity: 0; }
+.wi-impact i { inset: -150px; border: 3px solid var(--amber); box-shadow: 0 0 24px rgba(245, 158, 11, .6); }
+.wi-impact i:nth-child(2) { border-color: #38bdf8; box-shadow: 0 0 24px rgba(56, 189, 248, .6); }
+.wi-impact b { inset: -170px; background: radial-gradient(closest-side, rgba(255, 237, 190, .95), rgba(245, 158, 11, .5) 40%, transparent); }
+
+.wi-skip {
+    position: absolute;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    left: 50%;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid rgba(148, 163, 184, .35);
+    border-radius: 999px;
+    background: rgba(15, 23, 42, .7);
+    color: #cbd5e1;
+    font: 600 13px/1 Inter, "Segoe UI", system-ui, sans-serif;
+    transform: translateX(-50%);
+}
+.wi-skip:hover { border-color: var(--amber); color: #fff; }
+.wi-skip i { margin-left: 6px; color: var(--amber); }
+
+.wi.is-playing { animation: wi-out .5s 2.35s ease-in both; }
+.wi.is-playing .wi-title { animation: wi-slam .36s .1s cubic-bezier(.2, .9, .3, 1) both, wi-hit .5s var(--land) ease-out; }
+.wi.is-playing .wi-squash { animation: wi-drop .42s calc(var(--land) - .42s) cubic-bezier(.5, 0, .9, .45) both, wi-squash .5s var(--land) ease-out; }
+.wi.is-playing .wi-scene { animation: wi-shake .42s var(--land) linear; }
+.wi.is-playing .wi-impact i { animation: wi-wave 1s var(--land) cubic-bezier(.1, .7, .3, 1); }
+.wi.is-playing .wi-impact i:nth-child(2) { animation-delay: calc(var(--land) + .12s); }
+.wi.is-playing .wi-impact i:nth-child(3) { animation-delay: calc(var(--land) + .26s); }
+.wi.is-playing .wi-impact b { animation: wi-flash .45s var(--land) ease-out; }
+.wi.is-leaving { pointer-events: none; opacity: 0; transition: opacity .28s ease-out; }
+
+@keyframes wi-slam { from { opacity: 0; transform: scale(2.6); } 70% { opacity: 1; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes wi-hit { 18% { transform: translateY(.14em) scale(1.015, .95); } 48% { transform: translateY(-.04em); } }
+@keyframes wi-drop { from { transform: translate3d(0, -120vh, 0) rotateX(38deg) scale(1.35); } to { transform: none; } }
+@keyframes wi-squash { 16% { transform: scale(1.14, .82); } 42% { transform: scale(.96, 1.06); } 68% { transform: scale(1.02, .98); } }
+@keyframes wi-shake {
+    12% { transform: translate(-9px, 7px) rotate(-.5deg); } 28% { transform: translate(8px, -5px) rotate(.4deg); }
+    46% { transform: translate(-6px, 3px); } 64% { transform: translate(4px, -2px); } 82% { transform: translate(-2px, 1px); }
+}
+@keyframes wi-wave { from { opacity: 1; transform: rotateX(74deg) scale(.25); } to { opacity: 0; transform: rotateX(74deg) scale(3.4); } }
+@keyframes wi-flash { from { opacity: 1; transform: scale(.4, .2); } to { opacity: 0; transform: scale(1.8, .7); } }
+@keyframes wi-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .wi-title { opacity: 1; }
+    .wi-squash { transform: none; }
+    .wi *, .wi.is-playing * { animation: none !important; }
+    .wi.is-playing { animation: wi-out .3s 1.2s both; }
+}
+@media print { .wi { display: none; } }

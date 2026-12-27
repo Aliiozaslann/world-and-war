@@ -10,6 +10,7 @@
  */
 (function () {
     const GEOJSON_URL = 'https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson';
+    const { t } = window.WwI18n;
     let cachedGeoFeatures = null;
     let geoFetchPromise = null;
 
@@ -233,7 +234,7 @@
         if (frontObj && FRONT_DIRECTION_PRESETS[frontObj.id]) {
             const p = FRONT_DIRECTION_PRESETS[frontObj.id];
             const len = Math.hypot(p.vx, p.vy) || 1;
-            return { vx: p.vx / len, vy: p.vy / len, label: p.label };
+            return { vx: p.vx / len, vy: p.vy / len, label: t(p.label) };
         }
 
         const coordsMap = (typeof COUNTRY_COORDS !== 'undefined') ? COUNTRY_COORDS : {};
@@ -273,9 +274,9 @@
                     if (align > bestScore) { bestScore = align; best = cand; }
                 }
             }
-            if (best) return { vx: best.vx, vy: best.vy, label: best.name };
+            if (best) return { vx: best.vx, vy: best.vy, label: t(best.name) };
         }
-        return { vx: baseVx, vy: baseVy, label: `${(c1?.name || 'SALDIRAN').toUpperCase()} İSTİKAMETİ` };
+        return { vx: baseVx, vy: baseVy, label: t('{country} İSTİKAMETİ', { country: (c1?.name || t('SALDIRAN')).toUpperCase() }) };
     }
 
     function traceRingsPath(ctx, rings, project) {
@@ -419,7 +420,7 @@
             }
         }
 
-        const frontObj = evalResult.frontObj || { name: 'Harekat Sahası', isSea: false, terrain: 'plains' };
+        const frontObj = evalResult.frontObj || { name: t('Harekat Sahası'), isSea: false, terrain: 'plains' };
         const attackVec = computeAttackVector(c1, c2, frontObj, defBounds, allNearbyLandRings);
 
         const cosLat = Math.max(0.25, Math.cos(defBounds.cy * Math.PI / 180));
@@ -612,7 +613,7 @@
                         ctx.restore();
                         strokeFrontlineEdge(ctx, -attackVec.vx, -attackVec.vy, -(defSpan.minP - seaExpand), -defSpan.centerPerp, defSpan.halfPerp * 1.45, tick, '#38bdf8', 14);
                     }
-                    liveMetricTitle = `${c2.name.toUpperCase()} DENİZ HAKİMİYETİ`;
+                    liveMetricTitle = t('{country} DENİZ HAKİMİYETİ', { country: c2.name.toUpperCase() });
                     liveMetricPct = Math.round(targetCaptureRatio * 100 * counterP);
                     liveMetricColor = '#38bdf8';
                 } else {
@@ -660,7 +661,7 @@
                     strokeFrontlineEdge(ctx, attackVec.vx, attackVec.vy, activeFrontProj, defSpan.centerPerp, defSpan.halfPerp * 1.4, tick, '#fb7185', 11);
                     ctx.restore();
 
-                    liveMetricTitle = `${c1.name.toUpperCase()} KARA KONTROLÜ`;
+                    liveMetricTitle = t('{country} KARA KONTROLÜ', { country: c1.name.toUpperCase() });
                     liveMetricPct = Math.round(targetCaptureRatio * 100 * smoothP);
                     liveMetricColor = '#fb7185';
                 } else if (!frontObj.isSea) {
@@ -694,7 +695,7 @@
                         ctx.restore();
                     }
 
-                    liveMetricTitle = `${c2.name.toUpperCase()} KARŞI TAARRUZ KONTROLÜ`;
+                    liveMetricTitle = t('{country} KARŞI TAARRUZ KONTROLÜ', { country: c2.name.toUpperCase() });
                     liveMetricPct = Math.round(targetCaptureRatio * 100 * counterP);
                     liveMetricColor = '#38bdf8';
                 }
@@ -721,7 +722,7 @@
             ctx.fillText(c2.name.toUpperCase(), defCenterPt.x, defCenterPt.y);
             ctx.font = 'bold 10px ui-monospace, monospace';
             ctx.fillStyle = '#38bdf8';
-            ctx.fillText('SAVUNAN', defCenterPt.x, defCenterPt.y + 14);
+            ctx.fillText(t('SAVUNAN'), defCenterPt.x, defCenterPt.y + 14);
             ctx.restore();
 
             if (attVisibleOnScreen && attRings.length > 0) {
@@ -736,7 +737,7 @@
                 ctx.fillText(c1.name.toUpperCase(), attPt.x, attPt.y);
                 ctx.font = 'bold 10px ui-monospace, monospace';
                 ctx.fillStyle = '#fb7185';
-                ctx.fillText('SALDIRAN', attPt.x, attPt.y + 13);
+                ctx.fillText(t('SALDIRAN'), attPt.x, attPt.y + 13);
                 ctx.restore();
             }
 
@@ -855,17 +856,17 @@
 
             ctx.font = 'bold 10px ui-monospace, monospace';
             ctx.fillStyle = '#94a3b8';
-            ctx.fillText(frontObj.isSea ? '🌊 DENİZ & KIYI HARİTASI AKTİF' : '⛰️ GERÇEK SINIR HARİTASI AKTİF', hudX + 12, hudY + 20);
+            ctx.fillText(frontObj.isSea ? `🌊 ${t('DENİZ & KIYI HARİTASI AKTİF')}` : `⛰️ ${t('GERÇEK SINIR HARİTASI AKTİF')}`, hudX + 12, hudY + 20);
             ctx.font = '900 11px ui-monospace, monospace';
             ctx.fillStyle = liveMetricColor;
-            ctx.fillText(`${liveMetricTitle}: %${liveMetricPct}`, hudX + 12, hudY + 42);
+            ctx.fillText(`${liveMetricTitle}: ${window.WwI18n.percent(liveMetricPct)}`, hudX + 12, hudY + 42);
             ctx.fillStyle = '#0f172a';
             ctx.fillRect(hudX + 12, hudY + 52, hudW - 24, 8);
             ctx.fillStyle = liveMetricColor;
             ctx.fillRect(hudX + 12, hudY + 52, ((hudW - 24) * Math.min(100, liveMetricPct)) / 100, 8);
             ctx.font = '9px ui-monospace, monospace';
             ctx.fillStyle = '#64748b';
-            ctx.fillText('■ Tank  ◆ Gemi  ▸ Uçak  ● Obüs/SAM', hudX + 12, hudY + 74);
+            ctx.fillText(t('■ Tank  ◆ Gemi  ▸ Uçak  ● Obüs/SAM'), hudX + 12, hudY + 74);
             ctx.restore();
 
             battleAnimFrame = requestAnimationFrame(draw);

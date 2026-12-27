@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import repository.CountryRepository;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -35,30 +36,46 @@ public class CountryService {
         this.objectMapper = objectMapper;
     }
 
+    /**
+     * countries.json'ı veritabanına yansıtır: eksik ülkeleri ekler, daha önce bu dosyadan yüklenip elle
+     * değiştirilmemiş kayıtları yeni sürüme günceller. Yönetici panelinden düzenlenmiş ülkelere dokunmaz.
+     */
     @PostConstruct
     @Transactional
-    public void initDatabaseFromJsonIfEmpty() {
-        try (InputStream inputStream = getClass().getResourceAsStream("/data/countries.json")) {
-            if (inputStream == null) {
-                throw new IllegalStateException("/data/countries.json bulunamadı");
+    public void synchronizeSeed() {
+        List<Country> loaded = read("/data/countries.json", new TypeReference<>() {});
+        validateDataset(loaded);
+        Map<String, Set<String>> history = read("/data/countries_seed_history.json", new TypeReference<>() {});
+        List<Country> changed = new ArrayList<>();
+        List<String> edited = new ArrayList<>();
+        int added = 0;
+        for (Country seed : loaded) {
+            seed.setId(normalizeId(seed.getId()));
+            seed.setSeedFingerprint(SeedFingerprint.of(seed));
+            Country stored = countryRepository.findById(seed.getId()).orElse(null);
+            if (stored == null) {
+                added++;
+                changed.add(seed);
+            } else if (!seed.getSeedFingerprint().equals(stored.getSeedFingerprint())) {
+                String content = SeedFingerprint.of(stored);
+                boolean untouched = content.equals(stored.getSeedFingerprint())
+                        || content.equals(seed.getSeedFingerprint())
+                        || history.getOrDefault(seed.getId(), Set.of()).contains(content);
+                if (untouched) changed.add(seed);
+                else edited.add(seed.getId());
             }
-            List<Country> loaded = objectMapper.readValue(inputStream, new TypeReference<>() {});
-            validateDataset(loaded);
-            List<Country> missing = new ArrayList<>();
-            for (Country country : loaded) {
-                String id = normalizeId(country.getId());
-                if (!countryRepository.existsById(id)) {
-                    country.setId(id);
-                    normalizeAndValidate(country, false);
-                    missing.add(country);
-                }
-            }
-            if (!missing.isEmpty()) {
-                countryRepository.saveAll(missing);
-            }
-            log.info("Ülke veri seti doğrulandı: {} kayıt, {} yeni kayıt", loaded.size(), missing.size());
-        } catch (Exception ex) {
-            throw new IllegalStateException("Ülke başlangıç verileri yüklenemedi", ex);
+        }
+        countryRepository.saveAll(changed);
+        log.info("Ülke veri seti eşitlendi: {} kayıt, {} yeni, {} güncellendi", loaded.size(), added, changed.size() - added);
+        if (!edited.isEmpty()) log.warn("Elle düzenlenmiş ülkeler korundu, yeni veri uygulanmadı: {}", edited);
+    }
+
+    private <T> T read(String file, TypeReference<T> type) {
+        try (InputStream input = getClass().getResourceAsStream(file)) {
+            if (input == null) throw new IllegalStateException(file + " bulunamadı");
+            return objectMapper.readValue(input, type);
+        } catch (IOException ex) {
+            throw new IllegalStateException("Ülke başlangıç verileri yüklenemedi: " + file, ex);
         }
     }
 

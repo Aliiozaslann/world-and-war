@@ -22,15 +22,19 @@
     };
     const MAP_COLORS = { ACTIVE: '#f43f5e', ESCALATING: '#f59e0b', CEASEFIRE: '#10b981', FROZEN: '#0ea5e9', REGIONAL_TENSION: '#94a3b8' };
 
+    const { t } = window.WwI18n;
+    const locale = () => window.WwI18n.locale;
+    const translated = labels => Object.entries(labels).map(([value, label]) => [value, t(label)]);
+
     const $ = id => document.getElementById(id);
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-    const badge = (key, labels) => `<span class="inline-block whitespace-nowrap border rounded-full px-2.5 py-0.5 text-[10px] font-bold font-mono tracking-wider ${TONES[TONE_OF[key]] || TONES.slate}">${escapeHtml(labels[key] || key)}</span>`;
-    const formatDate = value => value ? new Date(value.length === 10 ? `${value}T00:00:00` : value).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+    const badge = (key, labels) => `<span class="inline-block whitespace-nowrap border rounded-full px-2.5 py-0.5 text-[10px] font-bold font-mono tracking-wider ${TONES[TONE_OF[key]] || TONES.slate}">${escapeHtml(t(labels[key] || key))}</span>`;
+    const formatDate = value => value ? new Date(value.length === 10 ? `${value}T00:00:00` : value).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
     const formatUsd = value => {
         if (value == null) return '—';
-        if (value >= 1e9) return `$${(value / 1e9).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} milyar`;
-        if (value >= 1e6) return `$${(value / 1e6).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} milyon`;
-        return `$${value.toLocaleString('tr-TR')}`;
+        if (value >= 1e9) return `$${(value / 1e9).toLocaleString(locale(), { maximumFractionDigits: 2 })} ${t('milyar')}`;
+        if (value >= 1e6) return `$${(value / 1e6).toLocaleString(locale(), { maximumFractionDigits: 1 })} ${t('milyon')}`;
+        return `$${value.toLocaleString(locale())}`;
     };
     const safeUrl = value => /^https?:\/\//i.test(value || '') ? value : '';
     const unique = values => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
@@ -39,8 +43,9 @@
     const fold = value => String(value ?? '').normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase().replaceAll('ı', 'i').trim();
 
     const regionNames = new Intl.DisplayNames(['tr'], { type: 'region' });
+    const englishRegionNames = new Intl.DisplayNames(['en'], { type: 'region' });
     function countryName(code) {
-        try { return regionNames.of(code.toUpperCase()); } catch (_) { return code.toUpperCase(); }
+        try { return (window.WwI18n.lang === 'en' ? englishRegionNames : regionNames).of(code.toUpperCase()); } catch (_) { return code.toUpperCase(); }
     }
     // Silah alımlarında ülke adı serbest metin; bayrak kodu tarayıcının Türkçe ülke adlarından bulunur
     const codeByName = (() => {
@@ -55,18 +60,18 @@
     })();
     const flag = code => /^[a-z]{2}$/i.test(code || '') ? `<img src="https://flagcdn.com/w40/${code.toLowerCase()}.png" alt="" loading="lazy" class="inline-block w-5 h-3.5 rounded object-cover shadow shrink-0">` : '';
 
-    const message = (icon, text, retryTab = '') => `<div class="col-span-full p-10 text-center text-sm text-slate-400"><i class="fa-solid ${icon} text-2xl text-amber-500/70 mb-3 block"></i>${escapeHtml(text)}${retryTab ? `<button type="button" data-retry="${retryTab}" class="block mx-auto mt-4 px-4 py-2 border border-slate-700 bg-slate-800/60 hover:bg-slate-800 rounded-xl text-xs font-bold">Tekrar dene</button>` : ''}</div>`;
+    const message = (icon, text, retryTab = '') => `<div class="col-span-full p-10 text-center text-sm text-slate-400"><i class="fa-solid ${icon} text-2xl text-amber-500/70 mb-3 block"></i>${escapeHtml(text)}${retryTab ? `<button type="button" data-retry="${retryTab}" class="block mx-auto mt-4 px-4 py-2 border border-slate-700 bg-slate-800/60 hover:bg-slate-800 rounded-xl text-xs font-bold">${t('Tekrar dene')}</button>` : ''}</div>`;
 
     function renderNews(items) {
         return items.map(item => {
             const url = safeUrl(item.sourceUrl);
             const detail = item.content && item.content !== item.summary
-                ? `<details class="mt-3 text-xs text-slate-400"><summary class="cursor-pointer text-amber-400 font-bold">Ayrıntı</summary><p class="mt-2 leading-relaxed whitespace-pre-line">${escapeHtml(item.content)}</p></details>` : '';
+                ? `<details class="mt-3 text-xs text-slate-400"><summary class="cursor-pointer text-amber-400 font-bold">${t('Ayrıntı')}</summary><p class="mt-2 leading-relaxed whitespace-pre-line">${escapeHtml(item.content)}</p></details>` : '';
             const source = url
-                ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-sky-200 truncate">${escapeHtml(item.sourceName || 'Kaynak')} <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>`
+                ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-sky-200 truncate">${escapeHtml(item.sourceName || t('Kaynak'))} <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>`
                 : `<span class="truncate">${escapeHtml(item.sourceName || '')}</span>`;
             return `<article class="bg-slate-900/70 border border-slate-800/80 rounded-2xl p-5 flex flex-col">
-                <div class="flex items-center justify-between gap-2 mb-3">${badge(item.severityLevel, LABELS.severity)}<span class="text-[10px] font-mono text-slate-500 uppercase">${escapeHtml(LABELS.category[item.category] || item.category)}</span></div>
+                <div class="flex items-center justify-between gap-2 mb-3">${badge(item.severityLevel, LABELS.severity)}<span class="text-[10px] font-mono text-slate-500 uppercase">${escapeHtml(t(LABELS.category[item.category] || item.category))}</span></div>
                 <h2 class="font-bold text-sm leading-snug text-slate-100">${escapeHtml(item.title)}</h2>
                 <p class="text-xs text-slate-400 leading-relaxed mt-2">${escapeHtml(item.summary)}</p>${detail}
                 <div class="mt-auto pt-4 flex items-center justify-between gap-3 text-[11px] text-slate-500">
@@ -85,22 +90,22 @@
         items.forEach(deal => { sellers[deal.sellerCountry] = (sellers[deal.sellerCountry] || 0) + 1; });
         const top = Object.entries(sellers).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'))[0];
         const card = (label, value, note, tone) => `<div class="bg-slate-900/70 border border-slate-800/80 rounded-2xl p-4"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">${label}</div><div class="text-lg sm:text-xl font-black mt-1.5 ${tone}">${escapeHtml(value)}</div><div class="text-[11px] text-slate-500 mt-1">${escapeHtml(note)}</div></div>`;
-        $('dealStats').innerHTML = card('Listelenen kayıt', items.length, undisclosed ? `${undisclosed} kaydın bedeli açıklanmadı` : 'Tüm bedeller mevcut', 'text-slate-100')
-            + card('İmzalanan / teslim', formatUsd(sum(signed)), `${signed.length} kayıt`, 'text-sky-300')
-            + card('Müzakerede', formatUsd(sum(of('IN_NEGOTIATION'))), `${of('IN_NEGOTIATION').length} kayıt`, 'text-amber-300')
-            + card('En çok kayıtlı satıcı', top ? top[0] : '—', top ? `${top[1]} kayıt` : '', 'text-rose-300');
+        $('dealStats').innerHTML = card(t('Listelenen kayıt'), items.length, undisclosed ? t('{count} kaydın bedeli açıklanmadı', { count: undisclosed }) : t('Tüm bedeller mevcut'), 'text-slate-100')
+            + card(t('İmzalanan / teslim'), formatUsd(sum(signed)), t('{count} kayıt', { count: signed.length }), 'text-sky-300')
+            + card(t('Müzakerede'), formatUsd(sum(of('IN_NEGOTIATION'))), t('{count} kayıt', { count: of('IN_NEGOTIATION').length }), 'text-amber-300')
+            + card(t('En çok kayıtlı satıcı'), top ? top[0] : '—', top ? t('{count} kayıt', { count: top[1] }) : '', 'text-rose-300');
     }
 
     function renderDeals(items) {
         const country = name => `<span class="flex items-center gap-2">${flag(codeByName[name])}<span>${escapeHtml(name)}</span></span>`;
         const head = ['Alan ülke', 'Satan ülke', 'Sistem', 'Adet', 'Tahmini bütçe', 'Durum', 'Tarih']
-            .map((title, i) => `<th scope="col" class="px-4 py-3 font-bold ${i === 3 || i === 4 ? 'text-right' : 'text-left'}">${title}</th>`).join('');
+            .map((title, i) => `<th scope="col" class="px-4 py-3 font-bold ${i === 3 || i === 4 ? 'text-right' : 'text-left'}">${t(title)}</th>`).join('');
         return `<table class="w-full min-w-[900px] text-xs"><thead class="text-[10px] font-mono uppercase tracking-wider text-slate-500 border-b border-slate-800"><tr>${head}</tr></thead><tbody>${items.map(deal => `
             <tr class="border-b border-slate-800/60 last:border-0 hover:bg-slate-800/30 align-top">
                 <td class="px-4 py-3 font-semibold">${country(deal.buyerCountry)}</td>
                 <td class="px-4 py-3">${country(deal.sellerCountry)}</td>
                 <td class="px-4 py-3 max-w-md"><div class="font-bold text-slate-100">${escapeHtml(deal.systemName)}</div><div class="text-[10px] font-mono text-amber-400/80 mt-0.5">${escapeHtml(deal.category)}</div>${deal.notes ? `<div class="text-[11px] text-slate-500 mt-1 leading-relaxed">${escapeHtml(deal.notes)}</div>` : ''}</td>
-                <td class="px-4 py-3 text-right font-mono">${deal.quantity == null ? '—' : deal.quantity.toLocaleString('tr-TR')}</td>
+                <td class="px-4 py-3 text-right font-mono">${deal.quantity == null ? '—' : deal.quantity.toLocaleString(locale())}</td>
                 <td class="px-4 py-3 text-right font-mono text-amber-300 whitespace-nowrap">${formatUsd(deal.estimatedValueUsd)}</td>
                 <td class="px-4 py-3">${badge(deal.status, LABELS.dealStatus)}</td>
                 <td class="px-4 py-3 whitespace-nowrap text-slate-400">${formatDate(deal.dealDate)}</td>
@@ -117,8 +122,8 @@
                 <p class="text-[11px] text-amber-300/90 mt-2"><i class="fa-solid fa-people-arrows mr-1.5"></i>${escapeHtml(zone.parties)}</p>
                 <p class="text-xs text-slate-300 leading-relaxed mt-3 whitespace-pre-line">${escapeHtml(zone.frontlineSummary)}</p>
                 ${zone.casualtyEstimateNote ? `<p class="text-[11px] text-slate-500 leading-relaxed mt-3">${escapeHtml(zone.casualtyEstimateNote)}</p>` : ''}
-                <div class="mt-auto pt-4 flex items-center justify-between gap-2 text-[11px] text-slate-500"><span>Güncelleme: ${formatDate(zone.lastUpdated)}</span>${hasCoordinates(zone) ? `<button type="button" data-focus-zone="${zone.id}" class="font-mono text-sky-300 hover:text-sky-200" aria-label="${escapeHtml(zone.name)} konumunu haritada göster"><i class="fa-solid fa-location-crosshairs mr-1"></i>${zone.latitude.toFixed(1)}, ${zone.longitude.toFixed(1)}</button>` : ''}</div>
-                <button type="button" data-ask-zone="${zone.id}" class="mt-3 w-full px-3 py-2 border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 rounded-xl text-[11px] font-bold transition" aria-label="${escapeHtml(zone.name)} için Savaşçı'ya sor"><i class="fa-solid fa-person-military-rifle mr-1.5" aria-hidden="true"></i>Savaşçı'ya Sor</button>
+                <div class="mt-auto pt-4 flex items-center justify-between gap-2 text-[11px] text-slate-500"><span>${t('Güncelleme')}: ${formatDate(zone.lastUpdated)}</span>${hasCoordinates(zone) ? `<button type="button" data-focus-zone="${zone.id}" class="font-mono text-sky-300 hover:text-sky-200" aria-label="${t('{name} konumunu haritada göster', { name: escapeHtml(zone.name) })}"><i class="fa-solid fa-location-crosshairs mr-1"></i>${zone.latitude.toFixed(1)}, ${zone.longitude.toFixed(1)}</button>` : ''}</div>
+                <button type="button" data-ask-zone="${zone.id}" class="mt-3 w-full px-3 py-2 border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 rounded-xl text-[11px] font-bold transition" aria-label="${t('{name} için Savaşçı\'ya sor', { name: escapeHtml(zone.name) })}"><i class="fa-solid fa-person-military-rifle mr-1.5" aria-hidden="true"></i>${t('Savaşçı\'ya Sor')}</button>
             </article>`).join('')}</div></div>`).join('');
     }
 
@@ -157,7 +162,7 @@
     async function drawMap(items) {
         let countries;
         try { countries = await loadMapAssets(); } catch (_) {
-            $('conflictMap').innerHTML = message('fa-map', 'Harita yüklenemedi. Bölge bilgileri aşağıdaki kartlarda.');
+            $('conflictMap').innerHTML = message('fa-map', t('Harita yüklenemedi. Bölge bilgileri aşağıdaki kartlarda.'));
             return;
         }
         const L = window.L;
@@ -172,7 +177,7 @@
         items.filter(hasCoordinates).forEach(zone => {
             const color = MAP_COLORS[zone.status];
             mapState.markers[zone.id] = L.circleMarker([zone.latitude, zone.longitude], { radius: 7, color, weight: 2, fillColor: color, fillOpacity: .35 })
-                .bindPopup(`<strong>${escapeHtml(zone.name)}</strong><br>${escapeHtml(LABELS.conflictStatus[zone.status])}<br>${escapeHtml(zone.parties)}`)
+                .bindPopup(`<strong>${escapeHtml(zone.name)}</strong><br>${escapeHtml(t(LABELS.conflictStatus[zone.status]))}<br>${escapeHtml(zone.parties)}`)
                 .on('click', () => selectZone(zone.id, { reveal: true }))
                 .addTo(mapState.layer);
         });
@@ -206,9 +211,9 @@
             search: item => [item.title, item.summary, item.content, item.sourceName, item.countryCode && countryName(item.countryCode)],
             filters: { category: item => item.category, country: item => item.countryCode, severity: item => item.severityLevel },
             options: items => ({
-                category: ['Tüm kategoriler', Object.entries(LABELS.category)],
-                country: ['Tüm ülkeler', unique(items.map(item => item.countryCode)).map(code => [code, countryName(code)]).sort((a, b) => a[1].localeCompare(b[1], 'tr'))],
-                severity: ['Tüm önem dereceleri', Object.entries(LABELS.severity)]
+                category: [t('Tüm kategoriler'), translated(LABELS.category)],
+                country: [t('Tüm ülkeler'), unique(items.map(item => item.countryCode)).map(code => [code, countryName(code)]).sort((a, b) => a[1].localeCompare(b[1], locale()))],
+                severity: [t('Tüm önem dereceleri'), translated(LABELS.severity)]
             })
         },
         deals: {
@@ -216,10 +221,10 @@
             search: deal => [deal.systemName, deal.category, deal.buyerCountry, deal.sellerCountry, deal.notes],
             filters: { buyer: deal => deal.buyerCountry, seller: deal => deal.sellerCountry, category: deal => deal.category, status: deal => deal.status },
             options: items => ({
-                buyer: ['Tüm alıcılar', same(items.map(deal => deal.buyerCountry))],
-                seller: ['Tüm satıcılar', same(items.map(deal => deal.sellerCountry))],
-                category: ['Tüm sistemler', same(items.map(deal => deal.category))],
-                status: ['Tüm durumlar', Object.entries(LABELS.dealStatus)]
+                buyer: [t('Tüm alıcılar'), same(items.map(deal => deal.buyerCountry))],
+                seller: [t('Tüm satıcılar'), same(items.map(deal => deal.sellerCountry))],
+                category: [t('Tüm sistemler'), same(items.map(deal => deal.category))],
+                status: [t('Tüm durumlar'), translated(LABELS.dealStatus)]
             })
         },
         conflicts: {
@@ -229,8 +234,8 @@
             // Kartlar bölgeye göre gruplandığından aynı bölge ardışık sayfalarda kalmalı; bölge içinde en güncel önce gelir
             sort: (a, b) => a.region.localeCompare(b.region, 'tr'),
             options: items => ({
-                region: ['Tüm bölgeler', same(items.map(zone => zone.region))],
-                status: ['Tüm durumlar', Object.entries(LABELS.conflictStatus)]
+                region: [t('Tüm bölgeler'), same(items.map(zone => zone.region))],
+                status: [t('Tüm durumlar'), translated(LABELS.conflictStatus)]
             })
         }
     };
@@ -242,10 +247,10 @@
         const size = TABS[key].size;
         const button = (target, label, attributes = '') => `<button type="button" class="nc-page" data-page="${target}" data-page-tab="${key}" ${attributes}>${label}</button>`;
         const shown = [...new Set([1, page - 1, page, page + 1, pages])].filter(number => number >= 1 && number <= pages);
-        const numbers = shown.map((number, i) => `${i && number - shown[i - 1] > 1 ? '<span class="text-slate-600 px-1">…</span>' : ''}${button(number, number, `aria-label="Sayfa ${number}"${number === page ? ' aria-current="page"' : ''}`)}`).join('');
+        const numbers = shown.map((number, i) => `${i && number - shown[i - 1] > 1 ? '<span class="text-slate-600 px-1">…</span>' : ''}${button(number, number, `aria-label="${t('Sayfa {page}', { page: number })}"${number === page ? ' aria-current="page"' : ''}`)}`).join('');
         return `<div class="flex flex-wrap items-center justify-between gap-3">
-            <span class="text-[11px] font-mono text-slate-500">${(page - 1) * size + 1}–${Math.min(page * size, total)} / ${total} kayıt</span>
-            ${pages > 1 ? `<div class="flex flex-wrap items-center gap-1.5">${button(page - 1, '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>', `aria-label="Önceki sayfa"${page === 1 ? ' disabled' : ''}`)}${numbers}${button(page + 1, '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>', `aria-label="Sonraki sayfa"${page === pages ? ' disabled' : ''}`)}</div>` : ''}
+            <span class="text-[11px] font-mono text-slate-500">${(page - 1) * size + 1}–${Math.min(page * size, total)} / ${t('{count} kayıt', { count: total })}</span>
+            ${pages > 1 ? `<div class="flex flex-wrap items-center gap-1.5">${button(page - 1, '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>', `aria-label="${t('Önceki sayfa')}"${page === 1 ? ' disabled' : ''}`)}${numbers}${button(page + 1, '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>', `aria-label="${t('Sonraki sayfa')}"${page === pages ? ' disabled' : ''}`)}</div>` : ''}
         </div>`;
     }
 
@@ -255,11 +260,24 @@
         const pages = Math.max(1, Math.ceil(data.filtered.length / tab.size));
         data.page = Math.min(Math.max(1, page), pages);
         const items = data.filtered.slice((data.page - 1) * tab.size, data.page * tab.size);
-        $(tab.list).innerHTML = items.length ? tab.render(items) : message('fa-magnifying-glass', tab.empty);
+        $(tab.list).innerHTML = items.length ? tab.render(items) : message('fa-magnifying-glass', t(tab.empty));
         $(tab.pager).innerHTML = pagerHtml(key, data.page, pages, data.filtered.length);
     }
 
-    function applyFilters(key) {
+    /** Filtre seçenekleri ve arama dizini görünen dile bağlıdır; seçili değerler korunur. */
+    function prepare(key) {
+        const tab = TABS[key];
+        const data = state[key];
+        data.index = new Map(data.items.map(item => [item, tab.search(item).map(fold).join('\n')]));
+        Object.entries(tab.options(data.items)).forEach(([name, [all, entries]]) => {
+            const select = formOf(key).elements[name];
+            const chosen = select.value;
+            select.innerHTML = `<option value="">${all}</option>${entries.map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join('')}`;
+            select.value = chosen;
+        });
+    }
+
+    function applyFilters(key, page = 1) {
         const tab = TABS[key];
         const data = state[key];
         if (!data.items) return;
@@ -267,7 +285,7 @@
         const query = fold(values.q);
         data.filtered = data.items.filter(item => (!query || data.index.get(item).includes(query))
             && Object.entries(tab.filters).every(([name, read]) => !values[name] || read(item) === values[name]));
-        renderPage(key, 1);
+        renderPage(key, page);
         tab.after?.(data.filtered);
     }
 
@@ -276,27 +294,30 @@
         const data = state[key];
         if (data.loading) return;
         data.loading = true;
-        $(tab.list).innerHTML = message('fa-satellite-dish', 'Veriler yükleniyor...');
+        $(tab.list).innerHTML = message('fa-satellite-dish', t('Veriler yükleniyor...'));
         $(tab.pager).innerHTML = '';
         try {
             const items = await window.WwApi.request(tab.url);
             if (tab.sort) items.sort(tab.sort);
-            data.index = new Map(items.map(item => [item, tab.search(item).map(fold).join('\n')]));
-            Object.entries(tab.options(items)).forEach(([name, [all, entries]]) => {
-                formOf(key).elements[name].innerHTML = `<option value="">${all}</option>${entries.map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join('')}`;
-            });
             data.items = items;
+            prepare(key);
             applyFilters(key);
         } catch (error) {
-            $(tab.list).innerHTML = message('fa-triangle-exclamation', `Veriler alınamadı. ${error.message}`, key);
+            $(tab.list).innerHTML = message('fa-triangle-exclamation', `${t('Veriler alınamadı.')} ${error.message}`, key);
         } finally {
             data.loading = false;
         }
     }
 
     // --- Savaşçı'ya Sor ---
-    const warrior = { zone: null, request: null, copyText: '' };
+    const warrior = { zone: null, request: null, result: null, render: null };
     const ENGINES = { OPENAI: 'OpenAI', GEMINI: 'Gemini', BUILT_IN: 'Yerleşik analiz motoru' };
+
+    /** Çizim işlevi saklanır; dil değişince aynı içerik yeni dilde yeniden çizilir. */
+    function showWarrior(render) {
+        warrior.render = render;
+        $('warriorResult').innerHTML = render();
+    }
 
     /** Kartı, haritayı ve paneldeki seçiciyi aynı çatışmaya getirir. */
     function selectZone(id, { reveal = false } = {}) {
@@ -314,7 +335,7 @@
         if (changed) {
             warrior.request?.abort();
             $('warriorAsk').disabled = false;
-            $('warriorResult').innerHTML = `<p class="text-xs text-slate-400"><i class="fa-solid fa-crosshairs text-amber-400 mr-1.5" aria-hidden="true"></i>Hedef: <strong class="text-slate-100">${escapeHtml(zone.name)}</strong>. Analiz için “Savaşçı'ya Sor” düğmesine bas.</p>`;
+            showWarrior(() => `<p class="text-xs text-slate-400"><i class="fa-solid fa-crosshairs text-amber-400 mr-1.5" aria-hidden="true"></i>${t('Hedef: {name}. Analiz için “Savaşçı\'ya Sor” düğmesine bas.', { name: `<strong class="text-slate-100">${escapeHtml(zone.name)}</strong>` })}</p>`);
         }
     }
 
@@ -326,59 +347,61 @@
                 <h3 class="text-sm font-bold text-sky-200"><i class="fa-solid fa-comment-dots mr-2" aria-hidden="true"></i>${escapeHtml(result.question)}</h3>
                 <p class="text-sm text-slate-200 leading-relaxed mt-3 whitespace-pre-line break-words">${escapeHtml(result.answer)}</p></article>` : '';
         const sections = result.sections.map((section, i) => `<article class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 sm:p-5">
-                <h3 class="text-sm font-bold text-amber-300"><i class="fa-solid ${icons[i]} mr-2" aria-hidden="true"></i>${i + 1}. ${escapeHtml(section.title)}</h3>
+                <h3 class="text-sm font-bold text-amber-300"><i class="fa-solid ${icons[i]} mr-2" aria-hidden="true"></i>${i + 1}. ${escapeHtml(t(section.title))}</h3>
                 <p class="text-sm text-slate-300 leading-relaxed mt-3 whitespace-pre-line break-words">${escapeHtml(section.body)}</p></article>`).join('');
-        const news = result.relatedNews.length ? `<div class="mt-4"><h3 class="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-2">Yararlanılan haberler</h3><ul class="space-y-1.5 text-xs text-slate-400">${result.relatedNews.map(item => {
+        const news = result.relatedNews.length ? `<div class="mt-4"><h3 class="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-2">${t('Yararlanılan haberler')}</h3><ul class="space-y-1.5 text-xs text-slate-400">${result.relatedNews.map(item => {
             const url = safeUrl(item.sourceUrl);
-            const text = `${escapeHtml(item.title)} <span class="text-slate-500">(${escapeHtml(item.sourceName || 'Kaynak belirtilmemiş')}, ${formatDate(item.publishedAt)})</span>`;
+            const text = `${escapeHtml(item.title)} <span class="text-slate-500">(${escapeHtml(item.sourceName || t('Kaynak belirtilmemiş'))}, ${formatDate(item.publishedAt)})</span>`;
             return `<li>${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="hover:text-sky-200">${text}</a>` : text}</li>`;
         }).join('')}</ul></div>` : '';
         return `<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div class="flex flex-wrap items-center gap-2 min-w-0"><strong class="text-sm">${escapeHtml(result.conflictName)}</strong>${badge(result.status, LABELS.conflictStatus)}<span class="text-[10px] font-mono text-slate-500">${ENGINES[result.engine] || ''}</span></div>
-                <button type="button" data-copy-analysis class="px-3 py-2 border border-slate-700 bg-slate-800/60 hover:bg-slate-800 rounded-xl text-[11px] font-bold"><i class="fa-solid fa-copy mr-1.5" aria-hidden="true"></i><span>Analizi kopyala</span></button>
+                <div class="flex flex-wrap items-center gap-2 min-w-0"><strong class="text-sm">${escapeHtml(result.conflictName)}</strong>${badge(result.status, LABELS.conflictStatus)}<span class="text-[10px] font-mono text-slate-500">${t(ENGINES[result.engine] || '')}</span></div>
+                <button type="button" data-copy-analysis class="px-3 py-2 border border-slate-700 bg-slate-800/60 hover:bg-slate-800 rounded-xl text-[11px] font-bold"><i class="fa-solid fa-copy mr-1.5" aria-hidden="true"></i><span>${t('Analizi kopyala')}</span></button>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">${answer}${sections}</div>${news}`;
     }
 
     const analysisText = result => [
-        `SAVAŞÇI ANALİZİ: ${result.conflictName}`,
-        ...(result.answer ? [`Soru: ${result.question}\n${result.answer}`] : []),
-        ...result.sections.map((section, i) => `${i + 1}. ${section.title}\n${section.body}`),
-        ...(result.relatedNews.length ? [`Yararlanılan haberler:\n${result.relatedNews.map(item => `- ${item.title}${item.sourceUrl ? ` (${item.sourceUrl})` : ''}`).join('\n')}`] : [])
+        `${t('SAVAŞÇI ANALİZİ')}: ${result.conflictName}`,
+        ...(result.answer ? [`${t('Soru')}: ${result.question}\n${result.answer}`] : []),
+        ...result.sections.map((section, i) => `${i + 1}. ${t(section.title)}\n${section.body}`),
+        ...(result.relatedNews.length ? [`${t('Yararlanılan haberler')}:\n${result.relatedNews.map(item => `- ${item.title}${item.sourceUrl ? ` (${item.sourceUrl})` : ''}`).join('\n')}`] : [])
     ].join('\n\n');
 
     async function askWarrior() {
         if (!warrior.zone) {
-            $('warriorResult').innerHTML = warriorNotice('fa-circle-exclamation', 'Önce analiz edilecek çatışmayı seç.');
+            showWarrior(() => warriorNotice('fa-circle-exclamation', t('Önce analiz edilecek çatışmayı seç.')));
             $('zoneSearch').focus();
             return;
         }
         warrior.request?.abort();
         const controller = warrior.request = new AbortController();
         $('warriorAsk').disabled = true;
-        $('warriorResult').innerHTML = `<div role="status" class="flex items-center gap-3 border border-slate-800 bg-slate-950/60 rounded-2xl px-4 py-4 text-xs text-slate-300"><i class="fa-solid fa-person-military-rifle text-amber-400 text-lg" aria-hidden="true"></i><span>Savaşçı, ${escapeHtml(warrior.zone.name)} verilerini inceliyor</span><span class="flex gap-1" aria-hidden="true"><span class="warrior-dot"></span><span class="warrior-dot"></span><span class="warrior-dot"></span></span></div>`;
+        const { name } = warrior.zone;
+        showWarrior(() => `<div role="status" class="flex items-center gap-3 border border-slate-800 bg-slate-950/60 rounded-2xl px-4 py-4 text-xs text-slate-300"><i class="fa-solid fa-person-military-rifle text-amber-400 text-lg" aria-hidden="true"></i><span>${t('Savaşçı, {name} verilerini inceliyor', { name: escapeHtml(name) })}</span><span class="flex gap-1" aria-hidden="true"><span class="warrior-dot"></span><span class="warrior-dot"></span><span class="warrior-dot"></span></span></div>`);
         try {
             const result = await window.WwApi.request('/api/ai/ask-warrior', {
                 method: 'POST', headers: { 'Content-Type': 'application/json' }, timeout: 60000, signal: controller.signal,
                 body: JSON.stringify({ conflictId: warrior.zone.id, userQuestion: $('warriorQuestion').value.trim() || null })
             });
             if (controller !== warrior.request || controller.signal.aborted) return;
-            warrior.copyText = analysisText(result);
-            $('warriorResult').innerHTML = warriorHtml(result);
+            warrior.result = result;
+            showWarrior(() => warriorHtml(result));
         } catch (error) {
             if (controller !== warrior.request || controller.signal.aborted) return;
-            $('warriorResult').innerHTML = warriorNotice('fa-triangle-exclamation', `Analiz alınamadı. ${error.message}`);
+            showWarrior(() => warriorNotice('fa-triangle-exclamation', `${t('Analiz alınamadı.')} ${error.message}`));
         }
         $('warriorAsk').disabled = false;
     }
 
     async function copyAnalysis(button) {
+        const text = analysisText(warrior.result);
         let copied = true;
         try {
-            await navigator.clipboard.writeText(warrior.copyText);
+            await navigator.clipboard.writeText(text);
         } catch (_) {
             // HTTP üzerinden açılan sayfada Clipboard API bulunmaz
-            const area = Object.assign(document.createElement('textarea'), { value: warrior.copyText });
+            const area = Object.assign(document.createElement('textarea'), { value: text });
             area.style.cssText = 'position:fixed;opacity:0';
             document.body.append(area);
             area.select();
@@ -386,8 +409,8 @@
             area.remove();
         }
         const label = button.querySelector('span');
-        label.textContent = copied ? 'Kopyalandı' : 'Kopyalanamadı';
-        setTimeout(() => { label.textContent = 'Analizi kopyala'; }, 2000);
+        label.textContent = copied ? t('Kopyalandı') : t('Kopyalanamadı');
+        setTimeout(() => { label.textContent = t('Analizi kopyala'); }, 2000);
     }
 
     // Aranabilir çatışma seçici
@@ -408,8 +431,8 @@
             .filter(zone => !needle || fold(`${zone.name} ${zone.parties} ${zone.region}`).includes(needle))
             .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'tr'));
         picker.active = -1;
-        $('zoneOptions').innerHTML = picker.matches.map((zone, i) => `<div role="option" id="zone-option-${i}" data-zone-option="${zone.id}" aria-selected="false" class="px-3 py-2.5 cursor-pointer border-b border-slate-800/60 last:border-0"><span class="font-bold">${escapeHtml(zone.name)}</span><span class="block text-[10px] text-slate-500 mt-0.5">${escapeHtml(zone.region)} · ${escapeHtml(LABELS.conflictStatus[zone.status])}</span></div>`).join('')
-            || '<div class="px-3 py-3 text-slate-500">Eşleşen çatışma yok.</div>';
+        $('zoneOptions').innerHTML = picker.matches.map((zone, i) => `<div role="option" id="zone-option-${i}" data-zone-option="${zone.id}" aria-selected="false" class="px-3 py-2.5 cursor-pointer border-b border-slate-800/60 last:border-0"><span class="font-bold">${escapeHtml(zone.name)}</span><span class="block text-[10px] text-slate-500 mt-0.5">${escapeHtml(zone.region)} · ${escapeHtml(t(LABELS.conflictStatus[zone.status]))}</span></div>`).join('')
+            || `<div class="px-3 py-3 text-slate-500">${t('Eşleşen çatışma yok.')}</div>`;
         $('zoneOptions').hidden = false;
         $('zoneSearch').setAttribute('aria-expanded', 'true');
     }
@@ -492,6 +515,14 @@
     document.querySelectorAll('[data-filters]').forEach(form => {
         form.addEventListener('submit', event => event.preventDefault());
         form.addEventListener('input', () => applyFilters(form.dataset.filters));
+    });
+    window.addEventListener('ww:langchange', () => {
+        Object.keys(TABS).filter(key => state[key].items).forEach(key => {
+            prepare(key);
+            applyFilters(key, state[key].page);
+        });
+        if (warrior.render) $('warriorResult').innerHTML = warrior.render();
+        closePicker();
     });
     window.addEventListener('hashchange', () => openTab(tabFromHash()));
     openTab(tabFromHash());

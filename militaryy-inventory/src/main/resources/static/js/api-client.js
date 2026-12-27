@@ -1,10 +1,12 @@
 (() => {
     const root = typeof window !== 'undefined' ? window : globalThis;
     const DEFAULT_TIMEOUT_MS = 10000;
+    // Yönetici sayfası dil sistemini yüklemez; iletiler orada Türkçe kalır
+    const t = (text, params = {}) => root.WwI18n ? root.WwI18n.t(text, params) : text.replace(/\{(\w+)\}/g, (_, name) => params[name]);
 
     class ApiError extends Error {
         constructor(message, details = {}) {
-            super(message || 'İstek başarısız oldu.');
+            super(message || t('İstek başarısız oldu.'));
             this.name = 'ApiError';
             Object.assign(this, details);
         }
@@ -118,7 +120,7 @@
         } catch (error) {
             if (error instanceof ApiError) throw error;
             if (timedOut || (error && error.name === 'AbortError' && !externalSignal?.aborted)) {
-                throw new ApiError(`İstek zaman aşımına uğradı (${timeoutMs} ms).`, {
+                throw new ApiError(t('İstek zaman aşımına uğradı ({ms} ms).', { ms: timeoutMs }), {
                     code: 'TIMEOUT',
                     isTimeout: true,
                     timeout: timeoutMs,
@@ -127,7 +129,7 @@
                 });
             }
             if (error && error.name === 'AbortError') {
-                throw new ApiError('İstek iptal edildi.', {
+                throw new ApiError(t('İstek iptal edildi.'), {
                     code: 'ABORTED',
                     isAborted: true,
                     status: 0,
@@ -135,7 +137,7 @@
                 });
             }
             if (error instanceof TypeError) {
-                throw new ApiError('Ağa bağlanılamadı.', { code: 'NETWORK_ERROR', status: 0, cause: error });
+                throw new ApiError(t('Ağa bağlanılamadı.'), { code: 'NETWORK_ERROR', status: 0, cause: error });
             }
             throw error;
         } finally {
