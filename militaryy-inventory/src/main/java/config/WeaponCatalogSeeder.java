@@ -8,6 +8,8 @@ import model.Country;
 import model.LandForces;
 import model.NavalForces;
 import model.WeaponSpec;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
@@ -23,6 +25,7 @@ import java.util.Set;
 @Component
 public class WeaponCatalogSeeder implements CommandLineRunner {
 
+    private static final Logger log = LoggerFactory.getLogger(WeaponCatalogSeeder.class);
     private final WeaponSpecRepository weaponSpecRepository;
     private final CountryRepository countryRepository;
     private final ObjectMapper objectMapper;
@@ -102,10 +105,9 @@ public class WeaponCatalogSeeder implements CommandLineRunner {
                 }
             }
 
-            System.out.println("3D Silah Kataloğu Hazır: Toplam " + weaponSpecRepository.count()
-                    + " platform (" + added + " yeni kayıt eklendi).");
+            log.info("3D silah kataloğu hazır: toplam {} platform, {} yeni kayıt", weaponSpecRepository.count(), added);
         } catch (Exception e) {
-            System.err.println("Silah kataloğu senkronizasyon hatası: " + e.getMessage());
+            throw new IllegalStateException("Silah kataloğu senkronizasyonu başarısız", e);
         }
     }
 

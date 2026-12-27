@@ -8,6 +8,8 @@ import org.springframework.context.annotation.Primary;
 
 import javax.sql.DataSource;
 import java.net.URI;
+import java.sql.Connection;
+import java.sql.DriverManager;
 
 @Configuration
 public class DatabaseConfig {
@@ -31,12 +33,12 @@ public class DatabaseConfig {
             String pass = System.getenv("SPRING_DATASOURCE_PASSWORD");
             return DataSourceBuilder.create()
                     .url(springUrl.trim())
-                    .username(user != null ? user.trim() : defaultUsername)
-                    .password(pass != null ? pass.trim() : defaultPassword)
+                    .username(user != null && !user.isBlank() ? user.trim() : defaultUsername)
+                    .password(pass != null && !pass.isBlank() ? pass.trim() : defaultPassword)
                     .build();
         }
 
-        // 2. Render PostgreSQL eklentisinin verdiği DATABASE_URL (postgres://...) varsa JDBC'ye çevir
+        // 2. Render PostgreSQL eklentisinin verdiği DATABASE_URL varsa JDBC'ye çevir
         String databaseUrl = System.getenv("DATABASE_URL");
         if (databaseUrl != null && !databaseUrl.isBlank()) {
             try {
@@ -66,23 +68,41 @@ public class DatabaseConfig {
             }
         }
 
-        // 3. Render sunucusunda harici DB tanımlı değilse çökmemek için H2 (PostgreSQL modu) kullan
-        if ("true".equalsIgnoreCase(System.getenv("RENDER"))) {
-            System.out.println("Render ortami algilandi: Harici DB tanimli degil, H2 (PostgreSQL modu) baslatiliyor.");
+        // Komut satırı/profil ile açıkça H2 seçilmişse PostgreSQL sürücüsüyle H2 URL'sini
+        // çalıştırmaya kalkma. Bu özellikle yerel smoke test ve IntelliJ profillerinde önemlidir.
+        if (defaultUrl != null && defaultUrl.trim().toLowerCase().startsWith("jdbc:h2:")) {
             return DataSourceBuilder.create()
                     .driverClassName("org.h2.Driver")
-                    .url("jdbc:h2:mem:worldandwar;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE")
-                    .username("sa")
-                    .password("")
+                    .url(defaultUrl.trim())
+                    .username(defaultUsername)
+                    .password(defaultPassword)
                     .build();
         }
 
-        // 4. Yerel bilgisayar (IntelliJ) -> Yerel PostgreSQL
+        // 3. Yerel PostgreSQL erişilebilir mi test et (2 saniye zaman aşımı)
+        if (!"true".equalsIgnoreCase(System.getenv("RENDER"))) {
+            try {
+                DriverManager.setLoginTimeout(2);
+                try (Connection ignored = DriverManager.getConnection(defaultUrl, defaultUsername, defaultPassword)) {
+                    System.out.println("Yerel PostgreSQL baglantisi basarili.");
+                    return DataSourceBuilder.create()
+                            .driverClassName("org.postgresql.Driver")
+                            .url(defaultUrl)
+                            .username(defaultUsername)
+                            .password(defaultPassword)
+                            .build();
+                }
+            } catch (Exception e) {
+                System.out.println("Yerel PostgreSQL erisilemedi (" + e.getMessage() + "). Otomatik olarak H2 veritabanina geciliyor...");
+            }
+        }
+
+        // 4. Render veya yerel PostgreSQL kapalıyken: H2 (PostgreSQL modu) ile sorunsuz başlat
         return DataSourceBuilder.create()
-                .driverClassName("org.postgresql.Driver")
-                .url(defaultUrl)
-                .username(defaultUsername)
-                .password(defaultPassword)
+                .driverClassName("org.h2.Driver")
+                .url("jdbc:h2:mem:worldandwar;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE")
+                .username("sa")
+                .password("")
                 .build();
     }
 }

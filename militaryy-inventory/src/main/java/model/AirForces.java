@@ -5,7 +5,7 @@ import java.util.Map;
 public class AirForces {
     private Map<String, Integer> fighterAircraft;      // Av / Muharebe Uçakları
     private Map<String, Integer> attackHelicopters;    // Taarruz Helikopterleri
-    private Map<String, Integer> ucavAndDrones;        // SİHA ve İHA'lar
+    private Map<String, Integer> ucavAndDrones;        // SİHA'lar
     private Map<String, Integer> transportAndTanker;   // Nakliye ve Tanker Uçakları
 
     public Map<String, Integer> getFighterAircraft() { return fighterAircraft; }

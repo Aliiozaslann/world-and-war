@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haber & Çatışma Merkezi - World and War</title>
+    <meta name="description" content="Küresel savunma haberleri, dünyadaki silah alımları ve aktif savaşların son durumu.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://worldandwar.com.tr/news.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22><circle cx=%22256%22 cy=%22256%22 r=%22200%22 fill=%22none%22 stroke=%22%23f59e0b%22 stroke-width=%2250%22/><circle cx=%22256%22 cy=%22256%22 r=%2260%22 fill=%22%23f59e0b%22/></svg>">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/css/warrior-widget.css">
+    <style>
+        body { background: #05080f; }
+        [hidden] { display: none !important; }
+        .nc-tab.active { background: rgba(245, 158, 11, .15); color: #fbbf24; border-color: rgba(245, 158, 11, .5); }
+        .nc-field { background: rgba(2, 6, 23, .7); border: 1px solid #1e293b; border-radius: .75rem; padding: .5rem .75rem; font-size: .8rem; color: #f1f5f9; min-width: 0; color-scheme: dark; }
+        .nc-field:focus { outline: none; border-color: rgba(245, 158, 11, .8); box-shadow: 0 0 0 1px rgba(245, 158, 11, .8); }
+        button:focus-visible, a:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+        #conflictMap { height: 420px; background: #020617; isolation: isolate; }
+        #conflictMap .leaflet-popup-content-wrapper, #conflictMap .leaflet-popup-tip { background: #0f172a; color: #e2e8f0; border: 1px solid #334155; }
+        #conflictMap a.leaflet-popup-close-button { color: #94a3b8; }
+        #conflictMap .leaflet-bar a { background: #0f172a; color: #e2e8f0; border-color: #334155; }
+        #conflictMap .leaflet-control-attribution { background: rgba(2, 6, 23, .7); color: #64748b; }
+        #conflictMap .leaflet-control-attribution a { color: #94a3b8; }
+        .conflict-card { cursor: pointer; }
+        .conflict-card.focused { border-color: rgba(245, 158, 11, .7); box-shadow: 0 0 0 1px rgba(245, 158, 11, .35); }
+        .nc-page { min-width: 2.25rem; padding: .45rem .7rem; border: 1px solid #1e293b; border-radius: .75rem; background: rgba(15, 23, 42, .7); color: #cbd5e1; font: 700 .75rem ui-monospace, monospace; }
+        .nc-page:hover:not(:disabled) { border-color: #475569; }
+        .nc-page:disabled { opacity: .35; cursor: default; }
+        .nc-page[aria-current] { background: rgba(245, 158, 11, .15); color: #fbbf24; border-color: rgba(245, 158, 11, .5); }
+        #zoneOptions [aria-selected="true"], #zoneOptions [role="option"]:hover { background: rgba(245, 158, 11, .15); color: #fcd34d; }
+        .warrior-dot { width: .45rem; height: .45rem; border-radius: 9999px; background: #fbbf24; animation: warrior-dot 1.2s infinite ease-in-out; }
+        .warrior-dot:nth-child(2) { animation-delay: .15s; }
+        .warrior-dot:nth-child(3) { animation-delay: .3s; }
+        @keyframes warrior-dot { 0%, 70%, 100% { opacity: .25; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-4px); } }
+        @media (prefers-reduced-motion: reduce) { .warrior-dot { animation: none; } }
+        @media (max-width: 640px) { #conflictMap { height: 280px; } }
+    </style>
+    <link rel="stylesheet" href="/css/command-theme.css">
+</head>
+<body class="text-slate-100 min-h-screen bg-slate-950 flex flex-col antialiased selection:bg-amber-500 selection:text-black">
+
+<header class="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur sticky top-0 z-40 px-4 sm:px-6">
+    <div class="w-full h-16 flex items-center justify-between gap-3">
+        <a href="/" class="flex items-center space-x-2.5 min-w-0">
+            <i class="fa-solid fa-earth-americas text-amber-500 text-xl sm:text-2xl drop-shadow-[0_0_10px_rgba(245,158,11,0.5)]"></i>
+            <span class="text-base sm:text-xl font-bold tracking-widest uppercase text-slate-100 truncate">World and War</span>
+        </a>
+        <a href="/" class="px-3 sm:px-4 py-2 bg-slate-800/60 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition flex items-center space-x-1.5 shrink-0">
+            <i class="fa-solid fa-arrow-left text-amber-400"></i>
+            <span>Ana Ekran</span>
+        </a>
+    </div>
+</header>
+
+<main class="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-5 sm:py-6">
+    <div class="mb-5">
+        <div class="text-[10px] uppercase tracking-widest text-amber-400 font-mono">Küresel istihbarat akışı</div>
+        <h1 class="text-xl sm:text-2xl font-black mt-1">Haber & Çatışma Merkezi</h1>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Haber merkezi bölümleri">
+        <button type="button" role="tab" id="tab-news" aria-controls="panel-news" data-tab="news" class="nc-tab px-4 py-2.5 border border-slate-800 bg-slate-900/70 text-slate-400 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-bolt mr-1.5"></i>Son Dakika & Savunma Haberleri</button>
+        <button type="button" role="tab" id="tab-deals" aria-controls="panel-deals" data-tab="deals" class="nc-tab px-4 py-2.5 border border-slate-800 bg-slate-900/70 text-slate-400 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-file-signature mr-1.5"></i>Dünyadaki Silah Alımları</button>
+        <button type="button" role="tab" id="tab-conflicts" aria-controls="panel-conflicts" data-tab="conflicts" class="nc-tab px-4 py-2.5 border border-slate-800 bg-slate-900/70 text-slate-400 rounded-xl text-xs font-bold transition"><i class="fa-solid fa-crosshairs mr-1.5"></i>Aktif Savaşların Son Durumu</button>
+    </div>
+
+    <section id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
+        <form data-filters="news" class="flex flex-wrap gap-2 mb-4">
+            <input name="q" type="search" class="nc-field flex-1 basis-full sm:basis-56" placeholder="Haberlerde ara..." aria-label="Haberlerde ara">
+            <select name="category" class="nc-field flex-1 basis-32 sm:flex-none sm:basis-auto" aria-label="Kategori"></select>
+            <select name="country" class="nc-field flex-1 basis-32 sm:flex-none sm:basis-auto" aria-label="Ülke"></select>
+            <select name="severity" class="nc-field flex-1 basis-32 sm:flex-none sm:basis-auto" aria-label="Önem derecesi"></select>
+        </form>
+        <div id="newsList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" aria-live="polite"></div>
+        <nav id="newsPager" class="mt-5" aria-label="Haber sayfaları"></nav>
+    </section>
+
+    <section id="panel-deals" role="tabpanel" aria-labelledby="tab-deals" hidden>
+        <div id="dealStats" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4"></div>
+        <form data-filters="deals" class="flex flex-wrap gap-2 mb-4">
+            <input name="q" type="search" class="nc-field flex-1 basis-full sm:basis-56" placeholder="Sistem, ülke veya not ara..." aria-label="Silah alımlarında ara">
+            <select name="buyer" class="nc-field flex-1 basis-32 sm:flex-none sm:basis-auto" aria-label="Alan ülke"></select>
+            <select name="seller" class="nc-field flex-1 basis-32 sm:flex-none sm:basis-auto" aria-label="Satan ülke"></select>
+            <select name="category" class="nc-field flex-1 basis-32 sm:flex-none sm:basis-auto" aria-label="Sistem kategorisi"></select>
+            <select name="status" class="nc-field flex-1 basis-32 sm:flex-none sm:basis-auto" aria-label="Teslimat durumu"></select>
+        </form>
+        <div id="dealList" class="bg-slate-900/70 border border-slate-800/80 rounded-2xl overflow-x-auto" aria-live="polite"></div>
+        <nav id="dealPager" class="mt-5" aria-label="Silah alımı sayfaları"></nav>
+        <p class="text-[11px] text-slate-500 mt-3">Bütçeler basın, üretici ve resmî bildirimlere dayanan tahminlerdir. "—" açıklanmamış değeri gösterir. ABD Kongresi'ne bildirilen olası satışlar müzakere olarak listelenir.</p>
+    </section>
+
+    <section id="panel-conflicts" role="tabpanel" aria-labelledby="tab-conflicts" hidden>
+        <div class="border border-slate-800/80 rounded-2xl overflow-hidden mb-4">
+            <div id="conflictMap" role="region" aria-label="Çatışma bölgeleri haritası"></div>
+        </div>
+        <form data-filters="conflicts" class="flex flex-wrap gap-2 mb-4">
+            <input name="q" type="search" class="nc-field flex-1 basis-full sm:basis-56" placeholder="Çatışma, taraf veya bölge ara..." aria-label="Çatışmalarda ara">
+            <select name="region" class="nc-field flex-1 basis-32 sm:flex-none sm:basis-auto" aria-label="Bölge"></select>
+            <select name="status" class="nc-field flex-1 basis-32 sm:flex-none sm:basis-auto" aria-label="Durum"></select>
+        </form>
+        <div id="conflictList" aria-live="polite"></div>
+        <nav id="conflictPager" aria-label="Çatışma sayfaları"></nav>
+
+        <section id="warriorPanel" class="mt-8 bg-slate-900/70 border border-amber-500/30 rounded-2xl p-4 sm:p-6 scroll-mt-20" aria-labelledby="warriorTitle">
+            <div class="flex items-center gap-3 sm:gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full border-2 border-amber-500/60 bg-slate-950 flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-person-military-rifle text-amber-400 text-xl sm:text-2xl"></i></div>
+                <div class="min-w-0">
+                    <h2 id="warriorTitle" class="text-lg sm:text-xl font-black">Savaşçı'ya Sor</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Karttan, haritadan veya listeden bir çatışma seç; başlangıcını, nedenlerini, kayıpları ve olası senaryoları analiz etsin.</p>
+                </div>
+            </div>
+            <form id="warriorForm" class="mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] gap-3 items-end">
+                <div class="relative min-w-0">
+                    <label for="zoneSearch" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Hedef çatışma</label>
+                    <input id="zoneSearch" type="text" class="nc-field w-full" placeholder="Çatışma adı yaz veya seç..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="zoneOptions" aria-autocomplete="list">
+                    <div id="zoneOptions" role="listbox" aria-label="Çatışmalar" class="absolute z-30 left-0 right-0 mt-1 max-h-64 overflow-y-auto bg-slate-950 border border-slate-700 rounded-xl shadow-2xl text-xs" hidden></div>
+                </div>
+                <div class="min-w-0">
+                    <label for="warriorQuestion" class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Ek soru (isteğe bağlı)</label>
+                    <input id="warriorQuestion" type="text" maxlength="500" class="nc-field w-full" placeholder="Bu savaş hakkında ek soru sor..." autocomplete="off">
+                </div>
+                <button id="warriorAsk" type="submit" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 rounded-xl text-xs font-black uppercase tracking-wider transition whitespace-nowrap"><i class="fa-solid fa-bolt mr-1.5" aria-hidden="true"></i>Savaşçı'ya Sor</button>
+            </form>
+            <div id="warriorResult" class="mt-5" aria-live="polite"></div>
+        </section>
+    </section>
+</main>
+
+<script src="/js/api-client.js"></script>
+<script src="/js/news-app.js"></script>
+<script src="/js/warrior-widget.js"></script>
+</body>
+</html>

@@ -14,7 +14,7 @@
     "airForces": {
       "fighterAircraft": { "F-35A/B/C Lightning II": 630, "F-22A Raptor": 185, "F-15E / EX Strike Eagle": 240, "F-16C/D Fighting Falcon": 840, "F/A-18E/F Super Hornet": 550 },
       "attackHelicopters": { "AH-64D / E Apache": 820, "AH-1Z Viper": 170 },
-      "ucavAndDrones": { "MQ-9A Reaper": 300, "MQ-4C Triton / Global Hawk": 40 },
+      "ucavAndDrones": { "MQ-9A Reaper": 300 },
       "transportAndTanker": { "C-17 Globemaster III": 222, "C-130J Super Hercules": 260, "KC-135 Stratotanker": 380, "KC-46A Pegasus": 80 }
     },
     "navalForces": {
@@ -74,7 +74,7 @@
     "airForces": {
       "fighterAircraft": { "J-20A Mighty Dragon (5. Nesil)": 240, "J-16 Hidden Dragon (4.5 Nesil)": 260, "J-10C Firebird": 240, "J-15 Flying Shark (Uçak Gemisi Konuşlu)": 60, "Su-35 / Su-30MKK": 97 },
       "attackHelicopters": { "WZ-10 Fierce Thunderbolt": 200, "WZ-19 Black Kite": 120 },
-      "ucavAndDrones": { "Wing Loong I / II": 120, "CH-4 / CH-5 Rainbow": 150, "WZ-7 Soaring Dragon (Yüksek İrtifa)": 30 },
+      "ucavAndDrones": { "Wing Loong I / II": 120, "CH-4 / CH-5 Rainbow": 150 },
       "transportAndTanker": { "Y-20 Kunpeng (Stratejik Nakliye)": 70, "Y-20U (Havada Yakıt İkmal)": 15, "Y-9": 40 }
     },
     "navalForces": {
@@ -104,7 +104,7 @@
     "airForces": {
       "fighterAircraft": { "Dassault Rafale DH/EH": 36, "Su-30MKI Flanker-H": 260, "MiG-29UPG": 65, "Mirage 2000H/I": 45, "HAL Tejas Mk1 / Mk1A": 35 },
       "attackHelicopters": { "AH-64E Apache": 22, "HAL Prachand (Hafif Taarruz)": 15, "HAL Rudra": 75, "Mi-35": 15 },
-      "ucavAndDrones": { "MQ-9B SeaGuardian / SkyGuardian": 4, "IAI Heron / Searcher II": 60 },
+      "ucavAndDrones": { "MQ-9B SeaGuardian / SkyGuardian": 4 },
       "transportAndTanker": { "C-17 Globemaster III": 11, "C-130J Super Hercules": 12, "Il-76 / Il-78 (Tanker)": 23 }
     },
     "navalForces": {
@@ -134,7 +134,7 @@
     "airForces": {
       "fighterAircraft": { "F-35A Lightning II": 40, "KF-21 Boramae (Seri Üretim/Test)": 6, "F-15K Slam Eagle": 59, "KF-16C/D (Viper Standart)": 160, "FA-50 Golden Eagle": 60 },
       "attackHelicopters": { "AH-64E Apache Guardian": 36, "KAI LAH (Hafif Taarruz)": 20, "AH-1S Cobra": 40 },
-      "ucavAndDrones": { "RQ-4 Global Hawk": 4, "KUS-FS (MALE İHA)": 10 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "KC-330 Cygnus (A330 MRTT)": 4, "C-130H/J Super Hercules": 16, "CN-235": 20 }
     },
     "navalForces": {
@@ -194,7 +194,7 @@
     "airForces": {
       "fighterAircraft": { "F-35A / F-35B Lightning II": 38, "Mitsubishi F-15J/DJ Eagle (J-MSIP)": 200, "Mitsubishi F-2A/B (Viper Zero)": 90 },
       "attackHelicopters": { "AH-64D Apache": 12, "AH-1S Cobra": 45, "Kawasaki OH-1 Ninja": 34 },
-      "ucavAndDrones": { "RQ-4B Global Hawk": 3 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "Kawasaki C-2": 16, "C-130H Hercules": 15, "KC-46A Pegasus": 4, "KC-767J": 4 }
     },
     "navalForces": {
@@ -382,7 +382,7 @@
     "airForces": {
       "fighterAircraft": { "Dassault Rafale B/C/M (F3R / F4 Standart)": 140, "Mirage 2000D / 2000-5F": 90 },
       "attackHelicopters": { "Eurocopter Tiger HAD / HAP": 67 },
-      "ucavAndDrones": { "MQ-9A Reaper Block 5": 12, "Patroller (Taktik İHA)": 14 },
+      "ucavAndDrones": { "MQ-9A Reaper Block 5": 12 },
       "transportAndTanker": { "A330 MRTT Phénix (Tanker)": 12, "A400M Atlas": 23, "C-130J Super Hercules": 4, "CN-235": 27 }
     },
     "navalForces": {
@@ -442,7 +442,7 @@
     "airForces": {
       "fighterAircraft": { "F-35A Lightning II (Husarz - Teslimatlar)": 6, "F-16C/D Block 52+": 48, "FA-50GF / FA-50PL Fighting Eagle": 24, "MiG-29A (Kalan Filo)": 12 },
       "attackHelicopters": { "AH-64E Apache Guardian (Tedarik/Kiralık)": 8, "Mi-24W Hind": 22 },
-      "ucavAndDrones": { "Bayraktar TB2": 24, "MQ-9A Reaper (Kiralık)": 2, "FlyEye (Taktik Keşif)": 80 },
+      "ucavAndDrones": { "Bayraktar TB2": 24, "MQ-9A Reaper (Kiralık)": 2 },
       "transportAndTanker": { "C-130E/H Hercules": 8, "C-295M": 16, "Saab 340 AEW (Erken Uyarı)": 2 }
     },
     "navalForces": {
@@ -472,7 +472,7 @@
     "airForces": {
       "fighterAircraft": { "Dassault Rafale DM/EM": 24, "MiG-29M / M2": 44, "F-16A/B/C/D Fighting Falcon": 218, "Mirage 2000EM": 18 },
       "attackHelicopters": { "AH-64D Apache": 46, "Ka-52 Alligator (Nil Timsahı)": 46, "Mi-24V": 10 },
-      "ucavAndDrones": { "Wing Loong I / II": 30, "ASN-209": 20, "Aisheng ASN": 15 },
+      "ucavAndDrones": { "Wing Loong I / II": 30 },
       "transportAndTanker": { "C-130H Hercules": 22, "C-295M": 24, "E-2C Hawkeye (AEW&C)": 8 }
     },
     "navalForces": {
@@ -502,7 +502,7 @@
     "airForces": {
       "fighterAircraft": { "F-35I Adir (5. Nesil Özel Versiyon)": 39, "F-15I Ra'am": 25, "F-15C/D Baz": 40, "F-16I Sufa": 98, "F-16C/D Barak": 75 },
       "attackHelicopters": { "AH-64D Saraf (Apache Longbow)": 26, "AH-64A Peten": 20 },
-      "ucavAndDrones": { "Heron TP (Eitan)": 20, "Hermes 900 Kochav": 30, "Hermes 450 Zik": 40, "IAI Harop / Harpy (Kamikaze İHA)": 150 },
+      "ucavAndDrones": { "Heron TP (Eitan)": 20, "Hermes 900 Kochav": 30, "Hermes 450 Zik": 40 },
       "transportAndTanker": { "KC-46A Pegasus (Tedarik)": 4, "Boeing 707 (Re'em Tanker)": 7, "C-130J Shimshon": 7, "C-130H Karnaf": 6, "Gulfstream G550 Eitam (AEW&C)": 5 }
     },
     "navalForces": {
@@ -532,7 +532,7 @@
     "airForces": {
       "fighterAircraft": { "Su-35 Flanker-E (Teslimat Aşaması)": 24, "MiG-29A/UB": 35, "F-14A Tomcat": 40, "F-4D/E Phantom II": 60, "F-5E/F Tiger II / Kowsar": 50, "Su-24MK Fencer": 29 },
       "attackHelicopters": { "AH-1J SeaCobra / Toufan II": 50, "Shahed 285": 20 },
-      "ucavAndDrones": { "Mohajer-6": 100, "Shahed-129": 50, "Shahed-136 / 131 (Kamikaze İHA)": 1500, "Kaman-22": 15 },
+      "ucavAndDrones": { "Mohajer-6": 100, "Shahed-129": 50, "Kaman-22": 15 },
       "transportAndTanker": { "Boeing 707 / 747 Tanker": 5, "Il-76MD": 12, "C-130E/H Hercules": 19 }
     },
     "navalForces": {
@@ -562,7 +562,7 @@
     "airForces": {
       "fighterAircraft": { "F-39E/F Gripen (JAS-39 Gripen NG)": 10, "AMX A-1M": 30, "F-5EM/FM Tiger II": 40, "A-29 Super Tucano (Hafif Taarruz)": 80 },
       "attackHelicopters": { "Eurocopter EC725 Caracal (Silahlı)": 16 },
-      "ucavAndDrones": { "Hermes 900": 4, "Hermes 450": 4 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "Embraer KC-390 Millennium (Tanker/Nakliye)": 7, "C-130H Hercules": 4, "C-295 (C-105 Amazonas)": 12, "E-99M (Havadan Erken Uyarı)": 5 }
     },
     "navalForces": {
@@ -592,7 +592,7 @@
     "airForces": {
       "fighterAircraft": { "F-16AM/BM Fighting Falcon (Batı Yardımları)": 20, "Mirage 2000-5F (Teslimat Aşaması)": 6, "MiG-29 Mu1/Mu2": 40, "Su-27 Flanker": 25, "Su-24M (Storm Shadow/SCALP Taşıyıcı)": 14, "Su-25 Frogfoot": 16 },
       "attackHelicopters": { "Mi-24 Hind": 35, "Mi-8MSB (Silahlı Nakliye)": 45 },
-      "ucavAndDrones": { "Bayraktar TB2": 25, "Shark / Leleka-100 (Keşif)": 200, "FPV Kamikaze Dronlar (Envanter Dışı Aylık Üretim)": 50000 },
+      "ucavAndDrones": { "Bayraktar TB2": 25 },
       "transportAndTanker": { "An-26 / An-74": 15 }
     },
     "navalForces": {
@@ -652,7 +652,7 @@
     "airForces": {
       "fighterAircraft": { "Dassault Rafale F3R": 24, "F-16C/D Block 72 Viper (Modernize)": 84, "F-16 Block 50 / 30": 70, "Mirage 2000-5 Mk2": 24, "F-4E Phantom II (AUP)": 32, "F-35A Lightning II (Sipariş Sürecinde)": 20 },
       "attackHelicopters": { "AH-64DHA Apache Longbow": 19, "AH-64A+": 9, "OH-58D Kiowa Warrior": 70 },
-      "ucavAndDrones": { "MQ-9B SeaGuardian (Kiralık/Tedarik)": 3, "Heron (Kiralık Deniz Gözetleme)": 2 },
+      "ucavAndDrones": { "MQ-9B SeaGuardian (Kiralık/Tedarik)": 3 },
       "transportAndTanker": { "C-130B/H Hercules": 8, "C-27J Spartan": 8, "EMB-145H Erieye (AEW&C)": 4 }
     },
     "navalForces": {
@@ -682,7 +682,7 @@
     "airForces": {
       "fighterAircraft": { "Eurofighter Typhoon (C.16)": 69, "EF-18M Hornet (C.15)": 84, "AV-8B Harrier II+ (Donanma)": 12 },
       "attackHelicopters": { "Eurocopter Tiger HAD": 24 },
-      "ucavAndDrones": { "MQ-9A Reaper": 4, "SIRTAP (Taktik İHA - Üretim)": 9 },
+      "ucavAndDrones": { "MQ-9A Reaper": 4 },
       "transportAndTanker": { "A400M Atlas": 14, "A330 MRTT (Tanker)": 3, "C-295 (T.21)": 13 }
     },
     "navalForces": {
@@ -742,7 +742,7 @@
     "airForces": {
       "fighterAircraft": { "F-16V Block 70/72 / F-16A/B Block 20 MLU": 140, "Mirage 2000-5EI/DI": 54, "F-CK-1 Ching-kuo (IDF)": 128 },
       "attackHelicopters": { "AH-64E Apache Guardian": 29, "AH-1W Super Cobra": 61, "OH-58D Kiowa": 37 },
-      "ucavAndDrones": { "MQ-9B SkyGuardian (Tedarik)": 4, "Teng Yun II (MALE İHA)": 6, "Albatross": 20 },
+      "ucavAndDrones": { "MQ-9B SkyGuardian (Tedarik)": 4, "Teng Yun II (MALE İHA)": 6 },
       "transportAndTanker": { "C-130H Hercules": 19, "E-2K Hawkeye (AEW&C)": 6 }
     },
     "navalForces": {
@@ -772,7 +772,7 @@
     "airForces": {
       "fighterAircraft": { "Su-30MK2V Flanker-G+": 35, "Su-27SK / UBK": 11, "Su-22M4 / UM3K Fitter": 34 },
       "attackHelicopters": { "Mi-24 Hind": 25 },
-      "ucavAndDrones": { "VTX-001": 10, "Orbiter 2 / 3": 12 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-295M": 3, "NC-212i": 3, "An-26": 12 }
     },
     "navalForces": {
@@ -802,7 +802,7 @@
     "airForces": {
       "fighterAircraft": { "F-35A Lightning II": 72, "F/A-18F Super Hornet": 24, "EA-18G Growler (Elektronik Harp)": 12 },
       "attackHelicopters": { "AH-64E Apache Guardian (Teslimat)": 10, "Tiger ARH (Emeklilik Öncesi)": 22 },
-      "ucavAndDrones": { "MQ-28A Ghost Bat (Sadık Kanat Adamı)": 8, "MQ-4C Triton": 3 },
+      "ucavAndDrones": { "MQ-28A Ghost Bat (Sadık Kanat Adamı)": 8 },
       "transportAndTanker": { "KC-30A (A330 MRTT)": 7, "C-17A Globemaster III": 8, "C-130J Super Hercules": 12, "E-7A Wedgetail (AEW&C)": 6, "P-8A Poseidon (Deniz Karakol)": 12 }
     },
     "navalForces": {
@@ -862,7 +862,7 @@
     "airForces": {
       "fighterAircraft": { "JAS-39C/D Gripen": 94, "JAS-39E Gripen (Yeni Nesil - Teslimat)": 12 },
       "attackHelicopters": {},
-      "ucavAndDrones": { "UAV 03 Örnen (Shadow 200)": 8 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-130H Hercules (Tp 84)": 5, "GlobalEye (Bombardier Global 6000 AEW&C)": 3 }
     },
     "navalForces": {
@@ -892,7 +892,7 @@
     "airForces": {
       "fighterAircraft": { "MiG-29A/SE/UB": 35, "MiG-23ML": 46, "MiG-21 / J-7": 150, "Su-25K Frogfoot": 34, "Il-28 Beagle": 80 },
       "attackHelicopters": { "Mi-24 Hind": 20, "MD 500D (Kaçak Yollarla Alınan)": 80 },
-      "ucavAndDrones": { "Saetbyol-4 (Global Hawk Kopyası)": 2, "Saetbyol-9 (Reaper Kopyası)": 4 },
+      "ucavAndDrones": { "Saetbyol-9 (Reaper Kopyası)": 4 },
       "transportAndTanker": { "Il-76MD": 3, "An-2 Colt (Komando Sızma)": 200 }
     },
     "navalForces": {
@@ -952,7 +952,7 @@
     "airForces": {
       "fighterAircraft": { "JAS-39C/D Gripen": 11, "F-16A/B Fighting Falcon (eMLU)": 48, "F-5TH Super Tigris": 29 },
       "attackHelicopters": { "AH-6i Little Bird": 8, "AH-1F Cobra": 7 },
-      "ucavAndDrones": { "Hermes 900": 4, "Wing Loong I": 4, "U1-M (Yerli İHA)": 10 },
+      "ucavAndDrones": { "Wing Loong I": 4 },
       "transportAndTanker": { "C-130H Hercules": 12, "Saab 340 Erieye (AEW&C)": 2 }
     },
     "navalForces": {
@@ -982,7 +982,7 @@
     "airForces": {
       "fighterAircraft": { "F-16A/B MLU (Danimarka Tedariki)": 24, "A-4AR Fightinghawk": 20, "IA-63 Pampa III (Hafif Taarruz)": 18 },
       "attackHelicopters": {},
-      "ucavAndDrones": { "Vigia 2B": 4, "Lipan M3": 6 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "KC-130H (Tanker)": 2, "C-130H Hercules": 4, "Saab 340": 4 }
     },
     "navalForces": {
@@ -1012,7 +1012,7 @@
     "airForces": {
       "fighterAircraft": { "F-5E/F Tiger II": 5, "T-6C+ Texan II (Hafif Taarruz)": 55, "Pilatus PC-9M": 20 },
       "attackHelicopters": { "UH-60M Black Hawk (Silahlı)": 18, "MD 530F Cayuse Warrior": 15 },
-      "ucavAndDrones": { "Hermes 450": 3, "Dominator XP": 2 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-130H / L-100": 3, "C-295M / W": 14, "C-27J Spartan": 4, "Boeing 737-800": 3 }
     },
     "navalForces": {
@@ -1042,7 +1042,7 @@
     "airForces": {
       "fighterAircraft": { "JAS-39C/D Gripen": 14, "L-159 ALCA (Hafif Muharip)": 24, "F-35A Lightning II (Sipariş)": 24 },
       "attackHelicopters": { "AH-1Z Viper": 10, "UH-1Y Venom (Çok Maksatlı)": 10, "Mi-35 / Mi-24V": 10 },
-      "ucavAndDrones": { "Heron 1 (Tedarik)": 3, "ScanEagle": 10 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-390 Millennium (Sipariş)": 2, "C-295M / W": 6 }
     },
     "navalForces": {
@@ -1072,7 +1072,7 @@
     "airForces": {
       "fighterAircraft": { "Kfir C10 / C12 (AESA Radarlı Modernize)": 19, "A-29B Super Tucano": 24, "Cessna A-37 Dragonfly": 12 },
       "attackHelicopters": { "AH-60L Arpía IV (Silahlı Black Hawk)": 12, "MD 530F": 8 },
-      "ucavAndDrones": { "Hermes 900": 2, "Hermes 450": 6, "ScanEagle": 10 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "Boeing 767 MMTT (Júpiter Tanker)": 1, "C-130H Hercules": 7, "C-295M": 6, "CN-235": 4 }
     },
     "navalForces": {
@@ -1132,7 +1132,7 @@
     "airForces": {
       "fighterAircraft": { "FA-50PH Fighting Eagle": 12, "A-29B Super Tucano": 6, "OV-10 Bronco": 8 },
       "attackHelicopters": { "T129 ATAK (Türkiye'den Tedarik)": 6, "AH-1S Cobra": 2, "MD 530G": 6 },
-      "ucavAndDrones": { "Hermes 900": 4, "Hermes 450": 4, "ScanEagle": 8 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-130T / H Hercules": 5, "C-295M / W": 7, "NC-212i": 6 }
     },
     "navalForces": {
@@ -1162,7 +1162,7 @@
     "airForces": {
       "fighterAircraft": { "F-16C/D Block 52+ IQ": 34, "L-159A ALCA": 10, "Su-25 Frogfoot": 19 },
       "attackHelicopters": { "Mi-35M Hind": 18, "Mi-28NE Night Hunter": 15, "Bell 407GX (Hafif Taarruz)": 24, "EC635": 20 },
-      "ucavAndDrones": { "CH-4B Rainbow": 8, "Bayraktar TB2 (Tedarik/Envanter)": 8, "ScanEagle": 10 },
+      "ucavAndDrones": { "CH-4B Rainbow": 8, "Bayraktar TB2 (Tedarik/Envanter)": 8 },
       "transportAndTanker": { "C-130J-30 Super Hercules": 6, "An-32B": 6 }
     },
     "navalForces": {
@@ -1192,7 +1192,7 @@
     "airForces": {
       "fighterAircraft": { "F-16C/D Block 50+ Fighting Falcon": 10, "F-16AM/BM MLU Tape M6.6": 36, "F-5E/F Tigre III": 11 },
       "attackHelicopters": {},
-      "ucavAndDrones": { "Hermes 900": 3, "Hermes 450": 2 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "KC-135E Stratotanker": 3, "E-3D Sentry (AWACS)": 2, "C-130H / KC-130R": 7, "C-295M": 3 }
     },
     "navalForces": {
@@ -1281,7 +1281,7 @@
   "airForces": {
     "fighterAircraft": {},
     "attackHelicopters": { "Bell 412EP (Silahlı Destek)": 8, "AS532 Cougar": 4 },
-    "ucavAndDrones": { "Bramor C4EYE": 6 },
+    "ucavAndDrones": {},
     "transportAndTanker": { "C-27J Spartan": 2, "L-410 Turbolet": 1, "Falcon 2000": 1 }
   },
   "navalForces": {
@@ -1341,7 +1341,7 @@
     "airForces": {
       "fighterAircraft": { "F-16C/D Block 52+ Viper": 23, "Mirage F1CH/EH (Modernize)": 27, "F-5E/F Tiger II": 22 },
       "attackHelicopters": { "AH-64E Apache Guardian (Teslimat)": 24, "SA341 Gazelle (HOT Füzeli)": 24 },
-      "ucavAndDrones": { "MQ-9B SeaGuardian": 4, "Bayraktar TB2": 19, "Wing Loong I": 4, "Harop (Kamikaze)": 6 },
+      "ucavAndDrones": { "MQ-9B SeaGuardian": 4, "Bayraktar TB2": 19, "Wing Loong I": 4 },
       "transportAndTanker": { "C-130H Hercules": 14, "CN-235M": 6, "KC-130H (Tanker)": 1 }
     },
     "navalForces": {
@@ -1371,7 +1371,7 @@
     "airForces": {
       "fighterAircraft": { "MiG-29 / MiG-29SM": 20, "MiG-23ML / MF": 40, "Su-24M2": 15, "Su-22M4": 20 },
       "attackHelicopters": { "Mi-24 / Mi-25 Hind": 25, "Mi-8 / Mi-17 (Silahlı)": 30 },
-      "ucavAndDrones": { "Mohajer-4": 10, "Ababil": 15 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "An-26": 4, "Il-76": 2 }
     },
     "navalForces": {
@@ -1401,7 +1401,7 @@
     "airForces": {
       "fighterAircraft": { "F-16AM/BM Fighting Falcon (Portekiz/Norveç Tedariki)": 46, "F-35A Lightning II (Sipariş)": 32 },
       "attackHelicopters": { "IAR 330SOCAT (Anti-Tank Helikopteri)": 22, "AH-1Z Viper (Plan)": 24 },
-      "ucavAndDrones": { "Bayraktar TB2 (Sipariş)": 18, "ScanEagle": 6 },
+      "ucavAndDrones": { "Bayraktar TB2 (Sipariş)": 18 },
       "transportAndTanker": { "C-27J Spartan": 7, "C-130B Hercules": 4, "An-30": 2 }
     },
     "navalForces": {
@@ -1431,7 +1431,7 @@
     "airForces": {
       "fighterAircraft": { "MiG-29 / MiG-29SE": 8, "Su-25 / Su-25UBK Frogfoot": 18, "Mirage 2000P/DP": 12, "KT-1P Torito (Hafif Taarruz)": 20 },
       "attackHelicopters": { "Mi-35P / Mi-24 Hind": 18, "Mi-171Sh (Silahlı)": 6 },
-      "ucavAndDrones": { "CHP-10": 4 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "Boeing 737-200 Combi": 1, "An-32B": 3, "C-27J Spartan": 4, "C-130H Hercules": 2 }
     },
     "navalForces": {
@@ -1444,36 +1444,6 @@
       "strategicLongRange": {},
       "mediumShortRange": { "S-125 Pechora": 8, "2K12 Kub": 6 },
       "pointDefenseAndGun": { "9K32 Strela-2 MANPADS": 50, "ZU-23-2 23mm Top": 30 }
-    }
-  },
-  {
-    "rank": 57,
-    "id": "czechia",
-    "name": "Çekya",
-    "flagCode": "cz",
-    "activePersonnel": 28000,
-    "landForces": {
-      "mainBattleTanks": { "Leopard 2A4": 28, "Leopard 2A8 (Tedarik)": 77, "T-72M4 CZ": 30 },
-      "armoredVehicles": { "CV9035CZ (Sipariş/Teslimat)": 246, "Pandur II (8x8 ZMA)": 107, "Titus (6x6 MRAP)": 62, "Iveco LMV (4x4)": 120 },
-      "selfPropelledArtillery": { "CAESAR 8x8 (155mm)": 62, "DANA vz.77 (152mm)": 48 },
-      "rocketArtillery": { "RM-70 Vampire (122mm)": 20 }
-    },
-    "airForces": {
-      "fighterAircraft": { "JAS-39C/D Gripen": 14, "L-159 ALCA (Hafif Muharip)": 24, "F-35A Lightning II (Sipariş)": 24 },
-      "attackHelicopters": { "AH-1Z Viper": 10, "UH-1Y Venom (Çok Maksatlı)": 10, "Mi-35 / Mi-24V": 10 },
-      "ucavAndDrones": { "Heron 1 (Tedarik)": 3, "ScanEagle": 10 },
-      "transportAndTanker": { "C-390 Millennium (Sipariş)": 2, "C-295M / W": 6 }
-    },
-    "navalForces": {
-      "aircraftCarriers": {},
-      "submarines": {},
-      "destroyersAndFrigates": {},
-      "corvettesAndPatrol": {}
-    },
-    "airDefense": {
-      "strategicLongRange": {},
-      "mediumShortRange": { "SPYDER-LR / MR (İsrail Tedariki)": 4, "2K12 Kub (2K12M2D)": 8 },
-      "pointDefenseAndGun": { "RBS 70 NG MANPADS (Tatra 815 Entegre)": 32 }
     }
   },
   {
@@ -1491,7 +1461,7 @@
     "airForces": {
       "fighterAircraft": { "F-16AM/BM Block 15 MLU": 28 },
       "attackHelicopters": {},
-      "ucavAndDrones": { "Aerostar (Taktik İHA)": 4, "ScanEagle": 6 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-130H Hercules": 4, "KC-390 Millennium (Sipariş)": 5, "C-295M": 12 }
     },
     "navalForces": {
@@ -1581,7 +1551,7 @@
     "airForces": {
       "fighterAircraft": { "Eurofighter Typhoon (Tranche 1)": 15, "PC-7 Turbo Trainer (Hafif Taarruz)": 12 },
       "attackHelicopters": { "OH-58B Kiowa (Silahlı Keşif)": 10, "AW169M (Hafif Çok Maksatlı/Silahlı)": 18 },
-      "ucavAndDrones": { "Tracker İHA": 18 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-130K Hercules": 3, "C-390 Millennium (Sipariş)": 4, "PC-6 Porter": 8 }
     },
     "navalForces": {
@@ -1671,7 +1641,7 @@
     "airForces": {
       "fighterAircraft": { "Eurofighter Typhoon": 12, "F-16C/D Block 50": 23, "BAE Hawk 203": 10 },
       "attackHelicopters": { "NH90 TTH (Silahlı Destek)": 18, "Super Lynx Mk 120": 15 },
-      "ucavAndDrones": { "ScanEagle": 6 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-130J-30 Super Hercules": 3, "C-295M (Deniz Karakol/Nakliye)": 8 }
     },
     "navalForces": {
@@ -1761,7 +1731,7 @@
     "airForces": {
       "fighterAircraft": { "Dassault Rafale F3R": 12 },
       "attackHelicopters": { "OH-58D Kiowa Warrior": 15, "UH-60M Black Hawk": 8 },
-      "ucavAndDrones": { "Bayraktar TB2 (Tedarik)": 6, "Orbiter 3": 6 },
+      "ucavAndDrones": { "Bayraktar TB2 (Tedarik)": 6 },
       "transportAndTanker": { "An-32B": 2, "Mi-171Sh": 10 }
     },
     "navalForces": {
@@ -1791,7 +1761,7 @@
     "airForces": {
       "fighterAircraft": { "Su-30SM Flanker-C+": 8, "MiG-29BM / UBM": 28, "Su-25 / UBK Frogfoot": 22, "Yak-130": 12 },
       "attackHelicopters": { "Mi-35M Hind": 4, "Mi-24P / K": 20 },
-      "ucavAndDrones": { "Burevestnik-MB": 10, "Busel": 15 },
+      "ucavAndDrones": { "Burevestnik-MB": 10 },
       "transportAndTanker": { "Il-76MD": 2, "An-26": 4 }
     },
     "navalForces": {
@@ -1821,7 +1791,7 @@
     "airForces": {
       "fighterAircraft": { "Cheetah C/D (Mirage türevi)": 10, "A-29B Super Tucano": 17 },
       "attackHelicopters": { "SA342 Gazelle": 14, "Mi-171Sh (Silahlı)": 8 },
-      "ucavAndDrones": { "Heron 1": 2, "Searcher Mk II": 4 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-130H Hercules": 3, "C-295M": 3 }
     },
     "navalForces": {
@@ -1941,7 +1911,7 @@
     "airForces": {
       "fighterAircraft": { "Kfir C.2 / C.7 (Modernizasyon Sürecinde)": 6, "Chengdu F-7GS / BS": 7, "K-8 Karakorum": 6 },
       "attackHelicopters": { "Mi-35P / Mi-24V Hind": 10, "Bell 212 (Silahlı Destek)": 10 },
-      "ucavAndDrones": { "IAI Searcher Mk II": 4 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-130K Hercules": 2, "An-32B": 4, "Y-12": 8 }
     },
     "navalForces": {
@@ -2031,7 +2001,7 @@
     "airForces": {
       "fighterAircraft": { "A-29B Super Tucano (Hafif Taarruz)": 6, "Cessna AC-208 Combat Caravan (Hellfire Taşıyıcı)": 3 },
       "attackHelicopters": { "MD 530F+": 6, "SA342L Gazelle (HOT Füzeli)": 8, "UH-1H Huey II (Silahlı)": 20 },
-      "ucavAndDrones": { "RQ-11 Raven": 12, "ScanEagle": 6 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "SA330 Puma": 10 }
     },
     "navalForces": {
@@ -2061,7 +2031,7 @@
     "airForces": {
       "fighterAircraft": { "M-346FA (Hafif Muharip)": 6, "MiG-29A/S/UB": 24, "Su-25 Frogfoot": 20, "EMB-314 Super Tucano": 5 },
       "attackHelicopters": { "Mi-24P Hind": 10, "AW139 (Silahlı)": 8 },
-      "ucavAndDrones": { "Bayraktar TB2": 6, "WJ-600": 4, "CH-3A": 3, "SkyStriker (Kamikaze)": 20 },
+      "ucavAndDrones": { "Bayraktar TB2": 6, "WJ-600": 4, "CH-3A": 3 },
       "transportAndTanker": { "C-27J Spartan": 2, "An-74": 2, "Il-76TD": 1 }
     },
     "navalForces": {
@@ -2091,7 +2061,7 @@
     "airForces": {
       "fighterAircraft": { "F-5E/F Tiger II": 17, "Short Tucano (Hafif Taarruz)": 11 },
       "attackHelicopters": { "AH-1F Cobra": 3, "MD 530F Cayuse Warrior": 6, "Z-9WE (Silahlı)": 6, "Mi-171E": 8 },
-      "ucavAndDrones": { "ScanEagle": 4 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-27J Spartan": 3, "C-130H Hercules": 2, "DHC-5 Buffalo": 4 }
     },
     "navalForces": {
@@ -2137,36 +2107,6 @@
     }
   },
   {
-    "rank": 80,
-    "id": "slovenia",
-    "name": "Slovenya",
-    "flagCode": "si",
-    "activePersonnel": 7000,
-    "landForces": {
-      "mainBattleTanks": {},
-      "armoredVehicles": { "Boxer 8x8 (Tedarik)": 45, "Valuk 6x6 (Pandur)": 85, "Svarun 8x8 (Patria)": 30, "Oshkosh JLTV 4x4": 130 },
-      "selfPropelledArtillery": {},
-      "rocketArtillery": {}
-    },
-    "airForces": {
-      "fighterAircraft": { "Pilatus PC-9M Hudournik (Hafif Taarruz)": 8 },
-      "attackHelicopters": { "Bell 412 (Silahlı Destek)": 8, "Eurocopter AS532 Cougar": 4 },
-      "ucavAndDrones": { "Bramor C4EYE (Taktik Mikro İHA)": 6 },
-      "transportAndTanker": { "C-27J Spartan": 2, "Turbolet L-410": 1, "Falcon 2000": 1 }
-    },
-    "navalForces": {
-      "aircraftCarriers": {},
-      "submarines": {},
-      "destroyersAndFrigates": {},
-      "corvettesAndPatrol": { "Triglav 11 Açık Deniz Karakol Botu (Proje 10412 Svetlyak)": 1, "Ankaran Hızlı Devriye Botu (Super Dvora Mk II)": 1 }
-    },
-    "airDefense": {
-      "strategicLongRange": { "NATO Air Policing İttifak Koruması": 1 },
-      "mediumShortRange": { "IRIS-T SLM (Tedarik Programı)": 1 },
-      "pointDefenseAndGun": { "Roland II (Rezerv/Yedek)": 4, "9K38 Igla / Mistral MANPADS": 60 }
-    }
-  },
-  {
     "rank": 81,
     "id": "ireland",
     "name": "İrlanda",
@@ -2181,7 +2121,7 @@
     "airForces": {
       "fighterAircraft": { "PC-9M (Hafif Taarruz / Eğitim)": 8 },
       "attackHelicopters": { "EC135 P2+ (Silahlı Destek)": 4 },
-      "ucavAndDrones": { "Aeronautics Orbiter": 4 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-295 (Deniz Karakol / Nakliye)": 2, "Learjet 45": 1 }
     },
     "navalForces": {
@@ -2211,7 +2151,7 @@
     "airForces": {
       "fighterAircraft": {},
       "attackHelicopters": { "UH-60M Black Hawk (Teslimat Aşaması)": 4, "AS365 Dauphin (Arama Kurtarma)": 3 },
-      "ucavAndDrones": { "Bayraktar TB2 (Halk Bağışı / Tedarik)": 2, "ScanEagle": 6, "Switchblade 600 (Kamikaze)": 20 },
+      "ucavAndDrones": { "Bayraktar TB2 (Halk Bağışı / Tedarik)": 2 },
       "transportAndTanker": { "C-27J Spartan": 3, "L-410 Turbolet": 2 }
     },
     "navalForces": {
@@ -2241,7 +2181,7 @@
     "airForces": {
       "fighterAircraft": { "Su-30SM Flanker-C+": 4, "Su-25K / UBK Frogfoot": 12, "L-39 Albatros": 6 },
       "attackHelicopters": { "Mi-24P Hind": 12, "Mi-8MT (Silahlı)": 10 },
-      "ucavAndDrones": { "Krunk (Yerli İHA)": 15, "UL-350": 10 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "Il-76MD": 2 }
     },
     "navalForces": {
@@ -2301,7 +2241,7 @@
     "airForces": {
       "fighterAircraft": { "Su-25KM Scorpion / UB (Modernize)": 10, "L-39 Albatros": 8 },
       "attackHelicopters": { "Mi-24V / P Hind": 6, "UH-1H Iroquois (Silahlı)": 12 },
-      "ucavAndDrones": { "Aerostar (Taktik İHA)": 4 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "An-28": 2 }
     },
     "navalForces": {
@@ -2331,7 +2271,7 @@
     "airForces": {
       "fighterAircraft": { "MiG-29SMT (Kısıtlı Operasyonel)": 4, "Su-22M4 Fitter": 6, "F-5E Tiger II": 5 },
       "attackHelicopters": { "Mi-35 / Mi-24 Hind": 8, "Mi-8 / Mi-17 (Silahlı)": 12 },
-      "ucavAndDrones": { "Samad-3 / Qasef-2K (Kamikaze İHA - Husiler)": 300 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "An-26": 1 }
     },
     "navalForces": {
@@ -2361,7 +2301,7 @@
     "airForces": {
       "fighterAircraft": {},
       "attackHelicopters": { "UH-60M Black Hawk": 4 },
-      "ucavAndDrones": { "Penguin C (Taktik İHA)": 10 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "An-2 Colt": 4, "PZL M28 Skytruck": 1 }
     },
     "navalForces": {
@@ -2391,7 +2331,7 @@
     "airForces": {
       "fighterAircraft": {},
       "attackHelicopters": {},
-      "ucavAndDrones": { "Eli Military Drones (Swan / MPV)": 20, "Harop Kamikaze İHA": 30 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-145A Skytruck (PZL M28)": 2, "L-39 Albatros (Kiralık Eğitim)": 2 }
     },
     "navalForces": {
@@ -2421,7 +2361,7 @@
     "airForces": {
       "fighterAircraft": { "Su-30MK2 Flanker-G+": 6, "MiG-21bis": 5, "L-39ZA Albatros": 8 },
       "attackHelicopters": { "Mi-28NE Night Hunter": 3, "Mi-24 Hind": 5, "Bell 206 (Silahlı)": 6 },
-      "ucavAndDrones": { "Hermes 450": 2 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-130H Hercules": 1, "Y-12": 2 }
     },
     "navalForces": {
@@ -2451,7 +2391,7 @@
     "airForces": {
       "fighterAircraft": { "L-15 Falcon (Hafif Muharip / Süpersonik)": 6, "MiG-21bis": 8, "K-8 Karakorum": 15, "SIAI-Marchetti SF.260": 10 },
       "attackHelicopters": { "Mi-24 Hind": 4, "Z-9 Harbin": 6 },
-      "ucavAndDrones": { "Elbit Hermes 450": 2 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-27J Spartan": 2, "Y-12": 5, "MA60": 2 }
     },
     "navalForces": {
@@ -2481,7 +2421,7 @@
     "airForces": {
       "fighterAircraft": {},
       "attackHelicopters": { "H145M (Spike Füzeli Taarruz/Destek - Teslimat)": 6, "SA342L Gazelle": 4, "Mi-35P Hind (Sırbistan'a Devir Öncesi)": 11 },
-      "ucavAndDrones": { "Aerostar (Taktik İHA)": 4 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "AW139 (Arama Kurtarma)": 3, "Bell 206L3": 2 }
     },
     "navalForces": {
@@ -2601,7 +2541,7 @@
     "airForces": {
       "fighterAircraft": { "Alpha Jet MS2 (Hafif Taarruz)": 5, "MB-326 (Rezerv)": 4 },
       "attackHelicopters": { "Mi-24V Hind": 3, "SA342 Gazelle (HOT Füzeli)": 4, "Z-9WE (Silahlı)": 4 },
-      "ucavAndDrones": { "ScanEagle": 2 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-130H Hercules": 3, "CN-235": 1 }
     },
     "navalForces": {
@@ -2691,7 +2631,7 @@
     "airForces": {
       "fighterAircraft": { "Su-25 Frogfoot (Rezerv)": 2 },
       "attackHelicopters": { "Mi-24P Hind": 3, "IAR 330 Puma (Silahlı)": 4 },
-      "ucavAndDrones": { "Delair DT26 (Gözetleme İHA)": 4 },
+      "ucavAndDrones": {},
       "transportAndTanker": { "C-295W": 1, "An-26": 2 }
     },
     "navalForces": {

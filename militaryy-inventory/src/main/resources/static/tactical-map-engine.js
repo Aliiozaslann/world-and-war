@@ -877,4 +877,12 @@
     // index.html içindeki eski animasyon fonksiyonunu gerçek harita motoruyla değiştir
     startTacticalCanvasAnimation = runGeographicBattleAnimation;
     window.startTacticalCanvasAnimation = runGeographicBattleAnimation;
+    window.TacticalMapEngine = Object.freeze({
+        start: runGeographicBattleAnimation,
+        cancel: () => {
+            if (typeof battleAnimFrame !== 'undefined' && battleAnimFrame) {
+                cancelAnimationFrame(battleAnimFrame);
+            }
+        }
+    });
 })();

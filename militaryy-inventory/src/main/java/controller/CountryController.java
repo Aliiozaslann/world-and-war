@@ -1,94 +1,131 @@
 package controller;
 
+import dto.CountryRequest;
+import dto.CountryResponse;
+import exception.ApiException;
 import model.Country;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import security.AdminAuthService;
+import service.AuditService;
 import service.CountryService;
+import service.InventoryTimelineService;
 
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/countries")
-@CrossOrigin(origins = "*")
+@Validated
 public class CountryController {
 
     private final CountryService countryService;
+    private final AdminAuthService adminAuthService;
+    private final AuditService auditService;
+    private final InventoryTimelineService inventoryTimelineService;
 
-    @Value("${app.admin.secret:waw2026admin}")
-    private String adminSecret;
-
-    public CountryController(CountryService countryService) {
+    public CountryController(CountryService countryService, AdminAuthService adminAuthService, AuditService auditService,
+                             InventoryTimelineService inventoryTimelineService) {
         this.countryService = countryService;
-    }
-
-    private boolean isAuthorized(String token) {
-        return token != null && token.equals(adminSecret);
+        this.adminAuthService = adminAuthService;
+        this.auditService = auditService;
+        this.inventoryTimelineService = inventoryTimelineService;
     }
 
     @GetMapping
-    public List<Country> getAllCountries() {
-        return countryService.getAllCountries();
+    public List<CountryResponse> getAllCountries(@RequestParam(required = false) Integer year) {
+        if (year != null) {
+            return inventoryTimelineService.forYear(countryService.getAllCountries(), year);
+        }
+        return countryService.getAllCountries().stream().map(CountryResponse::from).toList();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Country> getCountryById(@PathVariable String id) {
+    public ResponseEntity<CountryResponse> getCountryById(
+            @PathVariable String id, @RequestParam(required = false) Integer year) {
+        if (year != null) {
+            // Sıralama tüm ülkelere bağlı olduğundan tek ülke için de liste hesaplanır
+            return inventoryTimelineService.forYear(countryService.getAllCountries(), year).stream()
+                    .filter(country -> country.id().equalsIgnoreCase(id.trim()))
+                    .findFirst().map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+        }
         return countryService.getCountryById(id)
-                .map(ResponseEntity::ok)
+                .map(country -> ResponseEntity.ok(CountryResponse.from(country)))
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // Admin Giriş Doğrulama
     @PostMapping("/admin/verify")
-    public ResponseEntity<?> verifyAdmin(@RequestHeader(value = "X-Admin-Key", required = false) String adminKey) {
-        if (isAuthorized(adminKey)) {
-            return ResponseEntity.ok(Map.of("authenticated", true));
+    public ResponseEntity<Map<String, Boolean>> verifyAdmin(
+            @RequestHeader(value = "X-Admin-Key", required = false) String adminKey) {
+        if (!adminAuthService.isAuthorized(adminKey)) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Geçersiz yönetici anahtarı");
         }
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Geçersiz yönetici anahtarı"));
+        return ResponseEntity.ok(Map.of("authenticated", true));
     }
 
-    // Yeni Ülke Ekle
     @PostMapping
-    public ResponseEntity<?> createCountry(
+    public ResponseEntity<CountryResponse> createCountry(
             @RequestHeader(value = "X-Admin-Key", required = false) String adminKey,
-            @RequestBody Country country) {
-        if (!isAuthorized(adminKey)) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Yetkisiz erişim"));
-        }
-        if (country.getId() == null || country.getId().isBlank()) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Ülke ID alanı zorunludur"));
-        }
-        Country saved = countryService.saveOrUpdateCountry(country);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+            @Valid @RequestBody CountryRequest request) {
+        requireAdmin(adminKey);
+        Country saved = countryService.createCountry(toCountry(request, request.getId()));
+        auditService.record("COUNTRY_CREATE", saved.getId(), "SUCCESS");
+        return ResponseEntity.status(HttpStatus.CREATED).body(CountryResponse.from(saved));
     }
 
-    // Mevcut Ülkeyi Güncelle
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateCountry(
+    public ResponseEntity<CountryResponse> updateCountry(
             @RequestHeader(value = "X-Admin-Key", required = false) String adminKey,
             @PathVariable String id,
-            @RequestBody Country country) {
-        if (!isAuthorized(adminKey)) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Yetkisiz erişim"));
-        }
-        country.setId(id);
-        Country updated = countryService.saveOrUpdateCountry(country);
-        return ResponseEntity.ok(updated);
+            @Valid @RequestBody CountryRequest request) {
+        requireAdmin(adminKey);
+        Country updated = countryService.updateCountry(id, toCountry(request, id));
+        auditService.record("COUNTRY_UPDATE", updated.getId(), "SUCCESS");
+        return ResponseEntity.ok(CountryResponse.from(updated));
     }
 
-    // Ülke Sil
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteCountry(
+    public ResponseEntity<Map<String, String>> deleteCountry(
             @RequestHeader(value = "X-Admin-Key", required = false) String adminKey,
             @PathVariable String id) {
-        if (!isAuthorized(adminKey)) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Yetkisiz erişim"));
+        requireAdmin(adminKey);
+        if (!countryService.deleteCountry(id)) {
+            return ResponseEntity.notFound().build();
         }
-        if (countryService.deleteCountry(id)) {
-            return ResponseEntity.ok(Map.of("deleted", id));
+        String normalizedId = id.trim().toLowerCase();
+        auditService.record("COUNTRY_DELETE", normalizedId, "SUCCESS");
+        return ResponseEntity.ok(Map.of("deleted", normalizedId));
+    }
+
+    private void requireAdmin(String adminKey) {
+        if (!adminAuthService.isAuthorized(adminKey)) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Yetkisiz erişim");
         }
-        return ResponseEntity.notFound().build();
+    }
+
+    private Country toCountry(CountryRequest request, String id) {
+        Country country = new Country();
+        country.setId(id);
+        country.setRank(request.getRank());
+        country.setName(request.getName());
+        country.setFlagCode(request.getFlagCode());
+        country.setActivePersonnel(request.getActivePersonnel());
+        country.setLandForces(request.getLandForces());
+        country.setAirForces(request.getAirForces());
+        country.setNavalForces(request.getNavalForces());
+        country.setAirDefense(request.getAirDefense());
+        return country;
     }
 }
